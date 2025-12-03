@@ -43,6 +43,7 @@
         <module>milesight-gateway</module>
         <module>camthink-ai-inference</module>
         <module>mqtt-device</module>
+        <module>odm-shrine-toilet</module>
     </modules>
 
     <properties>

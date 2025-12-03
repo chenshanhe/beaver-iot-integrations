@@ -1,0 +1,7 @@
+integration:
+  odm-shrine-toilet: # integration identifier
+    name: Odm Shrine Toilet # integration name
+    description: "Odm Shrine Toilet" # integration description
+    enabled: true # whether enable this integration. Must be "true" for now
+    icon-url: "public/odm-shrine-toilet-logo.png"
+    visible: false
