@@ -1,0 +1,150 @@
+buildings:
+  - key: b113
+    ref: configs/buildings/b113.yaml
+  - key: b112
+    ref: configs/buildings/b112.yaml
+  - key: b111
+    ref: configs/buildings/b111.yaml
+  - key: b110
+    ref: configs/buildings/b110.yaml
+  - key: b109
+    ref: configs/buildings/b109.yaml
+  - key: b106
+    ref: configs/buildings/b106.yaml
+  - key: b105
+    ref: configs/buildings/b105.yaml
+  - key: b104
+    ref: configs/buildings/b104.yaml
+  - key: b103
+    ref: configs/buildings/b103.yaml
+  - key: b102
+    ref: configs/buildings/b102.yaml
+dashboards:
+  - key: dashboard.control_room
+    name: Control Room
+    description: Control Room
+    cover_type: LOCAL_IMAGE
+    cover_data: public/dashboard-covers/control_room.png
+    canvases:
+      - key: canvas.control_room.main
+        ref: configs/canvases/canvas_control_room_main.yaml
+        main: true
+      - key: canvas.control_room.b113
+        ref: configs/canvases/canvas_control_room_b113.yaml
+      - key: canvas.control_room.b112
+        ref: configs/canvases/canvas_control_room_b112.yaml
+      - key: canvas.control_room.b111
+        ref: configs/canvases/canvas_control_room_b111.yaml
+      - key: canvas.control_room.b110
+        ref: configs/canvases/canvas_control_room_b110.yaml
+      - key: canvas.control_room.b109
+        ref: configs/canvases/canvas_control_room_b109.yaml
+      - key: canvas.control_room.b106
+        ref: configs/canvases/canvas_control_room_b106.yaml
+      - key: canvas.control_room.b105
+        ref: configs/canvases/canvas_control_room_b105.yaml
+      - key: canvas.control_room.b104
+        ref: configs/canvases/canvas_control_room_b104.yaml
+      - key: canvas.control_room.b103
+        ref: configs/canvases/canvas_control_room_b103.yaml
+      - key: canvas.control_room.b102
+        ref: configs/canvases/canvas_control_room_b102.yaml
+  - key: dashboard.main_entrance_and_exit
+    name: Bathroom Usage Status
+    description: Bathroom Usage Status
+    cover_type: LOCAL_IMAGE
+    cover_data: public/dashboard-covers/main_entrance_and_exit.png
+    canvases:
+      - key: canvas.main_entrance_and_exit.main
+        ref: configs/canvases/canvas_main_entrance_and_exit_main.yaml
+        main: true
+  - key: dashboard.b113
+    name: B113
+    description: B113
+    cover_type: LOCAL_IMAGE
+    cover_data: public/dashboard-covers/building.png
+    canvases:
+      - key: canvas.b113.main
+        ref: configs/canvases/canvas_b113_main.yaml
+        main: true
+  - key: dashboard.b112
+    name: B112
+    description: B112
+    cover_type: LOCAL_IMAGE
+    cover_data: public/dashboard-covers/building.png
+    canvases:
+      - key: canvas.b112.main
+        ref: configs/canvases/canvas_b112_main.yaml
+        main: true
+  - key: dashboard.b111
+    name: B111
+    description: B111
+    cover_type: LOCAL_IMAGE
+    cover_data: public/dashboard-covers/building.png
+    canvases:
+      - key: canvas.b111.main
+        ref: configs/canvases/canvas_b111_main.yaml
+        main: true
+  - key: dashboard.b110
+    name: B110
+    description: B110
+    cover_type: LOCAL_IMAGE
+    cover_data: public/dashboard-covers/building.png
+    canvases:
+      - key: canvas.b110.main
+        ref: configs/canvases/canvas_b110_main.yaml
+        main: true
+  - key: dashboard.b109
+    name: B109
+    description: B109
+    cover_type: LOCAL_IMAGE
+    cover_data: public/dashboard-covers/building.png
+    canvases:
+      - key: canvas.b109.main
+        ref: configs/canvases/canvas_b109_main.yaml
+        main: true
+  - key: dashboard.b106
+    name: B106
+    description: B106
+    cover_type: LOCAL_IMAGE
+    cover_data: public/dashboard-covers/building.png
+    canvases:
+      - key: canvas.b106.main
+        ref: configs/canvases/canvas_b106_main.yaml
+        main: true
+  - key: dashboard.b105
+    name: B105
+    description: B105
+    cover_type: LOCAL_IMAGE
+    cover_data: public/dashboard-covers/building.png
+    canvases:
+      - key: canvas.b105.main
+        ref: configs/canvases/canvas_b105_main.yaml
+        main: true
+  - key: dashboard.b104
+    name: B104
+    description: B104
+    cover_type: LOCAL_IMAGE
+    cover_data: public/dashboard-covers/building.png
+    canvases:
+      - key: canvas.b104.main
+        ref: configs/canvases/canvas_b104_main.yaml
+        main: true
+  - key: dashboard.b103
+    name: B103
+    description: B103
+    cover_type: LOCAL_IMAGE
+    cover_data: public/dashboard-covers/building.png
+    canvases:
+      - key: canvas.b103.main
+        ref: configs/canvases/canvas_b103_main.yaml
+        main: true
+  - key: dashboard.b102
+    name: B102
+    description: B102
+    cover_type: LOCAL_IMAGE
+    cover_data: public/dashboard-covers/building.png
+    canvases:
+      - key: canvas.b102.main
+        ref: configs/canvases/canvas_b102_main.yaml
+        main: true
