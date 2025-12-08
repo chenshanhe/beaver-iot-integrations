@@ -10,5 +10,6 @@ import java.util.List;
  **/
 @Data
 public class ConfigIndex {
-    private List<DashboardTemplate> dashboards;
+    private List<BuildingRef> buildings;
+    private List<DashboardTemplateRef> dashboards;
 }

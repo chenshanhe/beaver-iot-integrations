@@ -1,0 +1,8 @@
+name: B105
+description: B105
+cover_type: LOCAL_IMAGE
+cover_data: public/dashboard-covers/building.png
+canvases:
+  - key: canvas.b105.main
+    ref: configs/canvases/canvas_b105_main.yaml
+    main: true

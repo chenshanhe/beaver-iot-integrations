@@ -1,0 +1,8 @@
+name: B113
+description: B113
+cover_type: LOCAL_IMAGE
+cover_data: public/dashboard-covers/building.png
+canvases:
+  - key: canvas.b113.main
+    ref: configs/canvases/canvas_b113_main.yaml
+    main: true

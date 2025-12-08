@@ -1,6 +1,9 @@
 name: Control Room
 widgets:
   - action_canvas_key: canvas.control_room.b113
+    binding_building:
+      building_key: b113
+      additional_info_keys: toilets
     data:
       class: data_card
       type: image
@@ -12,6 +15,13 @@ widgets:
       maxRow: 12
       maxCol: 12
       config:
+        toiletRelation:
+          - id: 1
+            position:
+              x: 0
+              y: 1
+            size: 1
+            width: 1
         label: Title
         dataType: entity
         entity:

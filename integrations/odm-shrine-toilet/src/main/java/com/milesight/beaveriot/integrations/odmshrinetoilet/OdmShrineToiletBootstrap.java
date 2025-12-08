@@ -38,6 +38,6 @@ public class OdmShrineToiletBootstrap implements IntegrationBootstrap {
 
     @Override
     public void onEnabled(String tenantId, Integration integrationConfig) {
-        odmShrineToiletService.initPresetDashboards();
+        odmShrineToiletService.initPresetResources();
     }
 }

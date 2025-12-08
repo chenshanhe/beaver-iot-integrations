@@ -1,0 +1,8 @@
+name: Bathroom Usage Status
+description: Bathroom Usage Status
+cover_type: LOCAL_IMAGE
+cover_data: public/dashboard-covers/main_entrance_and_exit.png
+canvases:
+  - key: canvas.main_entrance_and_exit.main
+    ref: configs/canvases/canvas_main_entrance_and_exit_main.yaml
+    main: true

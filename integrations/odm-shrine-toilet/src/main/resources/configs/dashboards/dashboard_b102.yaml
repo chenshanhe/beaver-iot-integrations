@@ -1,0 +1,8 @@
+name: B102
+description: B102
+cover_type: LOCAL_IMAGE
+cover_data: public/dashboard-covers/building.png
+canvases:
+  - key: canvas.b102.main
+    ref: configs/canvases/canvas_b102_main.yaml
+    main: true

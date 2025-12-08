@@ -1,0 +1,8 @@
+name: B110
+description: B110
+cover_type: LOCAL_IMAGE
+cover_data: public/dashboard-covers/building.png
+canvases:
+  - key: canvas.b110.main
+    ref: configs/canvases/canvas_b110_main.yaml
+    main: true
