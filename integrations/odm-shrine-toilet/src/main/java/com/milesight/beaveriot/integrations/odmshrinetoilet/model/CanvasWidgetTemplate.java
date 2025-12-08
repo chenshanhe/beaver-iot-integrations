@@ -49,7 +49,7 @@ public class CanvasWidgetTemplate {
                 BuildingInfo buildingInfo = buildingTemplate.toBuildingInfo(buildingKey, bindingBuilding.getAdditionalInfoKeys());
                 buildingInfos.add(buildingInfo);
             });
-            configMap.put(CONFIG_KEY_BUILDING_INFOS, buildingInfos);
+            configMap.put(CONFIG_KEY_BUILDING_INFOS, buildingInfos.stream().sorted(BuildingInfo::compareTo).toList());
         } else {
             BuildingTemplate buildingTemplate = DataCenter.getBuildingTemplateMap().get(bindingBuilding.getBuildingKey());
             if (buildingTemplate == null) {

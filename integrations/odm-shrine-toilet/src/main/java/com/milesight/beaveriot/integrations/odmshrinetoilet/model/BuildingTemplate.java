@@ -32,6 +32,7 @@ public class BuildingTemplate extends HashMap<String, Object> {
 
         BuildingInfo buildingInfo = new BuildingInfo();
         buildingInfo.put(BuildingInfo.KEY_BUILDING_KEY, buildingKey);
+        buildingInfo.put(BuildingInfo.KEY_BUILDING_NAME, buildingInfoMap.get(BuildingInfo.KEY_BUILDING_NAME));
 
         if (!buildingInfoMap.containsKey(KEY_BASIC_INFO)) {
             throw new IllegalArgumentException("Building basic info is not found");

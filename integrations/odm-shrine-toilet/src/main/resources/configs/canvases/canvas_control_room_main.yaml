@@ -3,7 +3,6 @@ widgets:
   - action_canvas_key: canvas.control_room.b113
     binding_building:
       building_key: b113
-      additional_info_keys: toilets
     data:
       class: data_card
       type: image

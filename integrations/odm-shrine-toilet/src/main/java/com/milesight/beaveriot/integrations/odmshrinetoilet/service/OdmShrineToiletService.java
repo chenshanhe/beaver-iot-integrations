@@ -71,6 +71,7 @@ public class OdmShrineToiletService {
             }
 
             Building building = buildingTemplate.toBuilding();
+            building.setKey(buildingKey);
             DataCenter.getBuildingMap().put(buildingKey, building);
             DataCenter.getBuildingTemplateMap().put(buildingKey, buildingTemplate);
         });

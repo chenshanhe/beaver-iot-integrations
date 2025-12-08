@@ -13,6 +13,8 @@ import java.util.Map;
  **/
 @Data
 public class Building {
+    private String key;
+    private String name;
     private BasicInfo basicInfo;
     private List<Toilet> toilets;
     private Map<String, String> toiletNameIdMap;

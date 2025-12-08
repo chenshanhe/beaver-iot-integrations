@@ -1,3 +1,57 @@
 name: Bathroom Usage Status
 widgets:
-  - data:
+  - action_canvas_key: canvas.control_room.b113
+    binding_building:
+      all_buildings: true
+    data:
+      class: data_card
+      type: image
+      name: image
+      defaultRow: 4
+      defaultCol: 4
+      minRow: 1
+      minCol: 2
+      maxRow: 12
+      maxCol: 12
+      config:
+        toiletRelation:
+          - id: 1
+            position:
+              x: 0
+              y: 1
+            size: 1
+            width: 1
+        label: Title
+        dataType: entity
+        entity:
+          value: "1988412050103283719"
+          label: image
+          valueType: STRING
+          description: PROPERTY
+          rawData:
+            deviceName: X1001 Device
+            integrationName: MQTT Device Integrated
+            entityId: "1988412050103283719"
+            entityAccessMod: R
+            entityValueStoreMod: ALL
+            entityKey: mqtt-device.device.X1001.image
+            entityType: PROPERTY
+            entityName: image
+            entityValueAttribute:
+              format: IMAGE:BASE64
+            entityValueType: STRING
+            entityIsCustomized: false
+            entityCreatedAt: 1762909350333
+            entityUpdatedAt: 1762909350333
+      pos:
+        w: 3
+        h: 6
+        x: 0
+        y: 0
+        i: "1995765949638262785"
+        minW: 2
+        maxW: 12
+        minH: 1
+        maxH: 12
+        moved: false
+        static: false
