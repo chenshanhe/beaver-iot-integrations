@@ -1,7 +1,7 @@
-name: Control Room
-description: Control Room
-cover_type: LOCAL_IMAGE
-cover_data: public/dashboard-covers/control_room.png
+name: Property Management Office
+description: Property Management Office
+cover_type: DEFAULT_IMAGE
+cover_data: public/default-covers/purple.png
 canvases:
   - key: canvas.control_room.main
     ref: configs/canvases/canvas_control_room_main.yaml

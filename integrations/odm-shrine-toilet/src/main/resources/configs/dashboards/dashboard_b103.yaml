@@ -1,7 +1,7 @@
 name: B103
 description: B103
-cover_type: LOCAL_IMAGE
-cover_data: public/dashboard-covers/building.png
+cover_type: DEFAULT_IMAGE
+cover_data: public/default-covers/yellow.png
 canvases:
   - key: canvas.b103.main
     ref: configs/canvases/canvas_b103_main.yaml

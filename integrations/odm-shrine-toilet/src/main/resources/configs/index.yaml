@@ -20,10 +20,6 @@ buildings:
   - key: b102
     ref: configs/buildings/b102.yaml
 dashboards:
-  - key: dashboard.control_room
-    ref: configs/dashboards/dashboard_control_room.yaml
-  - key: dashboard.main_entrance_and_exit
-    ref: configs/dashboards/dashboard_main_entrance_and_exit.yaml
   - key: dashboard.b113
     ref: configs/dashboards/dashboard_b113.yaml
   - key: dashboard.b112
@@ -44,3 +40,7 @@ dashboards:
     ref: configs/dashboards/dashboard_b103.yaml
   - key: dashboard.b102
     ref: configs/dashboards/dashboard_b102.yaml
+  - key: dashboard.main_entrance_and_exit
+    ref: configs/dashboards/dashboard_main_entrance_and_exit.yaml
+  - key: dashboard.control_room
+    ref: configs/dashboards/dashboard_control_room.yaml
