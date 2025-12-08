@@ -65,13 +65,14 @@ public class OdmShrineToiletService {
                 throw new IllegalArgumentException(MessageFormat.format("Building key is empty. Check that the resource {0} is valid", buildingRef));
             }
 
-            Building building = ResourceLoader.loadResource(buildingRef.getRef(), Building.class);
-            if (building == null) {
+            BuildingTemplate buildingTemplate = ResourceLoader.loadResource(buildingRef.getRef(), BuildingTemplate.class);
+            if (buildingTemplate == null) {
                 throw new IllegalArgumentException(MessageFormat.format("Building is not found. Check that the resource {0} is valid", buildingRef.getRef()));
             }
 
-            building.buildToiletMap();
+            Building building = buildingTemplate.toBuilding();
             DataCenter.getBuildingMap().put(buildingKey, building);
+            DataCenter.getBuildingTemplateMap().put(buildingKey, buildingTemplate);
         });
     }
 

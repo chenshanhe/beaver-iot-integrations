@@ -2,277 +2,285 @@ basic_info:
   total_toilet_count: 136
   standard_toilet_count: 128
   disability_toilet_count: 8
-  toilet_type: male
+  building_toilet_type: FEMALE
 toilets:
-  - id: 1
+  - id: S001
     name: A001
-  - id: 2
+  - id: S002
     name: A002
-  - id: 3
+  - id: S003
     name: A003
-  - id: 4
+  - id: S004
     name: A004
-  - id: 5
+  - id: S005
     name: A005
-  - id: 6
+  - id: S006
     name: A006
-  - id: 7
+  - id: S007
     name: A007
-  - id: 8
+  - id: S008
     name: A008
-  - id: 9
+  - id: S009
     name: A009
-  - id: 10
+  - id: S010
     name: A010
-  - id: 11
+  - id: S011
     name: A011
-  - id: 12
+  - id: S012
     name: A012
-  - id: 13
+  - id: S013
     name: A013
-  - id: 14
+  - id: S014
     name: A014
-  - id: 15
+  - id: S015
     name: A015
-  - id: 16
+  - id: S016
     name: A016
-  - id: 17
+  - id: S017
     name: A017
-  - id: 18
+  - id: S018
     name: A018
-  - id: 19
+  - id: S019
     name: A019
-  - id: 20
+  - id: S020
     name: A020
-  - id: 21
+  - id: S021
     name: A021
-  - id: 22
+  - id: S022
     name: A022
-  - id: 23
+  - id: S023
     name: A023
-  - id: 24
+  - id: S024
     name: A024
-  - id: 25
+  - id: S025
     name: A025
-  - id: 26
+  - id: S026
     name: A026
-  - id: 27
+  - id: S027
     name: A027
-  - id: 28
+  - id: S028
     name: A028
-  - id: 29
+  - id: S029
     name: A029
-  - id: 30
+  - id: S030
     name: A030
-  - id: 31
+  - id: S031
     name: A031
-  - id: 32
+  - id: S032
     name: A032
-  - id: 33
+  - id: S033
     name: A033
-  - id: 34
+  - id: S034
     name: A034
-  - id: 35
+  - id: S035
     name: A035
-  - id: 36
+  - id: S036
     name: A036
-  - id: 37
+  - id: S037
     name: A037
-  - id: 38
+  - id: S038
     name: A038
-  - id: 39
+  - id: S039
     name: A039
-  - id: 40
+  - id: S040
     name: A040
-  - id: 41
+  - id: S041
     name: A041
-  - id: 42
+  - id: S042
     name: A042
-  - id: 43
+  - id: S043
     name: A043
-  - id: 44
+  - id: S044
     name: A044
-  - id: 45
+  - id: S045
     name: A045
-  - id: 46
+  - id: S046
     name: A046
-  - id: 47
+  - id: S047
     name: A047
-  - id: 48
+  - id: S048
     name: A048
-  - id: 49
+  - id: S049
     name: A049
-  - id: 50
+  - id: S050
     name: A050
-  - id: 51
+  - id: S051
     name: A051
-  - id: 52
+  - id: S052
     name: A052
-  - id: 53
+  - id: S053
     name: A053
-  - id: 54
+  - id: S054
     name: A054
-  - id: 55
+  - id: S055
     name: A055
-  - id: 56
+  - id: S056
     name: A056
-  - id: 57
+  - id: S057
     name: A057
-  - id: 58
+  - id: S058
     name: A058
-  - id: 59
+  - id: S059
     name: A059
-  - id: 60
+  - id: S060
     name: A060
-  - id: 61
+  - id: S061
     name: A061
-  - id: 62
+  - id: S062
     name: A062
-  - id: 63
+  - id: S063
     name: A063
-  - id: 64
+  - id: S064
     name: A064
-  - id: 65
+  - id: S065
     name: A065
-  - id: 66
+  - id: S066
     name: A066
-  - id: 67
+  - id: S067
     name: A067
-  - id: 68
+  - id: S068
     name: A068
-  - id: 69
+  - id: S069
     name: A069
-  - id: 70
+  - id: S070
     name: A070
-  - id: 71
+  - id: S071
     name: A071
-  - id: 72
+  - id: S072
     name: A072
-  - id: 73
+  - id: S073
     name: A073
-  - id: 74
+  - id: S074
     name: A074
-  - id: 75
+  - id: S075
     name: A075
-  - id: 76
+  - id: S076
     name: A076
-  - id: 77
+  - id: S077
     name: A077
-  - id: 78
+  - id: S078
     name: A078
-  - id: 79
+  - id: S079
     name: A079
-  - id: 80
+  - id: S080
     name: A080
-  - id: 81
+  - id: S081
     name: A081
-  - id: 82
+  - id: S082
     name: A082
-  - id: 83
+  - id: S083
     name: A083
-  - id: 84
+  - id: S084
     name: A084
-  - id: 85
+  - id: S085
     name: A085
-  - id: 86
+  - id: S086
     name: A086
-  - id: 87
+  - id: S087
     name: A087
-  - id: 88
+  - id: S088
     name: A088
-  - id: 89
+  - id: S089
     name: A089
-  - id: 90
+  - id: S090
     name: A090
-  - id: 91
+  - id: S091
     name: A091
-  - id: 92
+  - id: S092
     name: A092
-  - id: 93
+  - id: S093
     name: A093
-  - id: 94
+  - id: S094
     name: A094
-  - id: 95
+  - id: S095
     name: A095
-  - id: 96
+  - id: S096
     name: A096
-  - id: 97
+  - id: S097
     name: A097
-  - id: 98
+  - id: S098
     name: A098
-  - id: 99
+  - id: S099
     name: A099
-  - id: 100
+  - id: S100
     name: A100
-  - id: 101
+  - id: S101
     name: A101
-  - id: 102
+  - id: S102
     name: A102
-  - id: 103
+  - id: S103
     name: A103
-  - id: 104
+  - id: S104
     name: A104
-  - id: 105
+  - id: S105
     name: A105
-  - id: 106
+  - id: S106
     name: A106
-  - id: 107
+  - id: S107
     name: A107
-  - id: 108
+  - id: S108
     name: A108
-  - id: 109
+  - id: S109
     name: A109
-  - id: 110
+  - id: S110
     name: A110
-  - id: 111
+  - id: S111
     name: A111
-  - id: 112
+  - id: S112
     name: A112
-  - id: 113
+  - id: S113
     name: A113
-  - id: 114
+  - id: S114
     name: A114
-  - id: 115
+  - id: S115
     name: A115
-  - id: 116
+  - id: S116
     name: A116
-  - id: 117
+  - id: S117
     name: A117
-  - id: 118
+  - id: S118
     name: A118
-  - id: 119
+  - id: S119
     name: A119
-  - id: 120
+  - id: S120
     name: A120
-  - id: 121
+  - id: S121
     name: A121
-  - id: 122
+  - id: S122
     name: A122
-  - id: 123
+  - id: S123
     name: A123
-  - id: 124
+  - id: S124
     name: A124
-  - id: 125
+  - id: S125
     name: A125
-  - id: 126
+  - id: S126
     name: A126
-  - id: 127
+  - id: S127
     name: A127
-  - id: 128
+  - id: S128
     name: A128
-  - id: 129
+  - id: D1
     name: A129
-  - id: 130
+    type: DISABILITY
+  - id: D2
     name: A130
-  - id: 131
+    type: DISABILITY
+  - id: D3
     name: A131
-  - id: 132
+    type: DISABILITY
+  - id: D4
     name: A132
-  - id: 133
+    type: DISABILITY
+  - id: D5
     name: A133
-  - id: 134
+    type: DISABILITY
+  - id: D6
     name: A134
-  - id: 135
+    type: DISABILITY
+  - id: D7
     name: A135
-  - id: 136
+    type: DISABILITY
+  - id: D8
     name: A136
+    type: DISABILITY

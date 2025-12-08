@@ -45,17 +45,17 @@ public class CanvasWidgetTemplate {
 
         if (bindingBuilding.isAllBuildings()) {
             List<BuildingInfo> buildingInfos = new ArrayList<>();
-            DataCenter.getBuildingMap().forEach((buildingKey, building) -> {
-                BuildingInfo buildingInfo = building.toBuildingInfo(buildingKey, bindingBuilding.getAdditionalInfoKeys());
+            DataCenter.getBuildingTemplateMap().forEach((buildingKey, buildingTemplate) -> {
+                BuildingInfo buildingInfo = buildingTemplate.toBuildingInfo(buildingKey, bindingBuilding.getAdditionalInfoKeys());
                 buildingInfos.add(buildingInfo);
             });
             configMap.put(CONFIG_KEY_BUILDING_INFOS, buildingInfos);
         } else {
-            Building building = DataCenter.getBuildingMap().get(bindingBuilding.getBuildingKey());
-            if (building == null) {
+            BuildingTemplate buildingTemplate = DataCenter.getBuildingTemplateMap().get(bindingBuilding.getBuildingKey());
+            if (buildingTemplate == null) {
                 throw new IllegalArgumentException(MessageFormat.format("Building is not found. Check that the resource {0} is valid", bindingBuilding.getBuildingKey()));
             }
-            BuildingInfo buildingInfo = building.toBuildingInfo(bindingBuilding.getBuildingKey(), bindingBuilding.getAdditionalInfoKeys());
+            BuildingInfo buildingInfo = buildingTemplate.toBuildingInfo(bindingBuilding.getBuildingKey(), bindingBuilding.getAdditionalInfoKeys());
             configMap.put(CONFIG_KEY_BUILDING_INFO, buildingInfo);
         }
     }
