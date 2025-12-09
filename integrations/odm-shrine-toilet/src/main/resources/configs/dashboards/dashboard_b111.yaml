@@ -3,7 +3,7 @@ description: B111
 cover_type: DEFAULT_IMAGE
 cover_data: public/default-covers/yellow.png
 attributes:
-  editable: false
+  editable: true
   deletable: false
 canvases:
   - key: canvas.b111.main

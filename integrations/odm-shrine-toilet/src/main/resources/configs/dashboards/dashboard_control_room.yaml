@@ -3,7 +3,7 @@ description: Property Management Office
 cover_type: DEFAULT_IMAGE
 cover_data: public/default-covers/purple.png
 attributes:
-  editable: false
+  editable: true
   deletable: false
 canvases:
   - key: canvas.control_room.main

@@ -2,4 +2,7 @@ name: B105
 attributes:
   widgets_deletable: false
 widgets:
-  - data:
+  - binding_building:
+      building_key: b105
+      additional_info_keys: toilets
+    data:

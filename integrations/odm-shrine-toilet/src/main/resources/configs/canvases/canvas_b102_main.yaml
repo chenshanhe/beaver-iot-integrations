@@ -1,5 +1,8 @@
 name: B102
 attributes:
   widgets_deletable: false
+  fullscreen: 8
 widgets:
-  - data:
+  - binding_building:
+      building_key: b102
+    data:

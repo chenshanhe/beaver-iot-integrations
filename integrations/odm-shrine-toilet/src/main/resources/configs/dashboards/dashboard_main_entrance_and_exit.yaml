@@ -3,7 +3,7 @@ description: Bathroom Usage Status
 cover_type: DEFAULT_IMAGE
 cover_data: public/default-covers/blue.png
 attributes:
-  editable: false
+  editable: true
   deletable: false
 canvases:
   - key: canvas.main_entrance_and_exit.main

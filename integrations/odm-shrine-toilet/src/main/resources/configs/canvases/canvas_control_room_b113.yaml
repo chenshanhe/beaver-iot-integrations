@@ -2,4 +2,7 @@ name: B113
 attributes:
   widgets_deletable: false
 widgets:
-  - data:
+  - binding_building:
+      building_key: b113
+      additional_info_keys: toilets
+    data:
