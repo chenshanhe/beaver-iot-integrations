@@ -2,6 +2,9 @@ name: B112
 description: B112
 cover_type: DEFAULT_IMAGE
 cover_data: public/default-covers/yellow.png
+attributes:
+  editable: false
+  deletable: false
 canvases:
   - key: canvas.b112.main
     ref: configs/canvases/canvas_b112_main.yaml

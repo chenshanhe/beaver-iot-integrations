@@ -184,13 +184,33 @@ public class OdmShrineToiletService {
                 if (canvasTemplateRef.isMain()) {
                     canvasTemplate.setCanvasId(mainCanvasId);
                 } else {
-                    CanvasDTO canvasDTO = canvasServiceProvider.createCanvas(canvasTemplate.getName(), CanvasAttachType.DASHBOARD, String.valueOf(dashboardId));
+                    CanvasDTO canvasDTO = canvasServiceProvider.createCanvas(canvasTemplate.getName(), CanvasAttachType.DASHBOARD, String.valueOf(dashboardId), canvasTemplate.getAttributes());
                     canvasTemplate.setCanvasId(canvasDTO.getId());
                 }
                 canvasMap.put(canvasTemplateRef.getKey(), canvasTemplate);
             });
         }
         return canvasMap;
+    }
+
+    private Map<String, Object> getMainCanvasAttributes(DashboardTemplate dashboardTemplate) {
+        List<CanvasTemplateRef> canvases = dashboardTemplate.getCanvases();
+        if (CollectionUtils.isEmpty(canvases)) {
+            return null;
+        }
+
+        for (CanvasTemplateRef canvasTemplateRef : canvases) {
+            if (canvasTemplateRef.isMain()) {
+                CanvasTemplate canvasTemplate = ResourceLoader.loadResource(canvasTemplateRef.getRef(), CanvasTemplate.class);
+                if (canvasTemplate == null) {
+                    log.warn("Canvas template is not found. Check that the resource {} is valid", canvasTemplateRef.getRef());
+                    continue;
+                }
+
+                return canvasTemplate.getAttributes();
+            }
+        }
+        return null;
     }
 
     private OdmShrineToiletService self() {
@@ -203,6 +223,9 @@ public class OdmShrineToiletService {
         dashboardInfoRequest.setDescription(dashboardTemplate.getDescription());
         dashboardInfoRequest.setCoverType(dashboardTemplate.getCoverType());
         dashboardInfoRequest.setCoverData(dashboardTemplate.getCoverData());
+        dashboardInfoRequest.setAttributes(dashboardTemplate.getAttributes());
+        Map<String, Object> mainCanvasAttributes = getMainCanvasAttributes(dashboardTemplate);
+        dashboardInfoRequest.setMainCanvasAttributes(mainCanvasAttributes);
         return dashboardInfoRequest;
     }
 

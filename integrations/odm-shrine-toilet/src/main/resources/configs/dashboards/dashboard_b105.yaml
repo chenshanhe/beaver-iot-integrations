@@ -2,6 +2,9 @@ name: B105
 description: B105
 cover_type: DEFAULT_IMAGE
 cover_data: public/default-covers/yellow.png
+attributes:
+  editable: false
+  deletable: false
 canvases:
   - key: canvas.b105.main
     ref: configs/canvases/canvas_b105_main.yaml

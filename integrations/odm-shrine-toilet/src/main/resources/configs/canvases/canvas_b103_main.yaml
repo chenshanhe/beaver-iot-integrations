@@ -1,3 +1,5 @@
 name: B103
+attributes:
+  widgets_deletable: false
 widgets:
   - data:

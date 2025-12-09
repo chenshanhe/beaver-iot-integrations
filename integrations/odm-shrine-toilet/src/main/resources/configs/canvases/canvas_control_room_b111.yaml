@@ -1,3 +1,5 @@
 name: B111
+attributes:
+  widgets_deletable: false
 widgets:
   - data:

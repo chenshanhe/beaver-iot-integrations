@@ -2,6 +2,9 @@ name: Bathroom Usage Status
 description: Bathroom Usage Status
 cover_type: DEFAULT_IMAGE
 cover_data: public/default-covers/blue.png
+attributes:
+  editable: false
+  deletable: false
 canvases:
   - key: canvas.main_entrance_and_exit.main
     ref: configs/canvases/canvas_main_entrance_and_exit_main.yaml

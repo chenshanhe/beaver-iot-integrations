@@ -4,6 +4,7 @@ import com.milesight.beaveriot.context.integration.enums.DashboardCoverType;
 import lombok.Data;
 
 import java.util.List;
+import java.util.Map;
 
 /**
  * @author Luxb
@@ -16,5 +17,6 @@ public class DashboardTemplate {
     private String description;
     private DashboardCoverType coverType;
     private String coverData;
+    private Map<String, Object> attributes;
     private List<CanvasTemplateRef> canvases;
 }

@@ -3,6 +3,7 @@ package com.milesight.beaveriot.integrations.odmshrinetoilet.model;
 import lombok.Data;
 
 import java.util.List;
+import java.util.Map;
 
 /**
  * @author Luxb
@@ -12,5 +13,6 @@ import java.util.List;
 public class CanvasTemplate {
     private Long canvasId;
     private String name;
+    private Map<String, Object> attributes;
     private List<CanvasWidgetTemplate> widgets;
 }

@@ -2,6 +2,9 @@ name: B110
 description: B110
 cover_type: DEFAULT_IMAGE
 cover_data: public/default-covers/yellow.png
+attributes:
+  editable: false
+  deletable: false
 canvases:
   - key: canvas.b110.main
     ref: configs/canvases/canvas_b110_main.yaml

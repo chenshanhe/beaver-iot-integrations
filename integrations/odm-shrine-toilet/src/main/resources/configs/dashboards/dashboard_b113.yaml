@@ -2,6 +2,9 @@ name: B113
 description: B113
 cover_type: DEFAULT_IMAGE
 cover_data: public/default-covers/yellow.png
+attributes:
+  editable: false
+  deletable: false
 canvases:
   - key: canvas.b113.main
     ref: configs/canvases/canvas_b113_main.yaml

@@ -1,4 +1,8 @@
 name: Control Room
+attributes:
+  widgets_deletable: false
+  fullscreen: 8
+  grid_layout_cols: 10
 widgets:
   - action_canvas_key: canvas.control_room.b113
     binding_building:
