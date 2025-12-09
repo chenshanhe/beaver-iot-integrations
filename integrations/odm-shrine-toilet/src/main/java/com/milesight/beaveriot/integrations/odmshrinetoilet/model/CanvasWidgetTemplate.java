@@ -26,6 +26,10 @@ public class CanvasWidgetTemplate {
     private Map<String, Object> data;
 
     public void setActionCanvasId(String actionCanvasId) {
+       if (data == null) {
+           return;
+       }
+
         Map<String, Object> configMap = (Map<String, Object>) data.get(DATA_KEY_CONFIG);
         if (configMap == null) {
             configMap = new HashMap<>();
@@ -34,6 +38,10 @@ public class CanvasWidgetTemplate {
     }
 
     public void bindBuilding() {
+        if (data == null) {
+            return;
+        }
+
         Map<String, Object> configMap = (Map<String, Object>) data.get(DATA_KEY_CONFIG);
         if (configMap == null) {
             configMap = new HashMap<>();
