@@ -1,0 +1,67 @@
+package com.milesight.beaveriot.integrations.odmshrinetoilet.controller;
+
+import com.milesight.beaveriot.base.enums.ErrorCode;
+import com.milesight.beaveriot.base.exception.ServiceException;
+import com.milesight.beaveriot.integrations.odmshrinetoilet.model.request.BindingBatchTemplateRequest;
+import com.milesight.beaveriot.integrations.odmshrinetoilet.service.BindingBatchService;
+import com.milesight.beaveriot.integrations.odmshrinetoilet.utils.Constants;
+import jakarta.validation.Valid;
+import lombok.extern.slf4j.Slf4j;
+import org.apache.poi.ss.usermodel.Workbook;
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import java.io.ByteArrayOutputStream;
+import java.io.IOException;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
+
+/**
+ * @author Luxb
+ * @date 2025/12/8 16:50
+ **/
+@Slf4j
+@RequestMapping("/" + Constants.INTEGRATION_ID + "/binding-batch")
+@RestController
+public class BindingBatchController {
+    private final BindingBatchService bindingBatchService;
+
+    public BindingBatchController(BindingBatchService bindingBatchService) {
+        this.bindingBatchService = bindingBatchService;
+    }
+
+    @PostMapping("/template")
+    public ResponseEntity<byte[]> generateTemplate(@RequestBody @Valid BindingBatchTemplateRequest request) {
+        ByteArrayOutputStream bos = new ByteArrayOutputStream();
+        String buildingKey = request.getBuildingKey();
+        try (Workbook workbook = bindingBatchService.generateTemplate(buildingKey)) {
+            workbook.write(bos);
+        } catch (IOException e) {
+            log.error(e.toString());
+            throw ServiceException
+                    .with(ErrorCode.SERVER_ERROR.getErrorCode(), "Binding batch template failed in IO!")
+                    .build();
+        }
+
+        return ResponseEntity.ok()
+                .headers(getFileHeaders(getFilePrefix() + "_" + buildingKey + "_binding_import_template.xlsx"))
+                .body(bos.toByteArray());
+    }
+
+    private String getFilePrefix() {
+        LocalDateTime now = LocalDateTime.now();
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy_M_d_H_m_s");
+        return now.format(formatter);
+    }
+
+    private HttpHeaders getFileHeaders(String fileName) {
+        HttpHeaders headers = new HttpHeaders();
+        headers.add(HttpHeaders.CONTENT_DISPOSITION, "attachment; filename=" + fileName);
+        headers.add(HttpHeaders.CONTENT_TYPE, "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"); // From https://en.wikipedia.org/wiki/Media_type#Common_examples
+        return headers;
+    }
+}

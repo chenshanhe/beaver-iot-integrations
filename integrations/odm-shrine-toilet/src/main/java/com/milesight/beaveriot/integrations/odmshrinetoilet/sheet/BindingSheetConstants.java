@@ -1,0 +1,62 @@
+package com.milesight.beaveriot.integrations.odmshrinetoilet.sheet;
+
+/**
+ * @author Luxb
+ * @date 2025/12/8 17:14
+ **/
+public class BindingSheetConstants {
+    private BindingSheetConstants() {}
+
+    public static final String BATHROOM_NUMBER_COL_NAME = "bathroom number";
+
+    public static final String BATHROOM_NUMBER_COL_KEY = "bathroom-number";
+
+    public static final Integer BATHROOM_NUMBER_COL_ADDITIONAL_WIDTH = 1000;
+
+    public static final String OCCUPIED_STATE_COL_NAME = "occupied state";
+
+    public static final String OCCUPIED_STATE_COL_KEY = "occupied-state";
+
+    public static final Integer OCCUPIED_STATE_COL_ADDITIONAL_WIDTH = 6000;
+
+    public static final String ONLINE_STATE_COL_NAME = "online state";
+
+    public static final String ONLINE_STATE_COL_KEY = "online-state";
+
+    public static final Integer ONLINE_STATE_COL_ADDITIONAL_WIDTH = 6000;
+
+    public static final String NOTIFICATION_COL_NAME = "notification";
+
+    public static final String NOTIFICATION_COL_KEY = "notification";
+
+    public static final Integer NOTIFICATION_COL_ADDITIONAL_WIDTH = 12000;
+
+    public static final String BINDING_SHEET_NAME = "BINDING_LIST";
+
+    public static final String HIDDEN_OPTION_SHEET = "_HIDDEN_OPT";
+
+    public static final String HIDDEN_COL_META_SHEET = "_HIDDEN_COL_META";
+
+    protected static final String[] REQUIRED_SHEETS = {
+            BINDING_SHEET_NAME,
+            HIDDEN_COL_META_SHEET,
+    };
+
+    public static final String HIDDEN_COL_META_INDEX = "colIndex";
+
+    public static final String HIDDEN_COL_META_KEY = "key";
+
+    public static final String HIDDEN_COL_META_NAME = "name";
+
+    public static final int MAX_BATCH_NUMBER = 500;
+
+    public static final int ADDITIONAL_COLUMN_WIDTH = 1000;
+
+    public static final short HEADER_ROW_HEIGHT = 500;
+
+    public static final String BINDING_SHEET_ERROR_COL_NAME = "Error";
+
+    public static final Integer COLUMN_MIN_LENGTH = 1;
+
+    public static final Integer COLUMN_MAX_LENGTH = 1000;
+}
