@@ -1,5 +1,6 @@
-name: Control Room
+name: Property Management Office
 attributes:
+  widgets_addable: false
   widgets_deletable: false
   fullscreen: 8
   grid_layout_cols: 10

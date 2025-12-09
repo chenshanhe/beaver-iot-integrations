@@ -1,5 +1,6 @@
 name: Bathroom Usage Status
 attributes:
+  widgets_addable: false
   widgets_deletable: false
   fullscreen: 8
   grid_layout_cols: 10

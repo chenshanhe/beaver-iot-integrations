@@ -1,5 +1,6 @@
 name: B109
 attributes:
+  widgets_addable: false
   widgets_deletable: false
   fullscreen: 8
 widgets:

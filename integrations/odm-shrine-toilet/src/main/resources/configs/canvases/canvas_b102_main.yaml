@@ -1,5 +1,6 @@
 name: B102
 attributes:
+  widgets_addable: false
   widgets_deletable: false
   fullscreen: 8
 widgets:

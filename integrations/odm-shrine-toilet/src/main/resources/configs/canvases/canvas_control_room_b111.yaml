@@ -1,5 +1,6 @@
 name: B111
 attributes:
+  widgets_addable: false
   widgets_deletable: false
 widgets:
   - binding_building:
