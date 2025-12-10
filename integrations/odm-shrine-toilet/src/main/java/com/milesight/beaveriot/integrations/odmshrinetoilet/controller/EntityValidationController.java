@@ -1,0 +1,79 @@
+package com.milesight.beaveriot.integrations.odmshrinetoilet.controller;
+
+import com.milesight.beaveriot.base.enums.ErrorCode;
+import com.milesight.beaveriot.base.exception.ServiceException;
+import com.milesight.beaveriot.base.response.ResponseBody;
+import com.milesight.beaveriot.base.response.ResponseBuilder;
+import com.milesight.beaveriot.context.api.EntityServiceProvider;
+import com.milesight.beaveriot.context.integration.model.Entity;
+import com.milesight.beaveriot.integrations.odmshrinetoilet.enums.BindingErrorCode;
+import com.milesight.beaveriot.integrations.odmshrinetoilet.model.ErrorData;
+import com.milesight.beaveriot.integrations.odmshrinetoilet.model.request.EntityValidationRequest;
+import com.milesight.beaveriot.integrations.odmshrinetoilet.model.response.EntityValidationResponse;
+import com.milesight.beaveriot.integrations.odmshrinetoilet.utils.Constants;
+import org.springframework.util.CollectionUtils;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import java.util.*;
+import java.util.stream.Collectors;
+
+/**
+ * @author Luxb
+ * @date 2025/12/10 8:42
+ **/
+@RequestMapping("/" + Constants.INTEGRATION_ID + "/entity-validation")
+@RestController
+public class EntityValidationController {
+    private final EntityServiceProvider entityServiceProvider;
+
+    public EntityValidationController(EntityServiceProvider entityServiceProvider) {
+        this.entityServiceProvider = entityServiceProvider;
+    }
+
+    @PostMapping("/notification")
+    public ResponseBody<EntityValidationResponse> validateNotification(@RequestBody EntityValidationRequest request) {
+        if (request.getEntityData() == null) {
+            throw ServiceException
+                    .with(ErrorCode.SERVER_ERROR.getErrorCode(), "Entity data must not be null")
+                    .build();
+        }
+
+        List<String> entityKeys = request.getEntityData().stream()
+                .map(EntityValidationRequest.EntityData::getEntityKey)
+                .filter(Objects::nonNull)
+                .toList();
+        if (CollectionUtils.isEmpty(entityKeys)) {
+            throw ServiceException
+                    .with(ErrorCode.SERVER_ERROR.getErrorCode(), "Entity keys must not be empty")
+                    .build();
+        }
+
+        Map<String, Entity> entities = entityServiceProvider.findByKeys(entityKeys);
+        boolean isEntityExist = !CollectionUtils.isEmpty(entities);
+        if (isEntityExist) {
+            for (String entityKey : entityKeys) {
+                if (!entities.containsKey(entityKey)) {
+                    isEntityExist = false;
+                    break;
+                }
+            }
+        }
+
+        EntityValidationResponse response = new EntityValidationResponse();
+        if (isEntityExist) {
+            Map<String, String> entityKeyId = entities.values().stream()
+                    .collect(Collectors.toMap(
+                            Entity::getKey,
+                            entity -> String.valueOf(entity.getId())
+                    ));
+            response.setSuccessData(EntityValidationResponse.SuccessData.of(entityKeyId));
+        } else {
+            List<ErrorData> errorData = List.of(ErrorData.of(BindingErrorCode.BINDING_LIST_NOTIFICATION_ENTITY_NOT_EXIST.getErrorCode(), Collections.emptyMap()));
+            response.setErrorData(errorData);
+        }
+        return ResponseBuilder.success(response);
+    }
+}
