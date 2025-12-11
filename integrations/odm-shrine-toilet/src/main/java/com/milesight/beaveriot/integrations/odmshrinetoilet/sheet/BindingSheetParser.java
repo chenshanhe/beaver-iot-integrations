@@ -82,35 +82,31 @@ public class BindingSheetParser {
 
         // Step 1. Validate data of columns in row
         for (int i = 1; i <= getBindingListSheet().getLastRowNum(); i++) {
-            Row row = getBindingListSheet().getRow(i);
-            int rowId = row == null ? i - 1 : row.getRowNum() - 1;
+            Row row = getOrCreateRow(getBindingListSheet(), i);
+            int rowId = row.getRowNum() - 1;
             BindingItem bindingItem = new BindingItem();
             bindingItem.setRowId(rowId);
 
             Map<String, List<ErrorDataItem>> columnKeyErrorData = rowIdColumnKeyErrorData.computeIfAbsent(rowId, k -> new HashMap<>());
-            if (row == null) {
-                validateBlankRow(columnKeyErrorData);
-            } else {
-                for (ColumnMetaData columnMetaData : getColumnMetaList()) {
-                    Cell cell = row.getCell(columnMetaData.getColIndex());
-                    List<ErrorDataItem> errorData = columnKeyErrorData.computeIfAbsent(columnMetaData.getKey(), k -> new ArrayList<>());
-                    switch (columnMetaData.getKey()) {
-                        case BindingSheetConstants.BATHROOM_NUMBER_COL_KEY -> {
-                            String toiletName = getCellValue(cell);
-                            validateToiletNameInRow(toiletName, errorData, toiletNameIdMap, toiletNameCounts, bindingItem);
-                        }
-                        case BindingSheetConstants.OCCUPIED_STATE_COL_KEY -> {
-                            String occupiedState = getCellValue(cell);
-                            validateOccupiedStateInRow(occupiedState, errorData, occupiedStateEntityKeyCounts, entityKeySet, bindingItem);
-                        }
-                        case BindingSheetConstants.ONLINE_STATE_COL_KEY -> {
-                            String onlineState = getCellValue(cell);
-                            validateOnlineStateInRow(onlineState, errorData, onlineStateEntityKeyCounts, entityKeySet, bindingItem);
-                        }
-                        case BindingSheetConstants.NOTIFICATION_COL_KEY -> {
-                            String notification = getCellValue(cell);
-                            validateNotificationInRow(notification, errorData, notificationEntityKeyCounts, entityKeySet, bindingItem);
-                        }
+            for (ColumnMetaData columnMetaData : getColumnMetaList()) {
+                Cell cell = row.getCell(columnMetaData.getColIndex());
+                List<ErrorDataItem> errorData = columnKeyErrorData.computeIfAbsent(columnMetaData.getKey(), k -> new ArrayList<>());
+                switch (columnMetaData.getKey()) {
+                    case BindingSheetConstants.BATHROOM_NUMBER_COL_KEY -> {
+                        String toiletName = getCellValue(cell);
+                        validateToiletNameInRow(toiletName, errorData, toiletNameIdMap, toiletNameCounts, bindingItem);
+                    }
+                    case BindingSheetConstants.OCCUPIED_STATE_COL_KEY -> {
+                        String occupiedState = getCellValue(cell);
+                        validateOccupiedStateInRow(occupiedState, errorData, occupiedStateEntityKeyCounts, entityKeySet, bindingItem);
+                    }
+                    case BindingSheetConstants.ONLINE_STATE_COL_KEY -> {
+                        String onlineState = getCellValue(cell);
+                        validateOnlineStateInRow(onlineState, errorData, onlineStateEntityKeyCounts, entityKeySet, bindingItem);
+                    }
+                    case BindingSheetConstants.NOTIFICATION_COL_KEY -> {
+                        String notification = getCellValue(cell);
+                        validateNotificationInRow(notification, errorData, notificationEntityKeyCounts, entityKeySet, bindingItem);
                     }
                 }
             }
@@ -161,6 +157,14 @@ public class BindingSheetParser {
         response.setSuccessData(successData);
         response.setFailedData(failedData);
         return response;
+    }
+
+    private Row getOrCreateRow(Sheet sheet, int rowIndex) {
+        Row row = sheet.getRow(rowIndex);
+        if (row == null) {
+            row = sheet.createRow(rowIndex);
+        }
+        return row;
     }
 
     private List<ErrorDataItem> buildTotalErrorData(Map<String, List<ErrorDataItem>> columnKeyErrorData) {
@@ -298,7 +302,7 @@ public class BindingSheetParser {
         return counts.get(key) > 1;
     }
 
-    private void validateBlankRow(Map<String, List<ErrorDataItem>> columnKeyErrorData) {
+    /*private void validateBlankRow(Map<String, List<ErrorDataItem>> columnKeyErrorData) {
         List<ErrorDataItem> toiletNameErrorData = columnKeyErrorData.computeIfAbsent(BindingSheetConstants.BATHROOM_NUMBER_COL_KEY, k -> new ArrayList<>());
         if (toiletNameErrorData.isEmpty()) {
             toiletNameErrorData.add(ErrorDataItem.of(BindingErrorCode.BINDING_LIST_BATHROOM_NUMBER_FILLING_INCOMPLETE.getErrorCode()));
@@ -318,7 +322,7 @@ public class BindingSheetParser {
         if (notificationErrorData.isEmpty()) {
             notificationErrorData.add(ErrorDataItem.of(BindingErrorCode.BINDING_LIST_NOTIFICATION_FILLING_INCOMPLETE.getErrorCode()));
         }
-    }
+    }*/
 
     private void validateToiletNameInRow(String toiletName,
                                          List<ErrorDataItem> errorData,

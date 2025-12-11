@@ -50,6 +50,8 @@ public class BindingSheetConstants {
 
     public static final int MAX_BATCH_NUMBER = 500;
 
+    public static final Integer ERROR_COL_ADDITIONAL_WIDTH = 6000;
+
     public static final int ADDITIONAL_COLUMN_WIDTH = 1000;
 
     public static final short HEADER_ROW_HEIGHT = 500;

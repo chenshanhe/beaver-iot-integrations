@@ -13,7 +13,6 @@ import org.springframework.web.multipart.MultipartFile;
 public class BindingBatchParseRequest {
     @NotBlank
     private String buildingKey;
-
     @NotNull
     private MultipartFile file;
 }

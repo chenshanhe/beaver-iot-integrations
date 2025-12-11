@@ -2,12 +2,11 @@ package com.milesight.beaveriot.integrations.odmshrinetoilet.service;
 
 import com.milesight.beaveriot.base.enums.ErrorCode;
 import com.milesight.beaveriot.base.exception.ServiceException;
+import com.milesight.beaveriot.base.utils.JsonUtils;
 import com.milesight.beaveriot.integrations.odmshrinetoilet.model.Building;
 import com.milesight.beaveriot.integrations.odmshrinetoilet.model.response.BindingListSheetParseResponse;
-import com.milesight.beaveriot.integrations.odmshrinetoilet.sheet.BindingSheetColumn;
-import com.milesight.beaveriot.integrations.odmshrinetoilet.sheet.BindingSheetConstants;
-import com.milesight.beaveriot.integrations.odmshrinetoilet.sheet.BindingSheetGenerator;
-import com.milesight.beaveriot.integrations.odmshrinetoilet.sheet.BindingSheetParser;
+import com.milesight.beaveriot.integrations.odmshrinetoilet.sheet.*;
+import com.milesight.beaveriot.integrations.odmshrinetoilet.sheet.model.BindingBatchError;
 import com.milesight.beaveriot.integrations.odmshrinetoilet.support.DataCenter;
 import org.apache.poi.ss.usermodel.Workbook;
 import org.springframework.stereotype.Service;
@@ -38,6 +37,14 @@ public class BindingBatchService {
         List<BindingSheetColumn> columns = getSheetColumnsByBuilding(building);
         BindingSheetParser parser = new BindingSheetParser(workbook, columns, building);
         return parser.validate();
+    }
+
+    public void fillError(Workbook workbook, String errorData, String buildingKey) {
+        Building building = DataCenter.getBuildingMap().get(buildingKey);
+        List<BindingSheetColumn> columns = getSheetColumnsByBuilding(building);
+        BindingSheetErrorApplier processor = new BindingSheetErrorApplier(workbook, columns.size());
+        BindingBatchError bindingBatchError = JsonUtils.fromJSON(errorData, BindingBatchError.class);
+        processor.apply(bindingBatchError);
     }
 
     private List<BindingSheetColumn> getSheetColumnsByBuilding(Building building) {

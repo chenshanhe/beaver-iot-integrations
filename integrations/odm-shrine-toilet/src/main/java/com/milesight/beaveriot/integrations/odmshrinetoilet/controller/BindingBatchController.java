@@ -4,6 +4,7 @@ import com.milesight.beaveriot.base.enums.ErrorCode;
 import com.milesight.beaveriot.base.exception.ServiceException;
 import com.milesight.beaveriot.base.response.ResponseBody;
 import com.milesight.beaveriot.base.response.ResponseBuilder;
+import com.milesight.beaveriot.integrations.odmshrinetoilet.model.request.BindingBatchErrorRequest;
 import com.milesight.beaveriot.integrations.odmshrinetoilet.model.request.BindingBatchParseRequest;
 import com.milesight.beaveriot.integrations.odmshrinetoilet.model.request.BindingBatchTemplateRequest;
 import com.milesight.beaveriot.integrations.odmshrinetoilet.model.response.BindingListSheetParseResponse;
@@ -68,6 +69,23 @@ public class BindingBatchController {
         } catch (Exception e) {
             throw ServiceException
                     .with(BindingErrorCode.BINDING_LIST_SHEET_PARSING_ERROR)
+                    .build();
+        }
+    }
+
+    @PostMapping("/fill-error")
+    public ResponseEntity<byte[]> fillBindingBatchError(@ModelAttribute @Valid BindingBatchErrorRequest request) {
+        try (Workbook workbook = WorkbookFactory.create(request.getFile().getInputStream())) {
+            String buildingKey = request.getBuildingKey();
+            bindingBatchService.fillError(workbook, request.getErrors(), buildingKey);
+            ByteArrayOutputStream bos = new ByteArrayOutputStream();
+            workbook.write(bos);
+            return ResponseEntity.ok()
+                    .headers(getFileHeaders(getFilePrefix() + "_" + buildingKey + "_error_messages.xlsx"))
+                    .body(bos.toByteArray());
+        } catch (IOException e) {
+            throw ServiceException
+                    .with(ErrorCode.SERVER_ERROR.getErrorCode(), "Fill device error failed in IO!")
                     .build();
         }
     }
