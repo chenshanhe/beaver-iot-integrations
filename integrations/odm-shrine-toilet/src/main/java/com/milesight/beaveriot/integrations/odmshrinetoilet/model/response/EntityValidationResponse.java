@@ -1,6 +1,6 @@
 package com.milesight.beaveriot.integrations.odmshrinetoilet.model.response;
 
-import com.milesight.beaveriot.integrations.odmshrinetoilet.model.ErrorData;
+import com.milesight.beaveriot.integrations.odmshrinetoilet.model.ErrorDataItem;
 import lombok.Data;
 
 import java.util.List;
@@ -13,7 +13,7 @@ import java.util.Map;
 @Data
 public class EntityValidationResponse {
     private SuccessData successData;
-    private List<ErrorData> errorData;
+    private List<ErrorDataItem> errorData;
 
     @Data
     public static class SuccessData {
