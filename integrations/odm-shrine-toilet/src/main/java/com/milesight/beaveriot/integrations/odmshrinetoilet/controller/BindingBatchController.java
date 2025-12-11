@@ -2,18 +2,21 @@ package com.milesight.beaveriot.integrations.odmshrinetoilet.controller;
 
 import com.milesight.beaveriot.base.enums.ErrorCode;
 import com.milesight.beaveriot.base.exception.ServiceException;
+import com.milesight.beaveriot.base.response.ResponseBody;
+import com.milesight.beaveriot.base.response.ResponseBuilder;
+import com.milesight.beaveriot.integrations.odmshrinetoilet.model.request.BindingBatchParseRequest;
 import com.milesight.beaveriot.integrations.odmshrinetoilet.model.request.BindingBatchTemplateRequest;
+import com.milesight.beaveriot.integrations.odmshrinetoilet.model.response.BindingListSheetParseResponse;
 import com.milesight.beaveriot.integrations.odmshrinetoilet.service.BindingBatchService;
+import com.milesight.beaveriot.integrations.odmshrinetoilet.enums.BindingErrorCode;
 import com.milesight.beaveriot.integrations.odmshrinetoilet.utils.Constants;
 import jakarta.validation.Valid;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.poi.ss.usermodel.Workbook;
+import org.apache.poi.ss.usermodel.WorkbookFactory;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
@@ -50,6 +53,23 @@ public class BindingBatchController {
         return ResponseEntity.ok()
                 .headers(getFileHeaders(getFilePrefix() + "_" + buildingKey + "_binding_import_template.xlsx"))
                 .body(bos.toByteArray());
+    }
+
+    @PostMapping("/parse")
+    public ResponseBody<BindingListSheetParseResponse> parseBatchFile(@ModelAttribute @Valid BindingBatchParseRequest request) {
+        try (Workbook workbook = WorkbookFactory.create(request.getFile().getInputStream())) {
+            return ResponseBuilder.success(bindingBatchService.parseTemplate(request.getBuildingKey(), workbook));
+        } catch (IOException e) {
+            throw ServiceException
+                    .with(ErrorCode.SERVER_ERROR.getErrorCode(), "Parsing binding list failed in IO!")
+                    .build();
+        } catch (ServiceException e) {
+            throw e;
+        } catch (Exception e) {
+            throw ServiceException
+                    .with(BindingErrorCode.BINDING_LIST_SHEET_PARSING_ERROR)
+                    .build();
+        }
     }
 
     private String getFilePrefix() {

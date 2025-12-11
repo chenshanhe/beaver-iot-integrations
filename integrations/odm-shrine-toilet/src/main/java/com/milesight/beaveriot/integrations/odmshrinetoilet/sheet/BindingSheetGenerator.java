@@ -23,13 +23,13 @@ public class BindingSheetGenerator {
 
     private XSSFWorkbook workbook;
 
-    private XSSFSheet deviceSheet;
+    private XSSFSheet bindingSheet;
 
     private final Map<String, XSSFSheet> hiddenSheetMap = new HashMap<>();
 
     private int optUsage = 0;
 
-    private DataValidationHelper deviceDataValidationHelper;
+    private DataValidationHelper bindingDataValidationHelper;
 
     public XSSFWorkbook getWorkbook() {
         if (workbook == null) {
@@ -40,15 +40,15 @@ public class BindingSheetGenerator {
     }
 
     private XSSFSheet getBindingSheet() {
-        if (deviceSheet == null) {
-            deviceSheet = getWorkbook().createSheet(BindingSheetConstants.BINDING_SHEET_NAME);
+        if (bindingSheet == null) {
+            bindingSheet = getWorkbook().createSheet(BindingSheetConstants.BINDING_SHEET_NAME);
 
             // create header row
-            deviceSheet.createRow(0);
-            deviceSheet.createFreezePane(0, 1);
+            bindingSheet.createRow(0);
+            bindingSheet.createFreezePane(0, 1);
         }
 
-        return deviceSheet;
+        return bindingSheet;
     }
 
     private Row getBindingSheetHeaderRow() {
@@ -80,23 +80,23 @@ public class BindingSheetGenerator {
         });
     }
 
-    private void applyDeviceInputConstraint(int col, DataValidationConstraint constraint) {
+    private void applyBindingInputConstraint(int col, DataValidationConstraint constraint) {
         CellRangeAddressList inputRange = new CellRangeAddressList(1, BindingSheetConstants.MAX_BATCH_NUMBER, col, col);
-        DataValidation validation = getDeviceDataValidationHelper().createValidation(constraint, inputRange);
+        DataValidation validation = getBindingDataValidationHelper().createValidation(constraint, inputRange);
         validation.setErrorStyle(DataValidation.ErrorStyle.STOP);
         validation.setShowErrorBox(true);
         getBindingSheet().addValidationData(validation);
     }
 
-    private DataValidationHelper getDeviceDataValidationHelper() {
-        if (deviceDataValidationHelper == null) {
-            deviceDataValidationHelper = new XSSFDataValidationHelper(getBindingSheet());
+    private DataValidationHelper getBindingDataValidationHelper() {
+        if (bindingDataValidationHelper == null) {
+            bindingDataValidationHelper = new XSSFDataValidationHelper(getBindingSheet());
         }
 
-        return deviceDataValidationHelper;
+        return bindingDataValidationHelper;
     }
 
-    private CellStyle generateDeviceHeaderStyle(BindingSheetColumn column) {
+    private CellStyle generateBindingHeaderStyle(BindingSheetColumn column) {
         XSSFCellStyle style = getWorkbook().createCellStyle();
 
         // set text alignment
@@ -158,7 +158,7 @@ public class BindingSheetGenerator {
         headerRow.setHeight(BindingSheetConstants.HEADER_ROW_HEIGHT);
         Cell cell = headerRow.createCell(columnIndex);
         cell.setCellValue(column.getName());
-        cell.setCellStyle(generateDeviceHeaderStyle(column));
+        cell.setCellStyle(generateBindingHeaderStyle(column));
         this.resolveInputConstraint(columnIndex, column);
         getBindingSheet().autoSizeColumn(columnIndex);
         getBindingSheet().setColumnWidth(columnIndex, getBindingSheet().getColumnWidth(columnIndex) +
@@ -238,11 +238,11 @@ public class BindingSheetGenerator {
             return null;
         }
 
-        return getDeviceDataValidationHelper().createCustomConstraint("AND(" + String.join(",", condList) + ")");
+        return getBindingDataValidationHelper().createCustomConstraint("AND(" + String.join(",", condList) + ")");
     }
 
     private DataValidationConstraint createBooleanColumnConstraint() {
-        return getDeviceDataValidationHelper().createExplicitListConstraint(new String[]{"TRUE", "FALSE"});
+        return getBindingDataValidationHelper().createExplicitListConstraint(new String[]{"TRUE", "FALSE"});
     }
 
     private DataValidationConstraint createEnumColumnConstraint(BindingSheetColumn column) {
@@ -254,24 +254,24 @@ public class BindingSheetGenerator {
                 .filter(StringUtils::hasText)
                 .sorted(String::compareTo)
                 .toList();
-        return getDeviceDataValidationHelper().createFormulaListConstraint(createOption(enums));
+        return getBindingDataValidationHelper().createFormulaListConstraint(createOption(enums));
     }
 
     private DataValidationConstraint createLongColumnConstraint(BindingSheetColumn column) {
         if (column.getMax() != null && column.getMin() != null) {
-            return getDeviceDataValidationHelper().createIntegerConstraint(
+            return getBindingDataValidationHelper().createIntegerConstraint(
                     DataValidationConstraint.OperatorType.BETWEEN,
                     String.valueOf(column.getMin().longValue()),
                     String.valueOf(column.getMax().longValue())
             );
         } else if (column.getMax() != null) {
-            return getDeviceDataValidationHelper().createIntegerConstraint(
+            return getBindingDataValidationHelper().createIntegerConstraint(
                     DataValidationConstraint.OperatorType.LESS_OR_EQUAL,
                     String.valueOf(column.getMax().longValue()),
                     null
             );
         } else if (column.getMin() != null) {
-            return getDeviceDataValidationHelper().createIntegerConstraint(
+            return getBindingDataValidationHelper().createIntegerConstraint(
                     DataValidationConstraint.OperatorType.GREATER_OR_EQUAL,
                     String.valueOf(column.getMin().longValue()),
                     null
@@ -291,19 +291,19 @@ public class BindingSheetGenerator {
         }
 
         if (column.getMax() != null && column.getMin() != null) {
-            return getDeviceDataValidationHelper().createDecimalConstraint(
+            return getBindingDataValidationHelper().createDecimalConstraint(
                     DataValidationConstraint.OperatorType.BETWEEN,
                     String.valueOf(column.getMin()),
                     String.valueOf(column.getMax())
             );
         } else if (column.getMax() != null) {
-            return getDeviceDataValidationHelper().createDecimalConstraint(
+            return getBindingDataValidationHelper().createDecimalConstraint(
                     DataValidationConstraint.OperatorType.LESS_OR_EQUAL,
                     String.valueOf(column.getMax()),
                     null
             );
         } else if (column.getMin() != null) {
-            return getDeviceDataValidationHelper().createDecimalConstraint(
+            return getBindingDataValidationHelper().createDecimalConstraint(
                     DataValidationConstraint.OperatorType.GREATER_OR_EQUAL,
                     String.valueOf(column.getMin()),
                     null
@@ -325,7 +325,7 @@ public class BindingSheetGenerator {
         }
 
         if (constraint != null) {
-            this.applyDeviceInputConstraint(columnIndex, constraint);
+            this.applyBindingInputConstraint(columnIndex, constraint);
         }
     }
 }
