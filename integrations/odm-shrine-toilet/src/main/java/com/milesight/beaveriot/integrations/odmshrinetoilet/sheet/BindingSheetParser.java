@@ -302,28 +302,6 @@ public class BindingSheetParser {
         return counts.get(key) > 1;
     }
 
-    /*private void validateBlankRow(Map<String, List<ErrorDataItem>> columnKeyErrorData) {
-        List<ErrorDataItem> toiletNameErrorData = columnKeyErrorData.computeIfAbsent(BindingSheetConstants.BATHROOM_NUMBER_COL_KEY, k -> new ArrayList<>());
-        if (toiletNameErrorData.isEmpty()) {
-            toiletNameErrorData.add(ErrorDataItem.of(BindingErrorCode.BINDING_LIST_BATHROOM_NUMBER_FILLING_INCOMPLETE.getErrorCode()));
-        }
-
-        List<ErrorDataItem> occupiedStateErrorData = columnKeyErrorData.computeIfAbsent(BindingSheetConstants.OCCUPIED_STATE_COL_KEY, k -> new ArrayList<>());
-        if (occupiedStateErrorData.isEmpty()) {
-            occupiedStateErrorData.add(ErrorDataItem.of(BindingErrorCode.BINDING_LIST_OCCUPIED_STATE_FILLING_INCOMPLETE.getErrorCode()));
-        }
-
-        List<ErrorDataItem> onlineStateErrorData = columnKeyErrorData.computeIfAbsent(BindingSheetConstants.ONLINE_STATE_COL_KEY, k -> new ArrayList<>());
-        if (onlineStateErrorData.isEmpty()) {
-            onlineStateErrorData.add(ErrorDataItem.of(BindingErrorCode.BINDING_LIST_ONLINE_STATE_FILLING_INCOMPLETE.getErrorCode()));
-        }
-
-        List<ErrorDataItem> notificationErrorData = columnKeyErrorData.computeIfAbsent(BindingSheetConstants.NOTIFICATION_COL_KEY, k -> new ArrayList<>());
-        if (notificationErrorData.isEmpty()) {
-            notificationErrorData.add(ErrorDataItem.of(BindingErrorCode.BINDING_LIST_NOTIFICATION_FILLING_INCOMPLETE.getErrorCode()));
-        }
-    }*/
-
     private void validateToiletNameInRow(String toiletName,
                                          List<ErrorDataItem> errorData,
                                          Map<String, String> toiletNameIdMap,
