@@ -136,7 +136,7 @@ public class BindingSheetParser {
                 validateOnlineStateEntity(bindingItem.getOnlineState(), onlineStateErrorData, onlineStateEntityKeyCounts, entityMap);
 
                 List<ErrorDataItem> notificationErrorData = columnKeyErrorData.computeIfAbsent(BindingSheetConstants.NOTIFICATION_COL_KEY, k -> new ArrayList<>());
-                validateNotificationEntity(bindingItem.getEntityKeySet(), notificationErrorData, notificationEntityKeyCounts, entityMap);
+                validateNotificationEntities(notificationErrorData, notificationEntityKeyCounts, entityMap);
             }
         }
 
@@ -245,9 +245,9 @@ public class BindingSheetParser {
         }
     }
 
-    private void validateNotificationEntity(Set<String> entityKeys, List<ErrorDataItem> errorData, Map<String, Integer> notificationEntityKeyCounts, Map<String, Entity> entityMap) {
+    private void validateNotificationEntities(List<ErrorDataItem> errorData, Map<String, Integer> notificationEntityKeyCounts, Map<String, Entity> entityMap) {
         if (errorData.isEmpty()) {
-            for (String entityKey : entityKeys) {
+            for (String entityKey : notificationEntityKeyCounts.keySet()) {
                 Entity entity = entityMap.get(entityKey);
                 if (entity == null) {
                     errorData.add(ErrorDataItem.of(BindingErrorCode.BINDING_LIST_NOTIFICATION_ENTITY_NOT_EXIST.getErrorCode()));
@@ -257,7 +257,7 @@ public class BindingSheetParser {
         }
 
         if (errorData.isEmpty()) {
-            for (String entityKey : entityKeys) {
+            for (String entityKey : notificationEntityKeyCounts.keySet()) {
                 if (isKeyDuplicate(notificationEntityKeyCounts, entityKey)) {
                     errorData.add(ErrorDataItem.of(BindingErrorCode.BINDING_LIST_NOTIFICATION_ENTITY_DUPLICATE.getErrorCode()));
                     break;
