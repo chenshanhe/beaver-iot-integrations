@@ -221,8 +221,8 @@ public class BindingSheetParser {
     }
 
     private void validateToiletNameDuplicate(String toiletName,
-                                              List<ErrorDataItem> errorData,
-                                              Map<String, Integer> toiletNameCounts) {
+                                             List<ErrorDataItem> errorData,
+                                             Map<String, Integer> toiletNameCounts) {
         if (errorData.isEmpty()) {
             if (isKeyDuplicate(toiletNameCounts, toiletName)) {
                 errorData.add(ErrorDataItem.of(BindingErrorCode.BINDING_LIST_BATHROOM_NUMBER_DUPLICATE.getErrorCode()));
@@ -380,10 +380,10 @@ public class BindingSheetParser {
     }
 
     private void validateOnlineStateInRow(String onlineState,
-                                            List<ErrorDataItem> errorData,
-                                            Map<String, Integer> onlineStateEntityKeyCounts,
-                                            Set<String> entityKeySet,
-                                            BindingItem bindingItem) {
+                                          List<ErrorDataItem> errorData,
+                                          Map<String, Integer> onlineStateEntityKeyCounts,
+                                          Set<String> entityKeySet,
+                                          BindingItem bindingItem) {
         if (errorData.isEmpty()) {
             if (!validateNotBlank(onlineState)) {
                 errorData.add(ErrorDataItem.of(BindingErrorCode.BINDING_LIST_ONLINE_STATE_FILLING_INCOMPLETE.getErrorCode()));
