@@ -7,7 +7,7 @@ import com.milesight.beaveriot.base.response.ResponseBuilder;
 import com.milesight.beaveriot.context.api.EntityServiceProvider;
 import com.milesight.beaveriot.context.integration.model.Entity;
 import com.milesight.beaveriot.integrations.odmshrinetoilet.enums.BindingErrorCode;
-import com.milesight.beaveriot.integrations.odmshrinetoilet.model.ErrorData;
+import com.milesight.beaveriot.integrations.odmshrinetoilet.model.ErrorDataItem;
 import com.milesight.beaveriot.integrations.odmshrinetoilet.model.request.EntityValidationRequest;
 import com.milesight.beaveriot.integrations.odmshrinetoilet.model.response.EntityValidationResponse;
 import com.milesight.beaveriot.integrations.odmshrinetoilet.utils.Constants;
@@ -71,7 +71,7 @@ public class EntityValidationController {
                     ));
             response.setSuccessData(EntityValidationResponse.SuccessData.of(entityKeyId));
         } else {
-            List<ErrorData> errorData = List.of(ErrorData.of(BindingErrorCode.BINDING_LIST_NOTIFICATION_ENTITY_NOT_EXIST.getErrorCode(), Collections.emptyMap()));
+            List<ErrorDataItem> errorData = List.of(ErrorDataItem.of(BindingErrorCode.BINDING_LIST_NOTIFICATION_ENTITY_NOT_EXIST.getErrorCode()));
             response.setErrorData(errorData);
         }
         return ResponseBuilder.success(response);

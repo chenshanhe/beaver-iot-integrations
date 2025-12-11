@@ -3,9 +3,11 @@ package com.milesight.beaveriot.integrations.odmshrinetoilet.service;
 import com.milesight.beaveriot.base.enums.ErrorCode;
 import com.milesight.beaveriot.base.exception.ServiceException;
 import com.milesight.beaveriot.integrations.odmshrinetoilet.model.Building;
+import com.milesight.beaveriot.integrations.odmshrinetoilet.model.response.BindingListSheetParseResponse;
 import com.milesight.beaveriot.integrations.odmshrinetoilet.sheet.BindingSheetColumn;
 import com.milesight.beaveriot.integrations.odmshrinetoilet.sheet.BindingSheetConstants;
 import com.milesight.beaveriot.integrations.odmshrinetoilet.sheet.BindingSheetGenerator;
+import com.milesight.beaveriot.integrations.odmshrinetoilet.sheet.BindingSheetParser;
 import com.milesight.beaveriot.integrations.odmshrinetoilet.support.DataCenter;
 import org.apache.poi.ss.usermodel.Workbook;
 import org.springframework.stereotype.Service;
@@ -29,6 +31,13 @@ public class BindingBatchService {
         BindingSheetGenerator bindingSheetGenerator = new BindingSheetGenerator();
         columns.forEach(bindingSheetGenerator::addColumn);
         return bindingSheetGenerator.getWorkbook();
+    }
+
+    public BindingListSheetParseResponse parseTemplate(String buildingKey, Workbook workbook) {
+        Building building = DataCenter.getBuildingMap().get(buildingKey);
+        List<BindingSheetColumn> columns = getSheetColumnsByBuilding(building);
+        BindingSheetParser parser = new BindingSheetParser(workbook, columns, building);
+        return parser.validate();
     }
 
     private List<BindingSheetColumn> getSheetColumnsByBuilding(Building building) {
