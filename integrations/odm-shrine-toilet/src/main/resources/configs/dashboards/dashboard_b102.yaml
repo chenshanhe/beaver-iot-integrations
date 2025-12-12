@@ -5,6 +5,7 @@ cover_data: public/default-covers/yellow.png
 attributes:
   editable: true
   deletable: false
+  order: 3
 canvases:
   - key: canvas.b102.main
     ref: configs/canvases/canvas_b102_main.yaml
