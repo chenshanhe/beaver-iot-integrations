@@ -44,7 +44,7 @@ public class OdmShrineToiletService {
     }
 
     public void initPresetResources() {
-        initPresetDashboards(DataCenter.configIndex);
+        initPresetDashboards(DataCenter.getConfigIndex());
     }
 
     public void initPresetDashboards(ConfigIndex configIndex) {

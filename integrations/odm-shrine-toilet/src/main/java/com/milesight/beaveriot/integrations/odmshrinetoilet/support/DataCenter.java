@@ -16,7 +16,8 @@ import java.util.Map;
  * @date 2025/12/8 11:33
  **/
 public class DataCenter {
-    public static ConfigIndex configIndex;
+    @Getter
+    private static ConfigIndex configIndex;
     @Getter
     private static final Map<String, Building> buildingMap = new HashMap<>();
     @Getter
@@ -32,11 +33,10 @@ public class DataCenter {
     }
 
     private static void initConfigIndex() {
-        ConfigIndex configIndex = ResourceLoader.loadResource(ConfigIndex.RESOURCE_PATH, ConfigIndex.class);
+        configIndex = ResourceLoader.loadResource(ConfigIndex.RESOURCE_PATH, ConfigIndex.class);
         if (configIndex == null) {
             throw new IllegalArgumentException(MessageFormat.format("Configs index is empty. Check that the resource {0} is valid", ConfigIndex.RESOURCE_PATH));
         }
-        DataCenter.configIndex = configIndex;
     }
 
     private static void initBuildings(ConfigIndex configIndex) {
