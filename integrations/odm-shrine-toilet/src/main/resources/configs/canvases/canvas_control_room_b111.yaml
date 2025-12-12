@@ -2,6 +2,7 @@ name: B111
 attributes:
   widgets_addable: false
   widgets_deletable: false
+  fullscreen: 8
 widgets:
   - binding_building:
       building_key: b111
