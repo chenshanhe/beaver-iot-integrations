@@ -52,15 +52,7 @@ public class EntityValidationController {
         }
 
         Map<String, Entity> entities = entityServiceProvider.findByKeys(entityKeys);
-        boolean isEntityExist = !CollectionUtils.isEmpty(entities);
-        if (isEntityExist) {
-            for (String entityKey : entityKeys) {
-                if (!entities.containsKey(entityKey)) {
-                    isEntityExist = false;
-                    break;
-                }
-            }
-        }
+        boolean isEntityExist = !CollectionUtils.isEmpty(entities) && entities.keySet().containsAll(entityKeys);
 
         EntityValidationResponse response = new EntityValidationResponse();
         if (isEntityExist) {
