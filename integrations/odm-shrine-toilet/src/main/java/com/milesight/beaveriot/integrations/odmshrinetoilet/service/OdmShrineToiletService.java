@@ -35,7 +35,6 @@ import java.util.Map;
 @Slf4j
 @Service
 public class OdmShrineToiletService {
-    private static final String RESOURCE_PATH_CONFIG_INDEX = "configs/index.yaml";
     private final DashboardServiceProvider dashboardServiceProvider;
     private final CanvasServiceProvider canvasServiceProvider;
 
@@ -45,48 +44,19 @@ public class OdmShrineToiletService {
     }
 
     public void initPresetResources() {
-        ConfigIndex configIndex = ResourceLoader.loadResource(RESOURCE_PATH_CONFIG_INDEX, ConfigIndex.class);
-        if (configIndex == null) {
-            throw new IllegalArgumentException(MessageFormat.format("Configs index is empty. Check that the resource {0} is valid", RESOURCE_PATH_CONFIG_INDEX));
-        }
-
-        initPresetBuildings(configIndex);
-        initPresetDashboards(configIndex);
-    }
-
-    public void initPresetBuildings(ConfigIndex configIndex) {
-        if (CollectionUtils.isEmpty(configIndex.getBuildings())) {
-            throw new IllegalArgumentException(MessageFormat.format("Building is empty. Check that the resource {0} is valid", RESOURCE_PATH_CONFIG_INDEX));
-        }
-
-        configIndex.getBuildings().forEach(buildingRef -> {
-            String buildingKey = buildingRef.getKey();
-            if (StringUtils.isEmpty(buildingKey)) {
-                throw new IllegalArgumentException(MessageFormat.format("Building key is empty. Check that the resource {0} is valid", buildingRef));
-            }
-
-            BuildingTemplate buildingTemplate = ResourceLoader.loadResource(buildingRef.getRef(), BuildingTemplate.class);
-            if (buildingTemplate == null) {
-                throw new IllegalArgumentException(MessageFormat.format("Building is not found. Check that the resource {0} is valid", buildingRef.getRef()));
-            }
-
-            Building building = buildingTemplate.toBuilding();
-            building.setKey(buildingKey);
-            DataCenter.getBuildingMap().put(buildingKey, building);
-            DataCenter.getBuildingTemplateMap().put(buildingKey, buildingTemplate);
-        });
+        initPresetDashboards(DataCenter.configIndex);
     }
 
     public void initPresetDashboards(ConfigIndex configIndex) {
         if (CollectionUtils.isEmpty(configIndex.getDashboards())) {
-            throw new IllegalArgumentException(MessageFormat.format("Dashboard is empty. Check that the resource {0} is valid", RESOURCE_PATH_CONFIG_INDEX));
+            throw new IllegalArgumentException(MessageFormat.format("Dashboard is empty. Check that the resource {0} is valid", ConfigIndex.RESOURCE_PATH));
         }
 
         Map<String, Long> presetDashboardMap = getPresetDashboardMap();
         configIndex.getDashboards().forEach(dashboardTemplateRef -> {
             String dashboardKey = dashboardTemplateRef.getKey();
             if (StringUtils.isEmpty(dashboardKey)) {
-                log.warn("Dashboard key is empty. Check that the resource {} is valid", RESOURCE_PATH_CONFIG_INDEX);
+                log.warn("Dashboard key is empty. Check that the resource {} is valid", ConfigIndex.RESOURCE_PATH);
                 return;
             }
 

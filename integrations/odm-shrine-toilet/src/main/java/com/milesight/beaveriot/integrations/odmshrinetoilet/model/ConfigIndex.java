@@ -10,6 +10,7 @@ import java.util.List;
  **/
 @Data
 public class ConfigIndex {
+    public static final String RESOURCE_PATH = "configs/index.yaml";
     private List<BuildingRef> buildings;
     private List<DashboardTemplateRef> dashboards;
 }
