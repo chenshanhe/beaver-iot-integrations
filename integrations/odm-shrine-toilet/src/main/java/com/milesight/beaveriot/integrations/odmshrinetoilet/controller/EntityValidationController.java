@@ -50,17 +50,17 @@ public class EntityValidationController {
                     .with(ErrorCode.SERVER_ERROR.getErrorCode(), "Entity keys must not be empty")
                     .build();
         }
+        List<String> distinctEntityKeys = entityKeys.stream().distinct().toList();
 
-        Map<String, Entity> entities = entityServiceProvider.findByKeys(entityKeys);
-        boolean isEntityExist = !CollectionUtils.isEmpty(entities) && entities.keySet().containsAll(entityKeys);
+        Map<String, Entity> entities = entityServiceProvider.findByKeys(distinctEntityKeys);
+        boolean isEntityExist = !CollectionUtils.isEmpty(entities) && entities.keySet().containsAll(distinctEntityKeys);
 
         EntityValidationResponse response = new EntityValidationResponse();
         if (isEntityExist) {
-            Map<String, String> entityKeyId = entities.values().stream()
-                    .collect(Collectors.toMap(
-                            Entity::getKey,
-                            entity -> String.valueOf(entity.getId())
-                    ));
+            Map<String, String> entityKeyId = distinctEntityKeys.stream().collect(Collectors.toMap(
+                    entityKey -> entityKey,
+                    entityKey -> String.valueOf(entities.get(entityKey).getId())
+            ));
             response.setSuccessData(EntityValidationResponse.SuccessData.of(entityKeyId));
         } else {
             List<ErrorDataItem> errorData = List.of(ErrorDataItem.of(BindingErrorCode.BINDING_LIST_NOTIFICATION_ENTITY_NOT_EXIST.getErrorCode()));
