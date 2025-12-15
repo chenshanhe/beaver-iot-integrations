@@ -22,6 +22,7 @@ import org.apache.poi.ss.usermodel.Workbook;
 import org.springframework.util.CollectionUtils;
 
 import java.util.*;
+import java.util.stream.Collectors;
 
 /**
  * @author Luxb
@@ -202,13 +203,10 @@ public class BindingSheetParser {
         successDataItem.setDeviceStatus(bindingItem.getDeviceStatus());
         successDataItem.setNotification(bindingItem.getNotification());
 
-        Map<String, String> entityKeyToId = new HashMap<>();
-        bindingItem.getEntityKeySet().forEach(entityKey -> {
-            Entity entity = entityMap.get(entityKey);
-            if (entity != null) {
-                entityKeyToId.put(entityKey, String.valueOf(entity.getId()));
-            }
-        });
+        Map<String, String> entityKeyToId = bindingItem.getEntityKeySet().stream()
+                .map(entityMap::get)
+                .filter(Objects::nonNull)
+                .collect(Collectors.toMap(Entity::getKey, entity -> String.valueOf(entity.getId())));
         successDataItem.setEntityKeyToId(entityKeyToId);
         return successDataItem;
     }
@@ -452,7 +450,7 @@ public class BindingSheetParser {
                     entityKeySet.add(notificationModel.getBattery());
                 } else {
                     if (errorData.isEmpty()) {
-                        errorData.add(ErrorDataItem.of(BindingErrorCode.BINDING_LIST_NOTIFICATION_ENTITY_NOT_EXIST.getErrorCode()));
+                        errorData.add(ErrorDataItem.of(BindingErrorCode.BINDING_LIST_NOTIFICATION_KEY_OR_VALUE_INCOMPLETE.getErrorCode()));
                     }
                 }
             }
