@@ -25,7 +25,7 @@ public class BindingSheetConstants {
 
     public static final Integer DEVICE_STATUS_COL_ADDITIONAL_WIDTH = 6000;
 
-    public static final String NOTIFICATION_COL_NAME = "notification";
+    public static final String NOTIFICATION_COL_NAME = "Notification";
 
     public static final String NOTIFICATION_COL_KEY = "notification";
 
