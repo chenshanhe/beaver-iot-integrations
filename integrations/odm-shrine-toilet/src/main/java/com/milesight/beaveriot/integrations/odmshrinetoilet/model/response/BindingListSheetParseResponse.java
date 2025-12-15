@@ -28,7 +28,7 @@ public class BindingListSheetParseResponse {
         private String toiletId;
         private String toiletName;
         private String occupiedState;
-        private String onlineState;
+        private String deviceStatus;
         private String notification;
         private Map<String, String> entityKeyToId = new HashMap<>();
     }

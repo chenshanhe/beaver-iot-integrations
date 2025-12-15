@@ -7,23 +7,23 @@ package com.milesight.beaveriot.integrations.odmshrinetoilet.sheet;
 public class BindingSheetConstants {
     private BindingSheetConstants() {}
 
-    public static final String BATHROOM_NUMBER_COL_NAME = "bathroom number";
+    public static final String BATHROOM_NUMBER_COL_NAME = "Bathroom number";
 
     public static final String BATHROOM_NUMBER_COL_KEY = "bathroom-number";
 
     public static final Integer BATHROOM_NUMBER_COL_ADDITIONAL_WIDTH = 1000;
 
-    public static final String OCCUPIED_STATE_COL_NAME = "occupied state";
+    public static final String OCCUPIED_STATE_COL_NAME = "Occupied state";
 
     public static final String OCCUPIED_STATE_COL_KEY = "occupied-state";
 
     public static final Integer OCCUPIED_STATE_COL_ADDITIONAL_WIDTH = 6000;
 
-    public static final String ONLINE_STATE_COL_NAME = "online state";
+    public static final String DEVICE_STATUS_COL_NAME = "Device status";
 
-    public static final String ONLINE_STATE_COL_KEY = "online-state";
+    public static final String DEVICE_STATUS_COL_KEY = "device-status";
 
-    public static final Integer ONLINE_STATE_COL_ADDITIONAL_WIDTH = 6000;
+    public static final Integer DEVICE_STATUS_COL_ADDITIONAL_WIDTH = 6000;
 
     public static final String NOTIFICATION_COL_NAME = "notification";
 

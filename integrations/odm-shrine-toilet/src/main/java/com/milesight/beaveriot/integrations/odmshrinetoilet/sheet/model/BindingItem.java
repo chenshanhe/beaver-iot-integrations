@@ -16,7 +16,7 @@ public class BindingItem {
     private Integer rowId;
     private String toiletName;
     private String occupiedState;
-    private String onlineState;
+    private String deviceStatus;
     private String notification;
     private List<Notification> notifications;
     private Set<String> entityKeySet = new HashSet<>();

@@ -74,7 +74,7 @@ public class BindingSheetParser {
         Map<Integer, Map<String, List<ErrorDataItem>>> rowIdColumnKeyErrorData = new HashMap<>();
         Map<String, Integer> toiletNameCounts = new HashMap<>();
         Map<String, Integer> occupiedStateEntityKeyCounts = new HashMap<>();
-        Map<String, Integer> onlineStateEntityKeyCounts = new HashMap<>();
+        Map<String, Integer> deviceStatusEntityKeyCounts = new HashMap<>();
         Map<String, Integer> notificationEntityKeyCounts = new HashMap<>();
         Map<String, String> toiletNameIdMap = building.getToiletNameIdMap();
         Set<String> entityKeySet = new HashSet<>();
@@ -100,9 +100,9 @@ public class BindingSheetParser {
                         String occupiedState = getCellValue(cell);
                         validateOccupiedStateInRow(occupiedState, errorData, occupiedStateEntityKeyCounts, entityKeySet, bindingItem);
                     }
-                    case BindingSheetConstants.ONLINE_STATE_COL_KEY -> {
-                        String onlineState = getCellValue(cell);
-                        validateOnlineStateInRow(onlineState, errorData, onlineStateEntityKeyCounts, entityKeySet, bindingItem);
+                    case BindingSheetConstants.DEVICE_STATUS_COL_KEY -> {
+                        String deviceStatus = getCellValue(cell);
+                        validateDeviceStatusInRow(deviceStatus, errorData, deviceStatusEntityKeyCounts, entityKeySet, bindingItem);
                     }
                     case BindingSheetConstants.NOTIFICATION_COL_KEY -> {
                         String notification = getCellValue(cell);
@@ -128,8 +128,8 @@ public class BindingSheetParser {
                 List<ErrorDataItem> occupiedStateErrorData = columnKeyErrorData.computeIfAbsent(BindingSheetConstants.OCCUPIED_STATE_COL_KEY, k -> new ArrayList<>());
                 validateOccupiedStateEntity(bindingItem.getOccupiedState(), occupiedStateErrorData, occupiedStateEntityKeyCounts, entityMap);
 
-                List<ErrorDataItem> onlineStateErrorData = columnKeyErrorData.computeIfAbsent(BindingSheetConstants.ONLINE_STATE_COL_KEY, k -> new ArrayList<>());
-                validateOnlineStateEntity(bindingItem.getOnlineState(), onlineStateErrorData, onlineStateEntityKeyCounts, entityMap);
+                List<ErrorDataItem> deviceStatusErrorData = columnKeyErrorData.computeIfAbsent(BindingSheetConstants.DEVICE_STATUS_COL_KEY, k -> new ArrayList<>());
+                validateDeviceStatusEntity(bindingItem.getDeviceStatus(), deviceStatusErrorData, deviceStatusEntityKeyCounts, entityMap);
 
                 List<ErrorDataItem> notificationErrorData = columnKeyErrorData.computeIfAbsent(BindingSheetConstants.NOTIFICATION_COL_KEY, k -> new ArrayList<>());
                 validateNotificationEntities(notificationErrorData, notificationEntityKeyCounts, entityMap);
@@ -180,9 +180,9 @@ public class BindingSheetParser {
             totalErrorData.addAll(occupiedStateErrorData);
         }
 
-        List<ErrorDataItem> onlineStateErrorData = columnKeyErrorData.computeIfAbsent(BindingSheetConstants.ONLINE_STATE_COL_KEY, k -> new ArrayList<>());
-        if (!onlineStateErrorData.isEmpty()) {
-            totalErrorData.addAll(onlineStateErrorData);
+        List<ErrorDataItem> deviceStatusErrorData = columnKeyErrorData.computeIfAbsent(BindingSheetConstants.DEVICE_STATUS_COL_KEY, k -> new ArrayList<>());
+        if (!deviceStatusErrorData.isEmpty()) {
+            totalErrorData.addAll(deviceStatusErrorData);
         }
 
         List<ErrorDataItem> notificationErrorData = columnKeyErrorData.computeIfAbsent(BindingSheetConstants.NOTIFICATION_COL_KEY, k -> new ArrayList<>());
@@ -199,7 +199,7 @@ public class BindingSheetParser {
         successDataItem.setToiletId(toiletId);
         successDataItem.setToiletName(bindingItem.getToiletName());
         successDataItem.setOccupiedState(bindingItem.getOccupiedState());
-        successDataItem.setOnlineState(bindingItem.getOnlineState());
+        successDataItem.setDeviceStatus(bindingItem.getDeviceStatus());
         successDataItem.setNotification(bindingItem.getNotification());
 
         Map<String, String> entityKeyToId = new HashMap<>();
@@ -270,21 +270,21 @@ public class BindingSheetParser {
         }
     }
 
-    private void validateOnlineStateEntity(String onlineState, List<ErrorDataItem> errorData, Map<String, Integer> onlineStateEntityKeyCounts, Map<String, Entity> entityMap) {
+    private void validateDeviceStatusEntity(String deviceStatus, List<ErrorDataItem> errorData, Map<String, Integer> deviceStatusEntityKeyCounts, Map<String, Entity> entityMap) {
         if (errorData.isEmpty()) {
-            Entity entity = entityMap.get(onlineState);
+            Entity entity = entityMap.get(deviceStatus);
             if (entity == null) {
-                errorData.add(ErrorDataItem.of(BindingErrorCode.BINDING_LIST_ONLINE_STATE_ENTITY_NOT_EXIST.getErrorCode()));
+                errorData.add(ErrorDataItem.of(BindingErrorCode.BINDING_LIST_DEVICE_STATUS_ENTITY_NOT_EXIST.getErrorCode()));
             } else {
                 if (!validateEntity(entity, EntityValueType.STRING)) {
-                    errorData.add(ErrorDataItem.of(BindingErrorCode.BINDING_LIST_ONLINE_STATE_ENTITY_INVALID.getErrorCode()));
+                    errorData.add(ErrorDataItem.of(BindingErrorCode.BINDING_LIST_DEVICE_STATUS_ENTITY_INVALID.getErrorCode()));
                 }
             }
         }
 
         if (errorData.isEmpty()) {
-            if (isKeyDuplicate(onlineStateEntityKeyCounts, onlineState)) {
-                errorData.add(ErrorDataItem.of(BindingErrorCode.BINDING_LIST_ONLINE_STATE_ENTITY_DUPLICATE.getErrorCode()));
+            if (isKeyDuplicate(deviceStatusEntityKeyCounts, deviceStatus)) {
+                errorData.add(ErrorDataItem.of(BindingErrorCode.BINDING_LIST_DEVICE_STATUS_ENTITY_DUPLICATE.getErrorCode()));
             }
         }
     }
@@ -357,30 +357,30 @@ public class BindingSheetParser {
         bindingItem.setOccupiedState(occupiedState);
     }
 
-    private void validateOnlineStateInRow(String onlineState,
-                                          List<ErrorDataItem> errorData,
-                                          Map<String, Integer> onlineStateEntityKeyCounts,
-                                          Set<String> entityKeySet,
-                                          BindingItem bindingItem) {
+    private void validateDeviceStatusInRow(String deviceStatus,
+                                           List<ErrorDataItem> errorData,
+                                           Map<String, Integer> deviceStatusEntityKeyCounts,
+                                           Set<String> entityKeySet,
+                                           BindingItem bindingItem) {
         if (errorData.isEmpty()) {
-            if (!validateNotBlank(onlineState)) {
-                errorData.add(ErrorDataItem.of(BindingErrorCode.BINDING_LIST_ONLINE_STATE_FILLING_INCOMPLETE.getErrorCode()));
+            if (!validateNotBlank(deviceStatus)) {
+                errorData.add(ErrorDataItem.of(BindingErrorCode.BINDING_LIST_DEVICE_STATUS_FILLING_INCOMPLETE.getErrorCode()));
             }
         }
 
         if (errorData.isEmpty()) {
-            if (validateLength(onlineState)) {
-                bindingItem.getEntityKeySet().add(onlineState.trim());
-                entityKeySet.add(onlineState.trim());
+            if (validateLength(deviceStatus)) {
+                bindingItem.getEntityKeySet().add(deviceStatus.trim());
+                entityKeySet.add(deviceStatus.trim());
             } else {
-                errorData.add(ErrorDataItem.of(BindingErrorCode.BINDING_LIST_ONLINE_STATE_TOO_LONG.getErrorCode()));
+                errorData.add(ErrorDataItem.of(BindingErrorCode.BINDING_LIST_DEVICE_STATUS_TOO_LONG.getErrorCode()));
             }
         }
-        onlineState = onlineState.trim();
+        deviceStatus = deviceStatus.trim();
 
-        accumulateCount(onlineStateEntityKeyCounts, onlineState);
+        accumulateCount(deviceStatusEntityKeyCounts, deviceStatus);
 
-        bindingItem.setOnlineState(onlineState);
+        bindingItem.setDeviceStatus(deviceStatus);
     }
 
     private void validateNotificationInRow(String notification,

@@ -51,7 +51,7 @@ public class BindingBatchService {
         return List.of(
                 getBathroomNumberColumn(building),
                 getOccupiedStateColumn(),
-                getOnlineStateColumn(),
+                getDeviceStatusColumn(),
                 getNotificationColumn()
         );
     }
@@ -81,14 +81,14 @@ public class BindingBatchService {
                 .build();
     }
 
-    private BindingSheetColumn getOnlineStateColumn() {
+    private BindingSheetColumn getDeviceStatusColumn() {
         return BindingSheetColumn.builder()
-                .name(BindingSheetConstants.ONLINE_STATE_COL_NAME)
-                .key(BindingSheetConstants.ONLINE_STATE_COL_KEY)
+                .name(BindingSheetConstants.DEVICE_STATUS_COL_NAME)
+                .key(BindingSheetConstants.DEVICE_STATUS_COL_KEY)
                 .type(BindingSheetColumn.COLUMN_TYPE_TEXT)
                 .minLength(BindingSheetConstants.COLUMN_MIN_LENGTH)
                 .maxLength(BindingSheetConstants.COLUMN_MAX_LENGTH)
-                .additionalWidth(BindingSheetConstants.ONLINE_STATE_COL_ADDITIONAL_WIDTH)
+                .additionalWidth(BindingSheetConstants.DEVICE_STATUS_COL_ADDITIONAL_WIDTH)
                 .required(true)
                 .build();
     }
