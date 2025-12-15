@@ -14,7 +14,7 @@ import java.util.Set;
 public class BindingItem {
     public static final int MAX_NOTIFICATION_ARRAY_SIZE = 2;
     private Integer rowId;
-    private String toiletName;
+    private String toiletNumber;
     private String occupiedState;
     private String deviceStatus;
     private String notification;

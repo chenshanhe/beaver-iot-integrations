@@ -9,7 +9,7 @@ import lombok.Data;
 @Data
 public class Toilet {
     private String id;
-    private String name;
+    private String number;
     private ToiletType type = ToiletType.STANDARD;
 
     public enum ToiletType {

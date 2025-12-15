@@ -1,5 +1,5 @@
-name: Bathroom Usage Status
-description: Bathroom Usage Status
+name: Toilet Usage Status
+description: Toilet Usage Status
 cover_type: DEFAULT_IMAGE
 cover_data: public/default-covers/blue.png
 attributes:

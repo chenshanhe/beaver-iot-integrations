@@ -72,11 +72,11 @@ public class BindingSheetParser {
         BindingListSheetParseResponse response = new BindingListSheetParseResponse();
 
         Map<Integer, Map<String, List<ErrorDataItem>>> rowIdColumnKeyErrorData = new HashMap<>();
-        Map<String, Integer> toiletNameCounts = new HashMap<>();
+        Map<String, Integer> toiletNumberCounts = new HashMap<>();
         Map<String, Integer> occupiedStateEntityKeyCounts = new HashMap<>();
         Map<String, Integer> deviceStatusEntityKeyCounts = new HashMap<>();
         Map<String, Integer> notificationEntityKeyCounts = new HashMap<>();
-        Map<String, String> toiletNameIdMap = building.getToiletNameIdMap();
+        Map<String, String> toiletNumberIdMap = building.getToiletNumberIdMap();
         Set<String> entityKeySet = new HashSet<>();
         List<BindingItem> bindingItems = new ArrayList<>();
 
@@ -92,9 +92,9 @@ public class BindingSheetParser {
                 Cell cell = row.getCell(columnMetaData.getColIndex());
                 List<ErrorDataItem> errorData = columnKeyErrorData.computeIfAbsent(columnMetaData.getKey(), k -> new ArrayList<>());
                 switch (columnMetaData.getKey()) {
-                    case BindingSheetConstants.BATHROOM_NUMBER_COL_KEY -> {
-                        String toiletName = getCellValue(cell);
-                        validateToiletNameInRow(toiletName, errorData, toiletNameIdMap, toiletNameCounts, bindingItem);
+                    case BindingSheetConstants.TOILET_NUMBER_COL_KEY -> {
+                        String toiletNumber = getCellValue(cell);
+                        validateToiletNumberInRow(toiletNumber, errorData, toiletNumberIdMap, toiletNumberCounts, bindingItem);
                     }
                     case BindingSheetConstants.OCCUPIED_STATE_COL_KEY -> {
                         String occupiedState = getCellValue(cell);
@@ -116,8 +116,8 @@ public class BindingSheetParser {
         // Step 2. Validate data duplication and entities
         for (BindingItem bindingItem : bindingItems) {
             Map<String, List<ErrorDataItem>> columnKeyErrorData = rowIdColumnKeyErrorData.computeIfAbsent(bindingItem.getRowId(), k -> new HashMap<>());
-            List<ErrorDataItem> toiletNameErrorData = columnKeyErrorData.computeIfAbsent(BindingSheetConstants.BATHROOM_NUMBER_COL_KEY, k -> new ArrayList<>());
-            validateToiletNameDuplicate(bindingItem.getToiletName(), toiletNameErrorData, toiletNameCounts);
+            List<ErrorDataItem> toiletNumberErrorData = columnKeyErrorData.computeIfAbsent(BindingSheetConstants.TOILET_NUMBER_COL_KEY, k -> new ArrayList<>());
+            validateToiletNumberDuplicate(bindingItem.getToiletNumber(), toiletNumberErrorData, toiletNumberCounts);
         }
 
         Map<String, Entity> entityMap = new HashMap<>();
@@ -144,7 +144,7 @@ public class BindingSheetParser {
             List<ErrorDataItem> totalErrorData = buildTotalErrorData(columnKeyErrorData);
 
             if (totalErrorData.isEmpty()) {
-                BindingListSheetParseResponse.SuccessDataItem successDataItem = toSuccessDataItem(bindingItem, toiletNameIdMap, entityMap);
+                BindingListSheetParseResponse.SuccessDataItem successDataItem = toSuccessDataItem(bindingItem, toiletNumberIdMap, entityMap);
                 successData.getItems().add(successDataItem);
             } else {
                 BindingListSheetParseResponse.FailedDataItem failedDataItem = toFailedDataItem(bindingItem, totalErrorData);
@@ -170,9 +170,9 @@ public class BindingSheetParser {
     private List<ErrorDataItem> buildTotalErrorData(Map<String, List<ErrorDataItem>> columnKeyErrorData) {
         List<ErrorDataItem> totalErrorData = new ArrayList<>();
 
-        List<ErrorDataItem> toiletNameErrorData = columnKeyErrorData.computeIfAbsent(BindingSheetConstants.BATHROOM_NUMBER_COL_KEY, k -> new ArrayList<>());
-        if (!toiletNameErrorData.isEmpty()) {
-            totalErrorData.addAll(toiletNameErrorData);
+        List<ErrorDataItem> toiletNumberErrorData = columnKeyErrorData.computeIfAbsent(BindingSheetConstants.TOILET_NUMBER_COL_KEY, k -> new ArrayList<>());
+        if (!toiletNumberErrorData.isEmpty()) {
+            totalErrorData.addAll(toiletNumberErrorData);
         }
 
         List<ErrorDataItem> occupiedStateErrorData = columnKeyErrorData.computeIfAbsent(BindingSheetConstants.OCCUPIED_STATE_COL_KEY, k -> new ArrayList<>());
@@ -193,11 +193,11 @@ public class BindingSheetParser {
         return totalErrorData;
     }
 
-    private BindingListSheetParseResponse.SuccessDataItem toSuccessDataItem(BindingItem bindingItem, Map<String, String> toiletNameIdMap, Map<String, Entity> entityMap) {
+    private BindingListSheetParseResponse.SuccessDataItem toSuccessDataItem(BindingItem bindingItem, Map<String, String> toiletNumberIdMap, Map<String, Entity> entityMap) {
         BindingListSheetParseResponse.SuccessDataItem successDataItem = new BindingListSheetParseResponse.SuccessDataItem();
-        String toiletId = toiletNameIdMap.get(bindingItem.getToiletName());
+        String toiletId = toiletNumberIdMap.get(bindingItem.getToiletNumber());
         successDataItem.setToiletId(toiletId);
-        successDataItem.setToiletName(bindingItem.getToiletName());
+        successDataItem.setToiletNumber(bindingItem.getToiletNumber());
         successDataItem.setOccupiedState(bindingItem.getOccupiedState());
         successDataItem.setDeviceStatus(bindingItem.getDeviceStatus());
         successDataItem.setNotification(bindingItem.getNotification());
@@ -220,12 +220,12 @@ public class BindingSheetParser {
         return failedDataItem;
     }
 
-    private void validateToiletNameDuplicate(String toiletName,
-                                             List<ErrorDataItem> errorData,
-                                             Map<String, Integer> toiletNameCounts) {
+    private void validateToiletNumberDuplicate(String toiletNumber,
+                                               List<ErrorDataItem> errorData,
+                                               Map<String, Integer> toiletNumberCounts) {
         if (errorData.isEmpty()) {
-            if (isKeyDuplicate(toiletNameCounts, toiletName)) {
-                errorData.add(ErrorDataItem.of(BindingErrorCode.BINDING_LIST_BATHROOM_NUMBER_DUPLICATE.getErrorCode()));
+            if (isKeyDuplicate(toiletNumberCounts, toiletNumber)) {
+                errorData.add(ErrorDataItem.of(BindingErrorCode.BINDING_LIST_TOILET_NUMBER_DUPLICATE.getErrorCode()));
             }
         }
     }
@@ -302,33 +302,33 @@ public class BindingSheetParser {
         return counts.get(key) > 1;
     }
 
-    private void validateToiletNameInRow(String toiletName,
-                                         List<ErrorDataItem> errorData,
-                                         Map<String, String> toiletNameIdMap,
-                                         Map<String, Integer> toiletNameCounts,
-                                         BindingItem bindingItem) {
+    private void validateToiletNumberInRow(String toiletNumber,
+                                           List<ErrorDataItem> errorData,
+                                           Map<String, String> toiletNumberIdMap,
+                                           Map<String, Integer> toiletNumberCounts,
+                                           BindingItem bindingItem) {
         if (errorData.isEmpty()) {
-            if (!validateNotBlank(toiletName)) {
-                errorData.add(ErrorDataItem.of(BindingErrorCode.BINDING_LIST_BATHROOM_NUMBER_FILLING_INCOMPLETE.getErrorCode()));
+            if (!validateNotBlank(toiletNumber)) {
+                errorData.add(ErrorDataItem.of(BindingErrorCode.BINDING_LIST_TOILET_NUMBER_FILLING_INCOMPLETE.getErrorCode()));
             }
         }
 
         if (errorData.isEmpty()) {
-            if (!validateLength(toiletName)) {
-                errorData.add(ErrorDataItem.of(BindingErrorCode.BINDING_LIST_BATHROOM_NUMBER_TOO_LONG.getErrorCode()));
+            if (!validateLength(toiletNumber)) {
+                errorData.add(ErrorDataItem.of(BindingErrorCode.BINDING_LIST_TOILET_NUMBER_TOO_LONG.getErrorCode()));
             }
         }
-        toiletName = toiletName.trim();
+        toiletNumber = toiletNumber.trim();
 
         if (errorData.isEmpty()) {
-            if (!toiletNameIdMap.containsKey(toiletName)) {
-                errorData.add(ErrorDataItem.of(BindingErrorCode.BINDING_LIST_BATHROOM_NUMBER_INVALID.getErrorCode()));
+            if (!toiletNumberIdMap.containsKey(toiletNumber)) {
+                errorData.add(ErrorDataItem.of(BindingErrorCode.BINDING_LIST_TOILET_NUMBER_INVALID.getErrorCode()));
             }
         }
 
-        accumulateCount(toiletNameCounts, toiletName);
+        accumulateCount(toiletNumberCounts, toiletNumber);
 
-        bindingItem.setToiletName(toiletName);
+        bindingItem.setToiletNumber(toiletNumber);
     }
 
     private void validateOccupiedStateInRow(String occupiedState,

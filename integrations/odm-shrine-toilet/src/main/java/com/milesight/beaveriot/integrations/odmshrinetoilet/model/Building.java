@@ -17,7 +17,7 @@ public class Building {
     private String name;
     private BasicInfo basicInfo;
     private List<Toilet> toilets;
-    private Map<String, String> toiletNameIdMap;
+    private Map<String, String> toiletNumberIdMap;
 
     @Data
     public static class BasicInfo {
@@ -33,17 +33,17 @@ public class Building {
     }
 
     public void init() {
-        if (toiletNameIdMap == null) {
-            toiletNameIdMap = new HashMap<>();
+        if (toiletNumberIdMap == null) {
+            toiletNumberIdMap = new HashMap<>();
         }
 
         if (CollectionUtils.isEmpty(toilets)) {
             return;
         }
 
-        toiletNameIdMap.clear();
+        toiletNumberIdMap.clear();
         for (Toilet toilet : toilets) {
-            toiletNameIdMap.put(toilet.getName(), toilet.getId());
+            toiletNumberIdMap.put(toilet.getNumber(), toilet.getId());
         }
     }
 }

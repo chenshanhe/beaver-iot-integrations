@@ -26,7 +26,7 @@ public class BindingListSheetParseResponse {
     @Data
     public static class SuccessDataItem {
         private String toiletId;
-        private String toiletName;
+        private String toiletNumber;
         private String occupiedState;
         private String deviceStatus;
         private String notification;

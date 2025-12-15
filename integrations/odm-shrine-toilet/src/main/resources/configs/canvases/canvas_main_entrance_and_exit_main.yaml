@@ -1,4 +1,4 @@
-name: Bathroom Usage Status
+name: Toilet Usage Status
 attributes:
   widgets_addable: false
   widgets_deletable: false

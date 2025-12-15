@@ -49,22 +49,22 @@ public class BindingBatchService {
 
     private List<BindingSheetColumn> getSheetColumnsByBuilding(Building building) {
         return List.of(
-                getBathroomNumberColumn(building),
+                getToiletNumberColumn(building),
                 getOccupiedStateColumn(),
                 getDeviceStatusColumn(),
                 getNotificationColumn()
         );
     }
 
-    private BindingSheetColumn getBathroomNumberColumn(Building building) {
+    private BindingSheetColumn getToiletNumberColumn(Building building) {
         return BindingSheetColumn.builder()
-                .name(BindingSheetConstants.BATHROOM_NUMBER_COL_NAME)
-                .key(BindingSheetConstants.BATHROOM_NUMBER_COL_KEY)
+                .name(BindingSheetConstants.TOILET_NUMBER_COL_NAME)
+                .key(BindingSheetConstants.TOILET_NUMBER_COL_KEY)
                 .type(BindingSheetColumn.COLUMN_TYPE_ENUM)
                 .minLength(BindingSheetConstants.COLUMN_MIN_LENGTH)
                 .maxLength(BindingSheetConstants.COLUMN_MAX_LENGTH)
-                .additionalWidth(BindingSheetConstants.BATHROOM_NUMBER_COL_ADDITIONAL_WIDTH)
-                .enums(building.getToiletNameIdMap())
+                .additionalWidth(BindingSheetConstants.TOILET_NUMBER_COL_ADDITIONAL_WIDTH)
+                .enums(building.getToiletNumberIdMap())
                 .required(true)
                 .build();
     }
