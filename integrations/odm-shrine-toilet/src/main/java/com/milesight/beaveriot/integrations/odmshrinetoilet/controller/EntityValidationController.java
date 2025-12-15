@@ -57,21 +57,23 @@ public class EntityValidationController {
         boolean isEntityExist = !CollectionUtils.isEmpty(entities) && entities.keySet().containsAll(distinctEntityKeys);
 
         EntityValidationResponse response = new EntityValidationResponse();
-        if (isEntityExist) {
-            if (distinctEntityKeys.size() == entityKeys.size()) {
-                Map<String, String> entityKeyId = distinctEntityKeys.stream().collect(Collectors.toMap(
-                        entityKey -> entityKey,
-                        entityKey -> String.valueOf(entities.get(entityKey).getId())
-                ));
-                response.setSuccessData(EntityValidationResponse.SuccessData.of(entityKeyId));
-            } else {
-                List<ErrorDataItem> errorData = List.of(ErrorDataItem.of(BindingErrorCode.BINDING_LIST_NOTIFICATION_ENTITY_DUPLICATE.getErrorCode()));
-                response.setErrorData(errorData);
-            }
-        } else {
+        if (!isEntityExist) {
             List<ErrorDataItem> errorData = List.of(ErrorDataItem.of(BindingErrorCode.BINDING_LIST_NOTIFICATION_ENTITY_NOT_EXIST.getErrorCode()));
             response.setErrorData(errorData);
+            return ResponseBuilder.success(response);
         }
+
+        if (distinctEntityKeys.size() < entityKeys.size()) {
+            List<ErrorDataItem> errorData = List.of(ErrorDataItem.of(BindingErrorCode.BINDING_LIST_NOTIFICATION_ENTITY_DUPLICATE.getErrorCode()));
+            response.setErrorData(errorData);
+            return ResponseBuilder.success(response);
+        }
+
+        Map<String, String> entityKeyId = distinctEntityKeys.stream().collect(Collectors.toMap(
+                entityKey -> entityKey,
+                entityKey -> String.valueOf(entities.get(entityKey).getId())
+        ));
+        response.setSuccessData(EntityValidationResponse.SuccessData.of(entityKeyId));
         return ResponseBuilder.success(response);
     }
 }
