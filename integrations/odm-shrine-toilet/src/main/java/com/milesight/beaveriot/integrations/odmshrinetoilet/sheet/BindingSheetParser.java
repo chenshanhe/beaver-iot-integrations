@@ -312,7 +312,7 @@ public class BindingSheetParser {
         }
 
         if (errorData.isEmpty()) {
-            if (!validateLength(toiletNumber)) {
+            if (!validateLength(toiletNumber, BindingSheetConstants.TOILET_NUMBER_MAX_LENGTH)) {
                 errorData.add(ErrorDataItem.of(BindingErrorCode.BINDING_LIST_TOILET_NUMBER_TOO_LONG.getErrorCode()));
             }
         }
@@ -341,7 +341,7 @@ public class BindingSheetParser {
         }
 
         if (errorData.isEmpty()) {
-            if (validateLength(occupiedState)) {
+            if (validateLength(occupiedState, BindingSheetConstants.OCCUPIED_STATE_MAX_LENGTH)) {
                 bindingItem.getEntityKeySet().add(occupiedState.trim());
                 entityKeySet.add(occupiedState.trim());
             } else {
@@ -367,7 +367,7 @@ public class BindingSheetParser {
         }
 
         if (errorData.isEmpty()) {
-            if (validateLength(deviceStatus)) {
+            if (validateLength(deviceStatus, BindingSheetConstants.DEVICE_STATUS_MAX_LENGTH)) {
                 bindingItem.getEntityKeySet().add(deviceStatus.trim());
                 entityKeySet.add(deviceStatus.trim());
             } else {
@@ -393,7 +393,7 @@ public class BindingSheetParser {
         }
 
         if (errorData.isEmpty()) {
-            if (!validateLength(notification)) {
+            if (!validateLength(notification, BindingSheetConstants.NOTIFICATION_MAX_LENGTH)) {
                 errorData.add(ErrorDataItem.of(BindingErrorCode.BINDING_LIST_NOTIFICATION_TOO_LONG.getErrorCode()));
             }
         }
@@ -426,28 +426,32 @@ public class BindingSheetParser {
                     continue;
                 }
 
-                if (!validateNotBlank(notificationModel.getName())) {
-                    if (errorData.isEmpty()) {
-                        errorData.add(ErrorDataItem.of(BindingErrorCode.BINDING_LIST_NOTIFICATION_KEY_OR_VALUE_INCOMPLETE.getErrorCode()));
-                    }
-                }
-
-                if (validateNotBlank(notificationModel.getStatus())) {
-                    notificationModel.setStatus(notificationModel.getStatus().trim());
-                    accumulateCount(notificationEntityKeyCounts, notificationModel.getStatus());
-                    bindingItem.getEntityKeySet().add(notificationModel.getStatus());
-                    entityKeySet.add(notificationModel.getStatus());
+                if (notificationModel.getName() instanceof String name && validateNotBlank(name)) {
+                    notificationModel.setName(name.trim());
                 } else {
                     if (errorData.isEmpty()) {
                         errorData.add(ErrorDataItem.of(BindingErrorCode.BINDING_LIST_NOTIFICATION_KEY_OR_VALUE_INCOMPLETE.getErrorCode()));
                     }
                 }
 
-                if (validateNotBlank(notificationModel.getBattery())) {
-                    notificationModel.setBattery(notificationModel.getBattery().trim());
-                    accumulateCount(notificationEntityKeyCounts, notificationModel.getBattery());
-                    bindingItem.getEntityKeySet().add(notificationModel.getBattery());
-                    entityKeySet.add(notificationModel.getBattery());
+                if (notificationModel.getStatus() instanceof String status && validateNotBlank(status)) {
+                    String trimmedStatus = status.trim();
+                    notificationModel.setStatus(trimmedStatus);
+                    accumulateCount(notificationEntityKeyCounts, trimmedStatus);
+                    bindingItem.getEntityKeySet().add(trimmedStatus);
+                    entityKeySet.add(trimmedStatus);
+                } else {
+                    if (errorData.isEmpty()) {
+                        errorData.add(ErrorDataItem.of(BindingErrorCode.BINDING_LIST_NOTIFICATION_KEY_OR_VALUE_INCOMPLETE.getErrorCode()));
+                    }
+                }
+
+                if (notificationModel.getBattery() instanceof String battery && validateNotBlank(battery)) {
+                    String trimmedBattery = battery.trim();
+                    notificationModel.setBattery(trimmedBattery);
+                    accumulateCount(notificationEntityKeyCounts, trimmedBattery);
+                    bindingItem.getEntityKeySet().add(trimmedBattery);
+                    entityKeySet.add(trimmedBattery);
                 } else {
                     if (errorData.isEmpty()) {
                         errorData.add(ErrorDataItem.of(BindingErrorCode.BINDING_LIST_NOTIFICATION_KEY_OR_VALUE_INCOMPLETE.getErrorCode()));
@@ -469,13 +473,13 @@ public class BindingSheetParser {
         return !text.trim().isEmpty();
     }
 
-    private boolean validateLength(String text) {
+    private boolean validateLength(String text, int maxLength) {
         if (text == null) {
             return false;
         }
 
         int length = text.length();
-        return length >= BindingSheetConstants.COLUMN_MIN_LENGTH && length <= BindingSheetConstants.COLUMN_MAX_LENGTH;
+        return length >= BindingSheetConstants.COLUMN_MIN_LENGTH && length <= maxLength;
     }
 
     private Sheet getBindingListSheet() {

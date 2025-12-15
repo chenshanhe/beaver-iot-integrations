@@ -23,8 +23,8 @@ public class BindingItem {
 
     @Data
     public static class Notification {
-        private String name;
-        private String status;
-        private String battery;
+        private Object name;
+        private Object status;
+        private Object battery;
     }
 }
