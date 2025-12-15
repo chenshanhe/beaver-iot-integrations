@@ -44,6 +44,7 @@ public class EntityValidationController {
         List<String> entityKeys = request.getEntityData().stream()
                 .map(EntityValidationRequest.EntityData::getEntityKey)
                 .filter(Objects::nonNull)
+                .map(String::trim)
                 .toList();
         if (CollectionUtils.isEmpty(entityKeys)) {
             throw ServiceException
@@ -57,11 +58,16 @@ public class EntityValidationController {
 
         EntityValidationResponse response = new EntityValidationResponse();
         if (isEntityExist) {
-            Map<String, String> entityKeyId = distinctEntityKeys.stream().collect(Collectors.toMap(
-                    entityKey -> entityKey,
-                    entityKey -> String.valueOf(entities.get(entityKey).getId())
-            ));
-            response.setSuccessData(EntityValidationResponse.SuccessData.of(entityKeyId));
+            if (distinctEntityKeys.size() == entityKeys.size()) {
+                Map<String, String> entityKeyId = distinctEntityKeys.stream().collect(Collectors.toMap(
+                        entityKey -> entityKey,
+                        entityKey -> String.valueOf(entities.get(entityKey).getId())
+                ));
+                response.setSuccessData(EntityValidationResponse.SuccessData.of(entityKeyId));
+            } else {
+                List<ErrorDataItem> errorData = List.of(ErrorDataItem.of(BindingErrorCode.BINDING_LIST_NOTIFICATION_ENTITY_DUPLICATE.getErrorCode()));
+                response.setErrorData(errorData);
+            }
         } else {
             List<ErrorDataItem> errorData = List.of(ErrorDataItem.of(BindingErrorCode.BINDING_LIST_NOTIFICATION_ENTITY_NOT_EXIST.getErrorCode()));
             response.setErrorData(errorData);
