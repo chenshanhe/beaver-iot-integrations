@@ -4,15 +4,18 @@ import com.milesight.beaveriot.base.enums.ErrorCode;
 import com.milesight.beaveriot.base.exception.ServiceException;
 import com.milesight.beaveriot.base.response.ResponseBody;
 import com.milesight.beaveriot.base.response.ResponseBuilder;
+import com.milesight.beaveriot.integrations.odmshrinetoilet.model.Building;
 import com.milesight.beaveriot.integrations.odmshrinetoilet.model.request.BindingBatchErrorRequest;
 import com.milesight.beaveriot.integrations.odmshrinetoilet.model.request.BindingBatchParseRequest;
 import com.milesight.beaveriot.integrations.odmshrinetoilet.model.request.BindingBatchTemplateRequest;
 import com.milesight.beaveriot.integrations.odmshrinetoilet.model.response.BindingListSheetParseResponse;
 import com.milesight.beaveriot.integrations.odmshrinetoilet.service.BindingBatchService;
 import com.milesight.beaveriot.integrations.odmshrinetoilet.enums.BindingErrorCode;
+import com.milesight.beaveriot.integrations.odmshrinetoilet.support.DataCenter;
 import com.milesight.beaveriot.integrations.odmshrinetoilet.utils.Constants;
 import jakarta.validation.Valid;
 import lombok.extern.slf4j.Slf4j;
+import org.apache.commons.lang3.StringUtils;
 import org.apache.poi.ss.usermodel.Workbook;
 import org.apache.poi.ss.usermodel.WorkbookFactory;
 import org.springframework.http.HttpHeaders;
@@ -21,6 +24,7 @@ import org.springframework.web.bind.annotation.*;
 
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
+import java.text.MessageFormat;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 
@@ -41,8 +45,8 @@ public class BindingBatchController {
     @PostMapping("/template")
     public ResponseEntity<byte[]> generateTemplate(@RequestBody @Valid BindingBatchTemplateRequest request) {
         ByteArrayOutputStream bos = new ByteArrayOutputStream();
-        String buildingKey = request.getBuildingKey();
-        try (Workbook workbook = bindingBatchService.generateTemplate(buildingKey)) {
+        Building building = getBuilding(request.getBuildingKey());
+        try (Workbook workbook = bindingBatchService.generateTemplate(building)) {
             workbook.write(bos);
         } catch (IOException e) {
             log.error(e.toString());
@@ -52,14 +56,15 @@ public class BindingBatchController {
         }
 
         return ResponseEntity.ok()
-                .headers(getFileHeaders(getFilePrefix() + "_" + buildingKey + "_binding_import_template.xlsx"))
+                .headers(getFileHeaders(getFilePrefix() + "_" + building.getName() + "_entity_import_template.xlsx"))
                 .body(bos.toByteArray());
     }
 
     @PostMapping("/parse")
     public ResponseBody<BindingListSheetParseResponse> parseBatchFile(@ModelAttribute @Valid BindingBatchParseRequest request) {
         try (Workbook workbook = WorkbookFactory.create(request.getFile().getInputStream())) {
-            return ResponseBuilder.success(bindingBatchService.parseTemplate(request.getBuildingKey(), workbook));
+            Building building = getBuilding(request.getBuildingKey());
+            return ResponseBuilder.success(bindingBatchService.parseTemplate(building, workbook));
         } catch (IOException e) {
             throw ServiceException
                     .with(ErrorCode.SERVER_ERROR.getErrorCode(), "Parsing binding list failed in IO!")
@@ -76,18 +81,30 @@ public class BindingBatchController {
     @PostMapping("/fill-error")
     public ResponseEntity<byte[]> fillBindingBatchError(@ModelAttribute @Valid BindingBatchErrorRequest request) {
         try (Workbook workbook = WorkbookFactory.create(request.getFile().getInputStream())) {
-            String buildingKey = request.getBuildingKey();
-            bindingBatchService.fillError(workbook, request.getErrors(), buildingKey);
+            Building building = getBuilding(request.getBuildingKey());
+            bindingBatchService.fillError(workbook, request.getErrors(), building);
             ByteArrayOutputStream bos = new ByteArrayOutputStream();
             workbook.write(bos);
             return ResponseEntity.ok()
-                    .headers(getFileHeaders(getFilePrefix() + "_" + buildingKey + "_error_messages.xlsx"))
+                    .headers(getFileHeaders(getFilePrefix() + "_" + building.getName() + "_error_messages.xlsx"))
                     .body(bos.toByteArray());
         } catch (IOException e) {
             throw ServiceException
                     .with(ErrorCode.SERVER_ERROR.getErrorCode(), "Fill device error failed in IO!")
                     .build();
         }
+    }
+
+    private Building getBuilding(String buildingKey) {
+        if (StringUtils.isBlank(buildingKey)) {
+            throw ServiceException.with(ErrorCode.SERVER_ERROR.getErrorCode(), "Building key is empty!").build();
+        }
+
+        Building building = DataCenter.getBuildingMap().get(buildingKey);
+        if (building == null) {
+            throw ServiceException.with(ErrorCode.SERVER_ERROR.getErrorCode(), MessageFormat.format("Building {0} not found!", buildingKey)).build();
+        }
+        return building;
     }
 
     private String getFilePrefix() {
