@@ -11,7 +11,7 @@ import com.milesight.beaveriot.integrations.odmshrinetoilet.model.ErrorDataItem;
 import com.milesight.beaveriot.integrations.odmshrinetoilet.model.request.EntityValidationRequest;
 import com.milesight.beaveriot.integrations.odmshrinetoilet.model.response.EntityValidationResponse;
 import com.milesight.beaveriot.integrations.odmshrinetoilet.utils.Constants;
-import org.springframework.util.CollectionUtils;
+import io.micrometer.common.util.StringUtils;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -35,44 +35,49 @@ public class EntityValidationController {
 
     @PostMapping("/notification")
     public ResponseBody<EntityValidationResponse> validateNotification(@RequestBody EntityValidationRequest request) {
-        if (request.getEntityData() == null) {
+        if (request.getEntityData() == null || request.getEntityData().isEmpty()) {
             throw ServiceException
-                    .with(ErrorCode.SERVER_ERROR.getErrorCode(), "Entity data must not be null")
+                    .with(ErrorCode.SERVER_ERROR.getErrorCode(), "Entity data must not be null or empty")
                     .build();
         }
 
-        List<String> entityKeys = request.getEntityData().stream()
+        List<String> rawEntityKeys = request.getEntityData().stream()
                 .map(EntityValidationRequest.EntityData::getEntityKey)
-                .filter(Objects::nonNull)
-                .map(String::trim)
                 .toList();
-        if (CollectionUtils.isEmpty(entityKeys)) {
+
+        if (rawEntityKeys.stream().anyMatch(StringUtils::isBlank)) {
             throw ServiceException
-                    .with(ErrorCode.SERVER_ERROR.getErrorCode(), "Entity keys must not be empty")
+                    .with(ErrorCode.SERVER_ERROR.getErrorCode(), "Entity keys must not be null or blank")
                     .build();
         }
-        List<String> distinctEntityKeys = entityKeys.stream().distinct().toList();
 
+        List<String> cleanedEntityKeys = rawEntityKeys.stream().map(String::trim).toList();
+
+        Set<String> distinctEntityKeys = new LinkedHashSet<>(cleanedEntityKeys);
         Map<String, Entity> entities = entityServiceProvider.findByKeys(distinctEntityKeys);
-        boolean isEntityExist = !CollectionUtils.isEmpty(entities) && entities.keySet().containsAll(distinctEntityKeys);
+        if (entities.size() != distinctEntityKeys.size()) {
+            EntityValidationResponse response = new EntityValidationResponse();
+            response.setErrorData(List.of(
+                    ErrorDataItem.of(BindingErrorCode.BINDING_LIST_NOTIFICATION_ENTITY_NOT_EXIST.getErrorCode())
+            ));
+            return ResponseBuilder.success(response);
+        }
+
+        if (distinctEntityKeys.size() != cleanedEntityKeys.size()) {
+            EntityValidationResponse response = new EntityValidationResponse();
+            response.setErrorData(List.of(
+                    ErrorDataItem.of(BindingErrorCode.BINDING_LIST_NOTIFICATION_ENTITY_DUPLICATE.getErrorCode())
+            ));
+            return ResponseBuilder.success(response);
+        }
+
+        Map<String, String> entityKeyId = distinctEntityKeys.stream()
+                .collect(Collectors.toMap(
+                        entityKey -> entityKey,
+                        entityKey -> String.valueOf(entities.get(entityKey).getId())
+                ));
 
         EntityValidationResponse response = new EntityValidationResponse();
-        if (!isEntityExist) {
-            List<ErrorDataItem> errorData = List.of(ErrorDataItem.of(BindingErrorCode.BINDING_LIST_NOTIFICATION_ENTITY_NOT_EXIST.getErrorCode()));
-            response.setErrorData(errorData);
-            return ResponseBuilder.success(response);
-        }
-
-        if (distinctEntityKeys.size() < entityKeys.size()) {
-            List<ErrorDataItem> errorData = List.of(ErrorDataItem.of(BindingErrorCode.BINDING_LIST_NOTIFICATION_ENTITY_DUPLICATE.getErrorCode()));
-            response.setErrorData(errorData);
-            return ResponseBuilder.success(response);
-        }
-
-        Map<String, String> entityKeyId = distinctEntityKeys.stream().collect(Collectors.toMap(
-                entityKey -> entityKey,
-                entityKey -> String.valueOf(entities.get(entityKey).getId())
-        ));
         response.setSuccessData(EntityValidationResponse.SuccessData.of(entityKeyId));
         return ResponseBuilder.success(response);
     }

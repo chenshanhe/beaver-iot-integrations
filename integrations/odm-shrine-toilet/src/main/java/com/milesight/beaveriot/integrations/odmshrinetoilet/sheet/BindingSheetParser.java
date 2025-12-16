@@ -14,6 +14,7 @@ import com.milesight.beaveriot.integrations.odmshrinetoilet.model.Building;
 import com.milesight.beaveriot.integrations.odmshrinetoilet.model.ErrorDataItem;
 import com.milesight.beaveriot.integrations.odmshrinetoilet.model.response.BindingListSheetParseResponse;
 import com.milesight.beaveriot.integrations.odmshrinetoilet.sheet.model.BindingItem;
+import io.micrometer.common.util.StringUtils;
 import lombok.Data;
 import org.apache.poi.ss.usermodel.Cell;
 import org.apache.poi.ss.usermodel.Row;
@@ -221,69 +222,73 @@ public class BindingSheetParser {
     private void validateToiletNumberDuplicate(String toiletNumber,
                                                List<ErrorDataItem> errorData,
                                                Map<String, Integer> toiletNumberCounts) {
-        if (errorData.isEmpty()) {
-            if (isKeyDuplicate(toiletNumberCounts, toiletNumber)) {
-                errorData.add(ErrorDataItem.of(BindingErrorCode.BINDING_LIST_TOILET_NUMBER_DUPLICATE.getErrorCode()));
-            }
+        if (!errorData.isEmpty()) {
+            return;
+        }
+
+        if (isKeyDuplicate(toiletNumberCounts, toiletNumber)) {
+            errorData.add(ErrorDataItem.of(BindingErrorCode.BINDING_LIST_TOILET_NUMBER_DUPLICATE.getErrorCode()));
         }
     }
 
     private void validateOccupiedStateEntity(String occupiedState, List<ErrorDataItem> errorData, Map<String, Integer> occupiedStateEntityKeyCounts, Map<String, Entity> entityMap) {
-        if (errorData.isEmpty()) {
-            Entity entity = entityMap.get(occupiedState);
-            if (entity == null) {
-                errorData.add(ErrorDataItem.of(BindingErrorCode.BINDING_LIST_OCCUPIED_STATE_ENTITY_NOT_EXIST.getErrorCode()));
-            } else {
-                if (!validateEntity(entity, EntityValueType.BOOLEAN)) {
-                    errorData.add(ErrorDataItem.of(BindingErrorCode.BINDING_LIST_OCCUPIED_STATE_ENTITY_INVALID.getErrorCode()));
-                }
-            }
+        if (!errorData.isEmpty()) {
+            return;
         }
 
-        if (errorData.isEmpty()) {
-            if (isKeyDuplicate(occupiedStateEntityKeyCounts, occupiedState)) {
-                errorData.add(ErrorDataItem.of(BindingErrorCode.BINDING_LIST_OCCUPIED_STATE_ENTITY_DUPLICATE.getErrorCode()));
-            }
-        }
-    }
-
-    private void validateNotificationEntities(List<ErrorDataItem> errorData, Map<String, Integer> notificationEntityKeyCounts, Map<String, Entity> entityMap) {
-        if (errorData.isEmpty()) {
-            for (String entityKey : notificationEntityKeyCounts.keySet()) {
-                Entity entity = entityMap.get(entityKey);
-                if (entity == null) {
-                    errorData.add(ErrorDataItem.of(BindingErrorCode.BINDING_LIST_NOTIFICATION_ENTITY_NOT_EXIST.getErrorCode()));
-                    break;
-                }
-            }
+        Entity entity = entityMap.get(occupiedState);
+        if (entity == null) {
+            errorData.add(ErrorDataItem.of(BindingErrorCode.BINDING_LIST_OCCUPIED_STATE_ENTITY_NOT_EXIST.getErrorCode()));
+            return;
         }
 
-        if (errorData.isEmpty()) {
-            for (String entityKey : notificationEntityKeyCounts.keySet()) {
-                if (isKeyDuplicate(notificationEntityKeyCounts, entityKey)) {
-                    errorData.add(ErrorDataItem.of(BindingErrorCode.BINDING_LIST_NOTIFICATION_ENTITY_DUPLICATE.getErrorCode()));
-                    break;
-                }
-            }
+        if (!validateEntity(entity, EntityValueType.BOOLEAN)) {
+            errorData.add(ErrorDataItem.of(BindingErrorCode.BINDING_LIST_OCCUPIED_STATE_ENTITY_INVALID.getErrorCode()));
+            return;
+        }
+
+        if (isKeyDuplicate(occupiedStateEntityKeyCounts, occupiedState)) {
+            errorData.add(ErrorDataItem.of(BindingErrorCode.BINDING_LIST_OCCUPIED_STATE_ENTITY_DUPLICATE.getErrorCode()));
         }
     }
 
     private void validateDeviceStatusEntity(String deviceStatus, List<ErrorDataItem> errorData, Map<String, Integer> deviceStatusEntityKeyCounts, Map<String, Entity> entityMap) {
-        if (errorData.isEmpty()) {
-            Entity entity = entityMap.get(deviceStatus);
-            if (entity == null) {
-                errorData.add(ErrorDataItem.of(BindingErrorCode.BINDING_LIST_DEVICE_STATUS_ENTITY_NOT_EXIST.getErrorCode()));
-            } else {
-                if (!validateEntity(entity, EntityValueType.STRING)) {
-                    errorData.add(ErrorDataItem.of(BindingErrorCode.BINDING_LIST_DEVICE_STATUS_ENTITY_INVALID.getErrorCode()));
-                }
-            }
+        if (!errorData.isEmpty()) {
+            return;
         }
 
-        if (errorData.isEmpty()) {
-            if (isKeyDuplicate(deviceStatusEntityKeyCounts, deviceStatus)) {
-                errorData.add(ErrorDataItem.of(BindingErrorCode.BINDING_LIST_DEVICE_STATUS_ENTITY_DUPLICATE.getErrorCode()));
-            }
+        Entity entity = entityMap.get(deviceStatus);
+        if (entity == null) {
+            errorData.add(ErrorDataItem.of(BindingErrorCode.BINDING_LIST_DEVICE_STATUS_ENTITY_NOT_EXIST.getErrorCode()));
+            return;
+        }
+
+        if (!validateEntity(entity, EntityValueType.STRING)) {
+            errorData.add(ErrorDataItem.of(BindingErrorCode.BINDING_LIST_DEVICE_STATUS_ENTITY_INVALID.getErrorCode()));
+            return;
+        }
+
+        if (isKeyDuplicate(deviceStatusEntityKeyCounts, deviceStatus)) {
+            errorData.add(ErrorDataItem.of(BindingErrorCode.BINDING_LIST_DEVICE_STATUS_ENTITY_DUPLICATE.getErrorCode()));
+        }
+    }
+
+    private void validateNotificationEntities(List<ErrorDataItem> errorData, Map<String, Integer> notificationEntityKeyCounts, Map<String, Entity> entityMap) {
+        if (!errorData.isEmpty()) {
+            return;
+        }
+
+        boolean hasMissingEntity = notificationEntityKeyCounts.keySet().stream()
+                .anyMatch(entityKey -> !entityMap.containsKey(entityKey));
+        if (hasMissingEntity) {
+            errorData.add(ErrorDataItem.of(BindingErrorCode.BINDING_LIST_NOTIFICATION_ENTITY_NOT_EXIST.getErrorCode()));
+            return;
+        }
+
+        boolean hasDuplicateEntity = notificationEntityKeyCounts.values().stream()
+                .anyMatch(count -> count > 1);
+        if (hasDuplicateEntity) {
+            errorData.add(ErrorDataItem.of(BindingErrorCode.BINDING_LIST_NOTIFICATION_ENTITY_DUPLICATE.getErrorCode()));
         }
     }
 
@@ -293,11 +298,7 @@ public class BindingSheetParser {
     }
 
     private boolean isKeyDuplicate(Map<String, Integer> counts, String key) {
-        if (!counts.containsKey(key)) {
-            return false;
-        }
-
-        return counts.get(key) > 1;
+        return counts.getOrDefault(key, 0) > 1;
     }
 
     private void validateToiletNumberInRow(String toiletNumber,
@@ -305,28 +306,30 @@ public class BindingSheetParser {
                                            Map<String, String> toiletNumberIdMap,
                                            Map<String, Integer> toiletNumberCounts,
                                            BindingItem bindingItem) {
-        if (errorData.isEmpty()) {
-            if (!validateNotBlank(toiletNumber)) {
-                errorData.add(ErrorDataItem.of(BindingErrorCode.BINDING_LIST_TOILET_NUMBER_FILLING_INCOMPLETE.getErrorCode()));
-            }
+        if (!errorData.isEmpty()) {
+            return;
         }
 
-        if (errorData.isEmpty()) {
-            if (!validateLength(toiletNumber, BindingSheetConstants.TOILET_NUMBER_MAX_LENGTH)) {
-                errorData.add(ErrorDataItem.of(BindingErrorCode.BINDING_LIST_TOILET_NUMBER_TOO_LONG.getErrorCode()));
-            }
-        }
-        toiletNumber = toiletNumber.trim();
 
-        if (errorData.isEmpty()) {
-            if (!toiletNumberIdMap.containsKey(toiletNumber)) {
-                errorData.add(ErrorDataItem.of(BindingErrorCode.BINDING_LIST_TOILET_NUMBER_INVALID.getErrorCode()));
-            }
+        if (!validateNotBlank(toiletNumber)) {
+            errorData.add(ErrorDataItem.of(BindingErrorCode.BINDING_LIST_TOILET_NUMBER_FILLING_INCOMPLETE.getErrorCode()));
+            return;
         }
 
-        accumulateCount(toiletNumberCounts, toiletNumber);
+        if (!validateLength(toiletNumber, BindingSheetConstants.TOILET_NUMBER_MAX_LENGTH)) {
+            errorData.add(ErrorDataItem.of(BindingErrorCode.BINDING_LIST_TOILET_NUMBER_TOO_LONG.getErrorCode()));
+            return;
+        }
 
-        bindingItem.setToiletNumber(toiletNumber);
+        String trimmedToiletNumber = toiletNumber.trim();
+        if (!toiletNumberIdMap.containsKey(trimmedToiletNumber)) {
+            errorData.add(ErrorDataItem.of(BindingErrorCode.BINDING_LIST_TOILET_NUMBER_INVALID.getErrorCode()));
+            return;
+        }
+
+        accumulateCount(toiletNumberCounts, trimmedToiletNumber);
+
+        bindingItem.setToiletNumber(trimmedToiletNumber);
     }
 
     private void validateOccupiedStateInRow(String occupiedState,
@@ -334,25 +337,27 @@ public class BindingSheetParser {
                                             Map<String, Integer> occupiedStateEntityKeyCounts,
                                             Set<String> entityKeySet,
                                             BindingItem bindingItem) {
-        if (errorData.isEmpty()) {
-            if (!validateNotBlank(occupiedState)) {
-                errorData.add(ErrorDataItem.of(BindingErrorCode.BINDING_LIST_OCCUPIED_STATE_FILLING_INCOMPLETE.getErrorCode()));
-            }
+        if (!errorData.isEmpty()) {
+            return;
         }
 
-        if (errorData.isEmpty()) {
-            if (validateLength(occupiedState, BindingSheetConstants.OCCUPIED_STATE_MAX_LENGTH)) {
-                bindingItem.getEntityKeySet().add(occupiedState.trim());
-                entityKeySet.add(occupiedState.trim());
-            } else {
-                errorData.add(ErrorDataItem.of(BindingErrorCode.BINDING_LIST_OCCUPIED_STATE_TOO_LONG.getErrorCode()));
-            }
+        if (!validateNotBlank(occupiedState)) {
+            errorData.add(ErrorDataItem.of(BindingErrorCode.BINDING_LIST_OCCUPIED_STATE_FILLING_INCOMPLETE.getErrorCode()));
+            return;
         }
-        occupiedState = occupiedState.trim();
 
-        accumulateCount(occupiedStateEntityKeyCounts, occupiedState);
+        if (!validateLength(occupiedState, BindingSheetConstants.OCCUPIED_STATE_MAX_LENGTH)) {
+            errorData.add(ErrorDataItem.of(BindingErrorCode.BINDING_LIST_OCCUPIED_STATE_TOO_LONG.getErrorCode()));
+            return;
+        }
 
-        bindingItem.setOccupiedState(occupiedState);
+        String trimmedOccupiedState = occupiedState.trim();
+        bindingItem.getEntityKeySet().add(trimmedOccupiedState);
+        entityKeySet.add(trimmedOccupiedState);
+
+        accumulateCount(occupiedStateEntityKeyCounts, trimmedOccupiedState);
+
+        bindingItem.setOccupiedState(trimmedOccupiedState);
     }
 
     private void validateDeviceStatusInRow(String deviceStatus,
@@ -360,25 +365,27 @@ public class BindingSheetParser {
                                            Map<String, Integer> deviceStatusEntityKeyCounts,
                                            Set<String> entityKeySet,
                                            BindingItem bindingItem) {
-        if (errorData.isEmpty()) {
-            if (!validateNotBlank(deviceStatus)) {
-                errorData.add(ErrorDataItem.of(BindingErrorCode.BINDING_LIST_DEVICE_STATUS_FILLING_INCOMPLETE.getErrorCode()));
-            }
+        if (!errorData.isEmpty()) {
+            return;
         }
 
-        if (errorData.isEmpty()) {
-            if (validateLength(deviceStatus, BindingSheetConstants.DEVICE_STATUS_MAX_LENGTH)) {
-                bindingItem.getEntityKeySet().add(deviceStatus.trim());
-                entityKeySet.add(deviceStatus.trim());
-            } else {
-                errorData.add(ErrorDataItem.of(BindingErrorCode.BINDING_LIST_DEVICE_STATUS_TOO_LONG.getErrorCode()));
-            }
+        if (!validateNotBlank(deviceStatus)) {
+            errorData.add(ErrorDataItem.of(BindingErrorCode.BINDING_LIST_DEVICE_STATUS_FILLING_INCOMPLETE.getErrorCode()));
+            return;
         }
-        deviceStatus = deviceStatus.trim();
 
-        accumulateCount(deviceStatusEntityKeyCounts, deviceStatus);
+        if (!validateLength(deviceStatus, BindingSheetConstants.DEVICE_STATUS_MAX_LENGTH)) {
+            errorData.add(ErrorDataItem.of(BindingErrorCode.BINDING_LIST_DEVICE_STATUS_TOO_LONG.getErrorCode()));
+            return;
+        }
 
-        bindingItem.setDeviceStatus(deviceStatus);
+        String trimmedDeviceStatus = deviceStatus.trim();
+        bindingItem.getEntityKeySet().add(trimmedDeviceStatus);
+        entityKeySet.add(trimmedDeviceStatus);
+
+        accumulateCount(deviceStatusEntityKeyCounts, trimmedDeviceStatus);
+
+        bindingItem.setDeviceStatus(trimmedDeviceStatus);
     }
 
     private void validateNotificationInRow(String notification,
@@ -389,6 +396,7 @@ public class BindingSheetParser {
         if (errorData.isEmpty()) {
             if (!validateNotBlank(notification)) {
                 errorData.add(ErrorDataItem.of(BindingErrorCode.BINDING_LIST_NOTIFICATION_FILLING_INCOMPLETE.getErrorCode()));
+                return;
             }
         }
 
@@ -398,12 +406,12 @@ public class BindingSheetParser {
             }
         }
 
-        notification = notification.trim();
-        bindingItem.setNotification(notification);
+        String trimmedNotification = notification.trim();
+        bindingItem.setNotification(trimmedNotification);
 
         List<BindingItem.Notification> notifications = null;
         try {
-            notifications = JsonUtils.fromJSON(notification, new TypeReference<>() {});
+            notifications = JsonUtils.fromJSON(trimmedNotification, new TypeReference<>() {});
             bindingItem.setNotifications(notifications);
         } catch (Exception e) {
             if (errorData.isEmpty()) {
@@ -462,24 +470,18 @@ public class BindingSheetParser {
     }
 
     private void accumulateCount(Map<String, Integer> counts, String key) {
-        counts.put(key, counts.getOrDefault(key, 0) + 1);
+        counts.merge(key, 1, Integer::sum);
     }
 
     private boolean validateNotBlank(String text) {
-        if (text == null) {
-            return false;
-        }
-
-        return !text.trim().isEmpty();
+        return StringUtils.isNotBlank(text);
     }
 
+    @SuppressWarnings("BooleanMethodIsAlwaysInverted")
     private boolean validateLength(String text, int maxLength) {
-        if (text == null) {
-            return false;
-        }
-
-        int length = text.length();
-        return length >= BindingSheetConstants.COLUMN_MIN_LENGTH && length <= maxLength;
+        return text != null
+                && text.length() >= BindingSheetConstants.COLUMN_MIN_LENGTH
+                && text.length() <= maxLength;
     }
 
     private Sheet getBindingListSheet() {
