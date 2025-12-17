@@ -134,7 +134,7 @@ public class BindingSheetParser {
                 validateDeviceStatusEntity(bindingItem.getDeviceStatus(), deviceStatusErrorData, deviceStatusEntityKeyCounts, entityMap);
 
                 List<ErrorDataItem> notificationErrorData = columnKeyErrorData.computeIfAbsent(BindingSheetConstants.NOTIFICATION_COL_KEY, k -> new ArrayList<>());
-                validateNotificationEntities(notificationErrorData, notificationEntityKeyCounts, entityMap);
+                validateNotificationEntities(notificationErrorData, bindingItem.getNotificationEntityKeySet(), notificationEntityKeyCounts, entityMap);
             }
         }
 
@@ -273,20 +273,20 @@ public class BindingSheetParser {
         }
     }
 
-    private void validateNotificationEntities(List<ErrorDataItem> errorData, Map<String, Integer> notificationEntityKeyCounts, Map<String, Entity> entityMap) {
+    private void validateNotificationEntities(List<ErrorDataItem> errorData, Set<String> notificationEntityKeySet, Map<String, Integer> notificationEntityKeyCounts, Map<String, Entity> entityMap) {
         if (!errorData.isEmpty()) {
             return;
         }
 
-        boolean hasMissingEntity = notificationEntityKeyCounts.keySet().stream()
+        boolean hasMissingEntity = notificationEntityKeySet.stream()
                 .anyMatch(entityKey -> !entityMap.containsKey(entityKey));
         if (hasMissingEntity) {
             errorData.add(ErrorDataItem.of(BindingErrorCode.BINDING_LIST_NOTIFICATION_ENTITY_NOT_EXIST.getErrorCode()));
             return;
         }
 
-        boolean hasDuplicateEntity = notificationEntityKeyCounts.values().stream()
-                .anyMatch(count -> count > 1);
+        boolean hasDuplicateEntity = notificationEntityKeySet.stream()
+                .anyMatch(entityKey -> isKeyDuplicate(notificationEntityKeyCounts, entityKey));
         if (hasDuplicateEntity) {
             errorData.add(ErrorDataItem.of(BindingErrorCode.BINDING_LIST_NOTIFICATION_ENTITY_DUPLICATE.getErrorCode()));
         }
@@ -446,6 +446,7 @@ public class BindingSheetParser {
                     String trimmedStatus = status.trim();
                     notificationModel.setStatus(trimmedStatus);
                     accumulateCount(notificationEntityKeyCounts, trimmedStatus);
+                    bindingItem.getNotificationEntityKeySet().add(trimmedStatus);
                     bindingItem.getEntityKeySet().add(trimmedStatus);
                     entityKeySet.add(trimmedStatus);
                 } else {
@@ -458,6 +459,7 @@ public class BindingSheetParser {
                     String trimmedBattery = battery.trim();
                     notificationModel.setBattery(trimmedBattery);
                     accumulateCount(notificationEntityKeyCounts, trimmedBattery);
+                    bindingItem.getNotificationEntityKeySet().add(trimmedBattery);
                     bindingItem.getEntityKeySet().add(trimmedBattery);
                     entityKeySet.add(trimmedBattery);
                 } else {
