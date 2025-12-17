@@ -12,6 +12,8 @@ import org.springframework.http.HttpStatus;
 @Getter
 @RequiredArgsConstructor
 public enum BindingErrorCode implements ErrorCodeSpec {
+    FILE_NOT_FOUND(HttpStatus.NOT_FOUND.value()),
+    FILE_TYPE_INVALID(HttpStatus.BAD_REQUEST.value()),
     BINDING_LIST_SHEET_STRUCTURE_ERROR(HttpStatus.BAD_REQUEST.value()),
     BINDING_LIST_SHEET_NO_DATA(HttpStatus.BAD_REQUEST.value()),
     BINDING_LIST_SHEET_PARSING_ERROR(HttpStatus.BAD_REQUEST.value()),

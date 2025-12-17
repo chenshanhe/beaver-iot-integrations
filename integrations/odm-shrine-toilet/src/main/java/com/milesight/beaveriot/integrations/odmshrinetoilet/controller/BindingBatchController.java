@@ -21,6 +21,7 @@ import org.apache.poi.ss.usermodel.WorkbookFactory;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.multipart.MultipartFile;
 
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
@@ -56,12 +57,16 @@ public class BindingBatchController {
         }
 
         return ResponseEntity.ok()
-                .headers(getFileHeaders(getFilePrefix() + "_" + building.getName() + "_entity_import_template.xlsx"))
+                .headers(getFileHeaders(MessageFormat.format(BindingFileConstants.FILE_NAME_FORMAT_TEMPLATE,
+                        getFilePrefix(),
+                        building.getName())))
                 .body(bos.toByteArray());
     }
 
     @PostMapping("/parse")
     public ResponseBody<BindingListSheetParseResponse> parseBatchFile(@ModelAttribute @Valid BindingBatchParseRequest request) {
+        validateFile(request.getFile());
+
         try (Workbook workbook = WorkbookFactory.create(request.getFile().getInputStream())) {
             Building building = getBuilding(request.getBuildingKey());
             return ResponseBuilder.success(bindingBatchService.parseTemplate(building, workbook));
@@ -80,13 +85,17 @@ public class BindingBatchController {
 
     @PostMapping("/fill-error")
     public ResponseEntity<byte[]> fillBindingBatchError(@ModelAttribute @Valid BindingBatchErrorRequest request) {
+        validateFile(request.getFile());
+
         try (Workbook workbook = WorkbookFactory.create(request.getFile().getInputStream())) {
             Building building = getBuilding(request.getBuildingKey());
             bindingBatchService.fillError(workbook, request.getErrors(), building);
             ByteArrayOutputStream bos = new ByteArrayOutputStream();
             workbook.write(bos);
             return ResponseEntity.ok()
-                    .headers(getFileHeaders(getFilePrefix() + "_" + building.getName() + "_error_messages.xlsx"))
+                    .headers(getFileHeaders(MessageFormat.format(BindingFileConstants.FILE_NAME_FORMAT_ERROR_MESSAGES,
+                            getFilePrefix(),
+                            building.getName())))
                     .body(bos.toByteArray());
         } catch (IOException e) {
             throw ServiceException
@@ -107,6 +116,16 @@ public class BindingBatchController {
         return building;
     }
 
+    private void validateFile(MultipartFile file) {
+        if (file == null || file.isEmpty() || file.getOriginalFilename() == null) {
+            throw ServiceException.with(BindingErrorCode.FILE_NOT_FOUND.getErrorCode(), "File not found!").build();
+        }
+
+        if (!file.getOriginalFilename().endsWith(BindingFileConstants.FILE_TYPE)) {
+            throw ServiceException.with(BindingErrorCode.FILE_TYPE_INVALID.getErrorCode(), MessageFormat.format("File type must be {0}", BindingFileConstants.FILE_TYPE)).build();
+        }
+    }
+
     private String getFilePrefix() {
         LocalDateTime now = LocalDateTime.now();
         DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy_M_d_H_m_s");
@@ -118,5 +137,11 @@ public class BindingBatchController {
         headers.add(HttpHeaders.CONTENT_DISPOSITION, "attachment; filename=" + fileName);
         headers.add(HttpHeaders.CONTENT_TYPE, "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"); // From https://en.wikipedia.org/wiki/Media_type#Common_examples
         return headers;
+    }
+
+    private static class BindingFileConstants {
+        public static final String FILE_TYPE = ".xlsx";
+        public static final String FILE_NAME_FORMAT_TEMPLATE = "{0}_{1}_entity_import_template.xlsx";
+        public static final String FILE_NAME_FORMAT_ERROR_MESSAGES = "{0}_{1}_error_messages.xlsx";
     }
 }
