@@ -13,11 +13,15 @@ public class BindingSheetConstants {
 
     public static final Integer TOILET_NUMBER_COL_ADDITIONAL_WIDTH = 1000;
 
+    public static final Integer TOILET_NUMBER_MAX_LENGTH = 100;
+
     public static final String OCCUPIED_STATE_COL_NAME = "Occupied state";
 
     public static final String OCCUPIED_STATE_COL_KEY = "occupied-state";
 
     public static final Integer OCCUPIED_STATE_COL_ADDITIONAL_WIDTH = 6000;
+
+    public static final Integer OCCUPIED_STATE_MAX_LENGTH = 100;
 
     public static final String DEVICE_STATUS_COL_NAME = "Device status";
 
@@ -25,11 +29,15 @@ public class BindingSheetConstants {
 
     public static final Integer DEVICE_STATUS_COL_ADDITIONAL_WIDTH = 6000;
 
+    public static final Integer DEVICE_STATUS_MAX_LENGTH = 100;
+
     public static final String NOTIFICATION_COL_NAME = "Notification";
 
     public static final String NOTIFICATION_COL_KEY = "notification";
 
     public static final Integer NOTIFICATION_COL_ADDITIONAL_WIDTH = 12000;
+
+    public static final Integer NOTIFICATION_MAX_LENGTH = 600;
 
     public static final String BINDING_SHEET_NAME = "BINDING_LIST";
 

@@ -1,17 +1,13 @@
 package com.milesight.beaveriot.integrations.odmshrinetoilet.service;
 
-import com.milesight.beaveriot.base.enums.ErrorCode;
-import com.milesight.beaveriot.base.exception.ServiceException;
 import com.milesight.beaveriot.base.utils.JsonUtils;
 import com.milesight.beaveriot.integrations.odmshrinetoilet.model.Building;
 import com.milesight.beaveriot.integrations.odmshrinetoilet.model.response.BindingListSheetParseResponse;
 import com.milesight.beaveriot.integrations.odmshrinetoilet.sheet.*;
 import com.milesight.beaveriot.integrations.odmshrinetoilet.sheet.model.BindingBatchError;
-import com.milesight.beaveriot.integrations.odmshrinetoilet.support.DataCenter;
 import org.apache.poi.ss.usermodel.Workbook;
 import org.springframework.stereotype.Service;
 
-import java.text.MessageFormat;
 import java.util.List;
 
 /**
@@ -20,27 +16,20 @@ import java.util.List;
  **/
 @Service
 public class BindingBatchService {
-    public Workbook generateTemplate(String buildingKey) {
-        Building building = DataCenter.getBuildingMap().get(buildingKey);
-        if (building == null) {
-            throw ServiceException.with(ErrorCode.SERVER_ERROR.getErrorCode(), MessageFormat.format("Building {0} not found!", buildingKey)).build();
-        }
-
+    public Workbook generateTemplate(Building building) {
         List<BindingSheetColumn> columns = getSheetColumnsByBuilding(building);
         BindingSheetGenerator bindingSheetGenerator = new BindingSheetGenerator();
         columns.forEach(bindingSheetGenerator::addColumn);
         return bindingSheetGenerator.getWorkbook();
     }
 
-    public BindingListSheetParseResponse parseTemplate(String buildingKey, Workbook workbook) {
-        Building building = DataCenter.getBuildingMap().get(buildingKey);
+    public BindingListSheetParseResponse parseTemplate(Building building, Workbook workbook) {
         List<BindingSheetColumn> columns = getSheetColumnsByBuilding(building);
         BindingSheetParser parser = new BindingSheetParser(workbook, columns, building);
         return parser.validate();
     }
 
-    public void fillError(Workbook workbook, String errorData, String buildingKey) {
-        Building building = DataCenter.getBuildingMap().get(buildingKey);
+    public void fillError(Workbook workbook, String errorData, Building building) {
         List<BindingSheetColumn> columns = getSheetColumnsByBuilding(building);
         BindingSheetErrorApplier processor = new BindingSheetErrorApplier(workbook, columns.size());
         BindingBatchError bindingBatchError = JsonUtils.fromJSON(errorData, BindingBatchError.class);

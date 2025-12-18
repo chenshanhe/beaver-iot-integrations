@@ -20,11 +20,12 @@ public class BindingItem {
     private String notification;
     private List<Notification> notifications;
     private Set<String> entityKeySet = new HashSet<>();
+    private Set<String> notificationEntityKeySet = new HashSet<>();
 
     @Data
     public static class Notification {
-        private String name;
-        private String status;
-        private String battery;
+        private Object name;
+        private Object status;
+        private Object battery;
     }
 }

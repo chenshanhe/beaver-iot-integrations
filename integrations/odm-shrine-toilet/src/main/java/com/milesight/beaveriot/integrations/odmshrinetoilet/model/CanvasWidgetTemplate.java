@@ -5,10 +5,7 @@ import com.milesight.beaveriot.integrations.odmshrinetoilet.support.DataCenter;
 import lombok.Data;
 
 import java.text.MessageFormat;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 
 /**
  * @author Luxb
@@ -23,41 +20,33 @@ public class CanvasWidgetTemplate {
     public static final String CONFIG_KEY_BUILDING_INFOS = "buildingInfos";
     private String actionCanvasKey;
     private BindingBuilding bindingBuilding;
-    private Map<String, Object> data;
+    private Map<String, Object> data = new HashMap<>();
 
     public void setActionCanvasId(String actionCanvasId) {
        if (data == null) {
-           return;
+           data = new HashMap<>();
        }
 
-        Map<String, Object> configMap = (Map<String, Object>) data.get(DATA_KEY_CONFIG);
-        if (configMap == null) {
-            configMap = new HashMap<>();
-        }
+        Map<String, Object> configMap = (Map<String, Object>) data.computeIfAbsent(DATA_KEY_CONFIG, k -> new HashMap<>());
         configMap.put(CONFIG_KEY_ACTION_CANVAS, actionCanvasId);
     }
 
     public void bindBuilding() {
         if (data == null) {
-            return;
-        }
-
-        Map<String, Object> configMap = (Map<String, Object>) data.get(DATA_KEY_CONFIG);
-        if (configMap == null) {
-            configMap = new HashMap<>();
+            data = new HashMap<>();
         }
 
         if (bindingBuilding == null) {
             return;
         }
 
+        Map<String, Object> configMap = (Map<String, Object>) data.computeIfAbsent(DATA_KEY_CONFIG, k -> new HashMap<>());
+
         if (bindingBuilding.isAllBuildings()) {
-            List<BuildingInfo> buildingInfos = new ArrayList<>();
-            DataCenter.getBuildingTemplateMap().forEach((buildingKey, buildingTemplate) -> {
-                BuildingInfo buildingInfo = buildingTemplate.toBuildingInfo(buildingKey, bindingBuilding.getAdditionalInfoKeys());
-                buildingInfos.add(buildingInfo);
-            });
-            configMap.put(CONFIG_KEY_BUILDING_INFOS, buildingInfos.stream().sorted(BuildingInfo::compareTo).toList());
+            List<BuildingInfo> buildingInfos = DataCenter.getBuildingTemplateMap().entrySet().stream().map(
+                    entry -> entry.getValue().toBuildingInfo(entry.getKey(), bindingBuilding.getAdditionalInfoKeys())
+            ).sorted().toList();
+            configMap.put(CONFIG_KEY_BUILDING_INFOS, buildingInfos);
         } else {
             BuildingTemplate buildingTemplate = DataCenter.getBuildingTemplateMap().get(bindingBuilding.getBuildingKey());
             if (buildingTemplate == null) {
