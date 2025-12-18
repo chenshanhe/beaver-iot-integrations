@@ -312,7 +312,7 @@ public class BindingSheetParser {
 
 
         if (!validateNotBlank(toiletNumber)) {
-            errorData.add(ErrorDataItem.of(BindingErrorCode.BINDING_LIST_TOILET_NUMBER_FILLING_INCOMPLETE.getErrorCode()));
+            errorData.add(ErrorDataItem.of(BindingErrorCode.BINDING_LIST_TOILET_NUMBER_REQUIRED.getErrorCode()));
             return;
         }
 
@@ -342,7 +342,7 @@ public class BindingSheetParser {
         }
 
         if (!validateNotBlank(occupiedState)) {
-            errorData.add(ErrorDataItem.of(BindingErrorCode.BINDING_LIST_OCCUPIED_STATE_FILLING_INCOMPLETE.getErrorCode()));
+            errorData.add(ErrorDataItem.of(BindingErrorCode.BINDING_LIST_OCCUPIED_STATE_REQUIRED.getErrorCode()));
             return;
         }
 
@@ -370,7 +370,7 @@ public class BindingSheetParser {
         }
 
         if (!validateNotBlank(deviceStatus)) {
-            errorData.add(ErrorDataItem.of(BindingErrorCode.BINDING_LIST_DEVICE_STATUS_FILLING_INCOMPLETE.getErrorCode()));
+            errorData.add(ErrorDataItem.of(BindingErrorCode.BINDING_LIST_DEVICE_STATUS_REQUIRED.getErrorCode()));
             return;
         }
 
@@ -395,7 +395,7 @@ public class BindingSheetParser {
                                            BindingItem bindingItem) {
         if (errorData.isEmpty()) {
             if (!validateNotBlank(notification)) {
-                errorData.add(ErrorDataItem.of(BindingErrorCode.BINDING_LIST_NOTIFICATION_FILLING_INCOMPLETE.getErrorCode()));
+                errorData.add(ErrorDataItem.of(BindingErrorCode.BINDING_LIST_NOTIFICATION_REQUIRED.getErrorCode()));
                 return;
             }
         }
