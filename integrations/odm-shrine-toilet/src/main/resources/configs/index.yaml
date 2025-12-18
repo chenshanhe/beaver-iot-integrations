@@ -44,3 +44,12 @@ dashboards:
     ref: configs/dashboards/dashboard_b112.yaml
   - key: dashboard.b113
     ref: configs/dashboards/dashboard_b113.yaml
+workflows:
+  - key: building_occupy_statistics
+    ref: configs/workflows/building_occupy_statistics.yaml
+  - key: global_proportion_statistics
+    ref: configs/workflows/global_proportion_statistics.yaml
+  - key: disability_toilet_status_handler
+    ref: configs/workflows/disability_toilet_status_handler.yaml
+  - key: disability_toilet_status_getter
+    ref: configs/workflows/disability_toilet_status_getter.yaml

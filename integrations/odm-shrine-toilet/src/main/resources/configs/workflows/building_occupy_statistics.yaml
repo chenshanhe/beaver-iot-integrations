@@ -1,0 +1,455 @@
+name: building occupy statistics
+remark:
+designData:
+  nodes:
+    - id: node_yrclkges
+      type: timer
+      componentName: simpleTimer
+      position:
+        x: -231.9012651298019
+        y: 44
+      data:
+        nodeName: Timer
+        parameters:
+          timerSettings:
+            type: INTERVAL
+            timezone: Asia/Shanghai
+            intervalTimeUnit: SECONDS
+            intervalTime: 10
+    - id: node_ldnuszdw
+      type: select
+      componentName: entitySelector
+      position:
+        x: 52.65147668663619
+        y: 44
+      data:
+        nodeName: Original value selector
+        parameters:
+          entityData:
+            keys: "${originalValueKeys}"
+    - id: node_qlnycaay
+      type: select
+      componentName: entitySelector
+      position:
+        x: 376.83333333333326
+        y: -329.80126091859796
+      data:
+        nodeName: Standard occupied selector
+        parameters:
+          entityData:
+            tags: "${buildingStandard}"
+    - id: node_kqgdonea
+      type: select
+      componentName: entitySelector
+      position:
+        x: 376.83333333333326
+        y: 44
+      data:
+        nodeName: Disability occupied selector
+        parameters:
+          entityData:
+            tags: "${buildingDisability}"
+    - id: node_bsgsodqs
+      type: select
+      componentName: entitySelector
+      position:
+        x: 376.83333333333326
+        y: 418.89197768511224
+      data:
+        nodeName: All status selector
+        parameters:
+          entityData:
+            tags: "${buildingStatus}"
+    - id: node_bctvptzh
+      type: code
+      componentName: code
+      position:
+        x: 669.8333333333334
+        y: -329.80126091859796
+      data:
+        nodeName: code 1
+        parameters:
+          inputArguments:
+            standCount: "${standCount}"
+          expression:
+            language: js
+            expression: |
+              const VALUE = true
+              let count = Object.values(body).filter(v=>v === VALUE).length
+              return {
+                standVacantCount:Number(standCount) - count,
+                standAllCount:Number(standCount),
+                standOccupiedCount:count
+              };
+          payload:
+            - name: standVacantCount
+              type: LONG
+            - identify: param_nuwrathw
+              name: standAllCount
+              type: LONG
+            - identify: param_ejcaxoua
+              name: standOccupiedCount
+              type: LONG
+    - id: node_jvcmftnp
+      type: code
+      componentName: code
+      position:
+        x: 669.8333333333334
+        y: 44
+      data:
+        nodeName: code 2
+        parameters:
+          inputArguments:
+            disabilityCount: "${disabilityCount}"
+          expression:
+            language: js
+            expression: |
+              const VALUE = true
+              let count = Object.values(body).filter(v=>v === VALUE).length
+
+              return {
+                disabilityVacantCount:Number(disabilityCount) - count,
+                disabilityAllCount:Number(disabilityCount),
+                disabilityOccupiedCount:count
+              };
+          payload:
+            - name: disabilityVacantCount
+              type: LONG
+            - identify: param_xofxpfqj
+              name: disabilityAllCount
+              type: LONG
+            - identify: param_xhqczpih
+              name: disabilityOccupiedCount
+              type: LONG
+    - id: node_gxovygzn
+      type: code
+      componentName: code
+      position:
+        x: 669.8333333333334
+        y: 418.89197768511224
+      data:
+        nodeName: code 3
+        parameters:
+          inputArguments:
+            allCount: "${allCount}"
+          expression:
+            language: js
+            expression: |
+              const VALUE = "ONLINE"
+              let count = Object.values(body).filter(v=>v === VALUE).length
+
+              return {
+                onlineCount:count,
+                allCount:Number(allCount),
+                offlineCount:Number(allCount) - count
+              };
+          payload:
+            - name: onlineCount
+              type: LONG
+            - identify: param_vhkcodpi
+              name: allCount
+              type: LONG
+            - identify: param_svcekhof
+              name: offlineCount
+              type: LONG
+    - id: node_gsmrlgxa
+      type: ifelse
+      componentName: choice
+      position:
+        x: 1169.8333333333333
+        y: -436.5
+      data:
+        nodeName: Vacant standard change check
+        parameters:
+          choice:
+            when:
+              - id: condition_mebcgktp
+                logicOperator: AND
+                expressionType: condition
+                conditions:
+                  - id: subcondition_himeqybz
+                    expressionValue:
+                      key: "#{properties.node_ldnuszdw['${buildingStandardVacantCountKey}']}"
+                      value: "#{properties.node_bctvptzh['standVacantCount']}"
+                      operator: NE
+            otherwise:
+              id: condition_dvzzulzn
+    - id: node_catpamav
+      type: ifelse
+      componentName: choice
+      position:
+        x: 1169.8333333333333
+        y: -264.30168403226656
+      data:
+        nodeName: Occupancy standard change check
+        parameters:
+          choice:
+            when:
+              - id: condition_ufdbgflb
+                logicOperator: AND
+                expressionType: condition
+                conditions:
+                  - id: subcondition_qgpryqsx
+                    expressionValue:
+                      key: "#{properties.node_ldnuszdw['${buildingStandardOccupiedCountKey}']}"
+                      value: "#{properties.node_bctvptzh['standOccupiedCount']}"
+                      operator: NE
+            otherwise:
+              id: condition_smylanjb
+    - id: node_lfroqfrn
+      type: ifelse
+      componentName: choice
+      position:
+        x: 1169.8333333333333
+        y: -48
+      data:
+        nodeName: Vacant disability change check
+        parameters:
+          choice:
+            when:
+              - id: condition_evwlihng
+                logicOperator: AND
+                expressionType: condition
+                conditions:
+                  - id: subcondition_xtfupzzx
+                    expressionValue:
+                      key: "#{properties.node_ldnuszdw['${buildingDisabilityVacantCountKey}']}"
+                      value: "#{properties.node_jvcmftnp['disabilityVacantCount']}"
+                      operator: NE
+            otherwise:
+              id: condition_cdxisply
+    - id: node_hmwkloau
+      type: ifelse
+      componentName: choice
+      position:
+        x: 1169.8333333333333
+        y: 111.28059151689524
+      data:
+        nodeName: Occupancy disability change check
+        parameters:
+          choice:
+            when:
+              - id: condition_vvryykly
+                logicOperator: AND
+                expressionType: condition
+                conditions:
+                  - id: subcondition_qwprmxcd
+                    expressionValue:
+                      key: "#{properties.node_ldnuszdw['${buildingDisabilityOccupiedCountKey}']}"
+                      value: "#{properties.node_jvcmftnp['disabilityOccupiedCount']}"
+                      operator: "NE"
+            otherwise:
+              id: condition_pcjmtdwe
+    - id: node_hsxmitsw
+      type: ifelse
+      componentName: choice
+      position:
+        x: 1169.8333333333333
+        y: 319.143881696621
+      data:
+        nodeName: All online change check
+        parameters:
+          choice:
+            when:
+              - id: condition_djpiycua
+                logicOperator: AND
+                expressionType: condition
+                conditions:
+                  - id: subcondition_wmnlmvtb
+                    expressionValue:
+                      key: "#{properties.node_ldnuszdw['${buildingOnlineCountKey}']}"
+                      value: "#{properties.node_gxovygzn['onlineCount']}"
+                      operator: "NE"
+            otherwise:
+              id: condition_iwwuzqtr
+    - id: node_iahukknf
+      type: ifelse
+      componentName: choice
+      position:
+        x: 1169.8333333333333
+        y: 498.20464161674283
+      data:
+        nodeName: All offline change check
+        parameters:
+          choice:
+            when:
+              - id: condition_xcuxpfad
+                logicOperator: AND
+                expressionType: condition
+                conditions:
+                  - id: subcondition_uuatgqvu
+                    expressionValue:
+                      key: "#{properties.node_ldnuszdw['${buildingOfflineCountKey}']}"
+                      value: "#{properties.node_gxovygzn['offlineCount']}"
+                      operator: "NE"
+            otherwise:
+              id: condition_hjawujro
+    - id: node_kdrqtbcs
+      type: assigner
+      componentName: entityAssigner
+      position:
+        x: 1498.068354910137
+        y: -405.6886054093752
+      data:
+        nodeName: Vacant standard assigner
+        parameters:
+          exchangePayload:
+            "${buildingStandardVacantCountKey}": "#{properties.node_bctvptzh['standVacantCount']}"
+    - id: node_ceqjwdkn
+      type: assigner
+      componentName: entityAssigner
+      position:
+        x: 1498.068354910137
+        y: -234.45358383257135
+      data:
+        nodeName: Occupancy standard assigner
+        parameters:
+          exchangePayload:
+            "${buildingStandardOccupiedCountKey}": "#{properties.node_bctvptzh['standOccupiedCount']}"
+    - id: node_mkzuwhjb
+      type: assigner
+      componentName: entityAssigner
+      position:
+        x: 1498.068354910137
+        y: -18.226157245782723
+      data:
+        nodeName: Vacant disability assigner
+        parameters:
+          exchangePayload:
+            "${buildingDisabilityVacantCountKey}": "#{properties.node_jvcmftnp['disabilityVacantCount']}"
+    - id: node_truarusg
+      type: assigner
+      componentName: entityAssigner
+      position:
+        x: 1498.068354910137
+        y: 140.9097063471543
+      data:
+        nodeName: Occupancy disability assigner
+        parameters:
+          exchangePayload:
+            "${buildingDisabilityOccupiedCountKey}": "#{properties.node_jvcmftnp['disabilityOccupiedCount']}"
+    - id: node_ohgxrlbn
+      type: assigner
+      componentName: entityAssigner
+      position:
+        x: 1498.068354910137
+        y: 350.5151899800304
+      data:
+        nodeName: All online assigner
+        parameters:
+          exchangePayload:
+            "${buildingOnlineCountKey}": "#{properties.node_gxovygzn['onlineCount']}"
+    - id: node_tyfvvlif
+      type: assigner
+      componentName: entityAssigner
+      position:
+        x: 1498.068354910137
+        y: 533.9620250499238
+      data:
+        nodeName: All offline assigner
+        parameters:
+          exchangePayload:
+            "${buildingOfflineCountKey}": "#{properties.node_gxovygzn['offlineCount']}"
+  edges:
+    - id: edge_aasqamxl
+      type: addable
+      source: node_qlnycaay
+      target: node_bctvptzh
+      data: { }
+    - id: edge_nujmgmto
+      type: addable
+      source: node_kqgdonea
+      target: node_jvcmftnp
+      data: { }
+    - id: edge_zifzryzx
+      type: addable
+      source: node_bsgsodqs
+      target: node_gxovygzn
+      data: { }
+    - id: edge_bwywrpdk
+      type: addable
+      source: node_gsmrlgxa
+      sourceHandle: condition_mebcgktp
+      target: node_kdrqtbcs
+      targetHandle: null
+      data: { }
+    - id: edge_xnwujdrh
+      type: addable
+      source: node_catpamav
+      sourceHandle: condition_ufdbgflb
+      target: node_ceqjwdkn
+      data: { }
+    - id: edge_ubyewcgn
+      type: addable
+      source: node_yrclkges
+      target: node_ldnuszdw
+      data: { }
+    - id: edge_yjxeyjpc
+      type: addable
+      source: node_ldnuszdw
+      target: node_qlnycaay
+      data: { }
+    - id: edge_doiuglfp
+      type: addable
+      source: node_ldnuszdw
+      target: node_kqgdonea
+      data: { }
+    - id: edge_eajioqmc
+      type: addable
+      source: node_ldnuszdw
+      target: node_bsgsodqs
+      data: { }
+    - id: edge_lddystpb
+      type: addable
+      source: node_bctvptzh
+      target: node_catpamav
+      data: { }
+    - id: edge_sfajbtut
+      type: addable
+      source: node_bctvptzh
+      target: node_gsmrlgxa
+      data: { }
+    - id: edge_thbjwpak
+      type: addable
+      source: node_jvcmftnp
+      target: node_lfroqfrn
+      data: { }
+    - id: edge_lfphstcr
+      type: addable
+      source: node_lfroqfrn
+      sourceHandle: condition_evwlihng
+      target: node_mkzuwhjb
+      data: { }
+    - id: edge_xfjxrybi
+      type: addable
+      source: node_jvcmftnp
+      target: node_hmwkloau
+      data: { }
+    - id: edge_ahnswglo
+      type: addable
+      source: node_hmwkloau
+      sourceHandle: condition_vvryykly
+      target: node_truarusg
+      data: { }
+    - id: edge_jntexnyr
+      type: addable
+      source: node_gxovygzn
+      target: node_hsxmitsw
+      data: { }
+    - id: edge_znlburoy
+      type: addable
+      source: node_gxovygzn
+      target: node_iahukknf
+      data: { }
+    - id: edge_qkqpbvlf
+      type: addable
+      source: node_hsxmitsw
+      sourceHandle: condition_djpiycua
+      target: node_ohgxrlbn
+      data: { }
+    - id: edge_spgycdrb
+      type: addable
+      source: node_iahukknf
+      sourceHandle: condition_xcuxpfad
+      target: node_tyfvvlif
+      data: { }

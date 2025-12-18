@@ -1,0 +1,74 @@
+name: disability toilet status getter
+remark:
+designData:
+  nodes:
+    - id: node_iyptmwcf
+      type: listener
+      componentName: eventListener
+      position:
+        x: 0
+        y: 0
+      data:
+        nodeName: Event listener
+        parameters:
+          entityData:
+            keys: []
+    - id: node_jawsmoqw
+      type: select
+      componentName: entitySelector
+      position:
+        x: 299.66666666666663
+        y: 0
+      data:
+        nodeName: WS301
+        parameters:
+          entityData:
+            keys: []
+    - id: node_ozmuriry
+      type: select
+      componentName: entitySelector
+      position:
+        x: 587.6666666666666
+        y: 0
+      data:
+        nodeName: VS330
+        parameters:
+          entityData:
+            keys: [ ]
+    - id: node_moqgnkxk
+      type: service
+      componentName: serviceInvocation
+      position:
+        x: 885.1666666666666
+        y: 0
+      data:
+        nodeName: Service invocation
+        parameters:
+          serviceInvocationSetting:
+            serviceEntity: "system.integration.${serverId}"
+            serviceParams:
+              "system.integration.${serverId}.param_eujxcbgg": "${occupancyStatusKey}"
+              "system.integration.${serverId}.param_utagdkqx": "${statusKey}"
+              "system.integration.${serverId}.param_nnexufqr": ""
+              "system.integration.${serverId}.param_mvyjdanx": ""
+              "system.integration.${serverId}.param_zftsdkil": ""
+              "system.integration.${serverId}.param_iprcthnf": ""
+          payload: [ ]
+  edges:
+    - id: edge_byiarlai
+      type: addable
+      source: node_iyptmwcf
+      target: node_jawsmoqw
+      data: { }
+    - id: edge_ylrjvech
+      type: addable
+      source: node_jawsmoqw
+      target: node_ozmuriry
+      data: { }
+    - source: node_ozmuriry
+      sourceHandle: null
+      target: node_moqgnkxk
+      targetHandle: null
+      id: edge_dobqyenz
+      type: addable
+      data: { }
