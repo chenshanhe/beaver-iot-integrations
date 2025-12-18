@@ -13,4 +13,5 @@ public class ConfigIndex {
     public static final String RESOURCE_PATH = "configs/index.yaml";
     private List<BuildingRef> buildings;
     private List<DashboardTemplateRef> dashboards;
+    private List<BuildingRef> workflows;
 }
