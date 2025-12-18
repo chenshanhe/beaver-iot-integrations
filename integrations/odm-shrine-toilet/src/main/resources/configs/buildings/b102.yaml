@@ -6,282 +6,282 @@ basic_info:
   building_toilet_type: FEMALE
 toilets:
   - id: S001
-    number: A001
-  - id: S002
-    number: A002
-  - id: S003
-    number: A003
-  - id: S004
-    number: A004
-  - id: S005
-    number: A005
-  - id: S006
-    number: A006
-  - id: S007
-    number: A007
-  - id: S008
-    number: A008
-  - id: S009
-    number: A009
-  - id: S010
-    number: A010
-  - id: S011
-    number: A011
-  - id: S012
-    number: A012
-  - id: S013
-    number: A013
-  - id: S014
-    number: A014
-  - id: S015
-    number: A015
-  - id: S016
-    number: A016
-  - id: S017
-    number: A017
-  - id: S018
-    number: A018
-  - id: S019
-    number: A019
-  - id: S020
-    number: A020
-  - id: S021
-    number: A021
-  - id: S022
-    number: A022
-  - id: S023
-    number: A023
-  - id: S024
-    number: A024
-  - id: S025
-    number: A025
-  - id: S026
-    number: A026
-  - id: S027
-    number: A027
-  - id: S028
-    number: A028
-  - id: S029
-    number: A029
-  - id: S030
-    number: A030
-  - id: S031
-    number: A031
-  - id: S032
-    number: A032
-  - id: S033
-    number: A033
-  - id: S034
-    number: A034
-  - id: S035
-    number: A035
-  - id: S036
-    number: A036
-  - id: S037
-    number: A037
-  - id: S038
-    number: A038
-  - id: S039
-    number: A039
-  - id: S040
-    number: A040
-  - id: S041
-    number: A041
-  - id: S042
-    number: A042
-  - id: S043
-    number: A043
-  - id: S044
-    number: A044
-  - id: S045
-    number: A045
-  - id: S046
-    number: A046
-  - id: S047
-    number: A047
-  - id: S048
-    number: A048
-  - id: S049
-    number: A049
-  - id: S050
-    number: A050
-  - id: S051
-    number: A051
-  - id: S052
-    number: A052
-  - id: S053
-    number: A053
-  - id: S054
-    number: A054
-  - id: S055
-    number: A055
-  - id: S056
-    number: A056
-  - id: S057
-    number: A057
-  - id: S058
-    number: A058
-  - id: S059
-    number: A059
-  - id: S060
-    number: A060
-  - id: S061
-    number: A061
-  - id: S062
-    number: A062
-  - id: S063
-    number: A063
-  - id: S064
-    number: A064
-  - id: S065
-    number: A065
-  - id: S066
-    number: A066
-  - id: S067
-    number: A067
-  - id: S068
-    number: A068
-  - id: S069
-    number: A069
-  - id: S070
-    number: A070
-  - id: S071
-    number: A071
-  - id: S072
-    number: A072
-  - id: S073
-    number: A073
-  - id: S074
-    number: A074
-  - id: S075
-    number: A075
-  - id: S076
-    number: A076
-  - id: S077
-    number: A077
-  - id: S078
-    number: A078
-  - id: S079
-    number: A079
-  - id: S080
-    number: A080
-  - id: S081
-    number: A081
-  - id: S082
-    number: A082
-  - id: S083
-    number: A083
-  - id: S084
-    number: A084
-  - id: S085
-    number: A085
-  - id: S086
-    number: A086
-  - id: S087
-    number: A087
-  - id: S088
-    number: A088
-  - id: S089
-    number: A089
-  - id: S090
-    number: A090
-  - id: S091
-    number: A091
-  - id: S092
-    number: A092
-  - id: S093
-    number: A093
-  - id: S094
-    number: A094
-  - id: S095
     number: A095
-  - id: S096
+  - id: S002
     number: A096
-  - id: S097
-    number: A097
-  - id: S098
-    number: A098
-  - id: S099
-    number: A099
-  - id: S100
-    number: A100
-  - id: S101
-    number: A101
-  - id: S102
-    number: A102
-  - id: S103
-    number: A103
-  - id: S104
-    number: A104
-  - id: S105
+  - id: S003
+    number: A077
+  - id: S004
+    number: A078
+  - id: S005
     number: A105
-  - id: S106
+  - id: S006
     number: A106
-  - id: S107
-    number: A107
-  - id: S108
-    number: A108
-  - id: S109
-    number: A109
-  - id: S110
-    number: A110
-  - id: S111
-    number: A111
-  - id: S112
-    number: A112
-  - id: S113
-    number: A113
-  - id: S114
-    number: A114
-  - id: S115
-    number: A115
-  - id: S116
-    number: A116
-  - id: S117
-    number: A117
-  - id: S118
-    number: A118
-  - id: S119
-    number: A119
-  - id: S120
-    number: A120
-  - id: S121
-    number: A121
-  - id: S122
-    number: A122
-  - id: S123
+  - id: S007
     number: A123
-  - id: S124
+  - id: S008
     number: A124
-  - id: S125
+  - id: S009
+    number: A094
+  - id: S010
+    number: A097
+  - id: S011
+    number: A076
+  - id: S012
+    number: A079
+  - id: S013
+    number: A104
+  - id: S014
+    number: A107
+  - id: S015
+    number: A122
+  - id: S016
     number: A125
-  - id: S126
+  - id: S017
+    number: A093
+  - id: S018
+    number: A098
+  - id: S019
+    number: A075
+  - id: S020
+    number: A080
+  - id: S021
+    number: A103
+  - id: S022
+    number: A108
+  - id: S023
+    number: A121
+  - id: S024
     number: A126
-  - id: S127
+  - id: S025
+    number: A092
+  - id: S026
+    number: A099
+  - id: S027
+    number: A074
+  - id: S028
+    number: A081
+  - id: S029
+    number: A102
+  - id: S030
+    number: A109
+  - id: S031
+    number: A120
+  - id: S032
     number: A127
-  - id: S128
+  - id: S033
+    number: A091
+  - id: S034
+    number: A100
+  - id: S035
+    number: A073
+  - id: S036
+    number: A082
+  - id: S037
+    number: A101
+  - id: S038
+    number: A110
+  - id: S039
+    number: A119
+  - id: S040
     number: A128
-  - id: D1
+  - id: S041
+    number: A090
+  - id: S042
+    number: A083
+  - id: S043
+    number: A072
+  - id: S044
+    number: A065
+  - id: S045
+    number: A111
+  - id: S046
+    number: A117
+  - id: S047
+    number: A136
+  - id: S048
     number: A129
+  - id: S049
+    number: A089
+  - id: S050
+    number: A084
+  - id: S051
+    number: A071
+  - id: S052
+    number: A066
+  - id: S053
+    number: A112
+  - id: S054
+    number: A118
+  - id: S055
+    number: A135
+  - id: S056
+    number: A130
+  - id: S057
+    number: A088
+  - id: S058
+    number: A087
+  - id: S059
+    number: A086
+  - id: S060
+    number: A085
+  - id: S061
+    number: A070
+  - id: S062
+    number: A069
+  - id: S063
+    number: A068
+  - id: S064
+    number: A067
+  - id: S065
+    number: A116
+  - id: S066
+    number: A115
+  - id: S067
+    number: A114
+  - id: S068
+    number: A113
+  - id: S069
+    number: A134
+  - id: S070
+    number: A133
+  - id: S071
+    number: A132
+  - id: S072
+    number: A131
+  - id: S073
+    number: A029
+  - id: S074
+    number: A030
+  - id: S075
+    number: A031
+  - id: S076
+    number: A032
+  - id: S077
+    number: A011
+  - id: S078
+    number: A012
+  - id: S079
+    number: A013
+  - id: S080
+    number: A014
+  - id: S081
+    number: A034
+  - id: S082
+    number: A035
+  - id: S083
+    number: A036
+  - id: S084
+    number: A037
+  - id: S085
+    number: A050
+  - id: S086
+    number: A051
+  - id: S087
+    number: A052
+  - id: S088
+    number: A053
+  - id: S089
+    number: A027
+  - id: S090
+    number: A018
+  - id: S091
+    number: A010
+  - id: S092
+    number: A001
+  - id: S093
+    number: A047
+  - id: S094
+    number: A038
+  - id: S095
+    number: A064
+  - id: S096
+    number: A055
+  - id: S097
+    number: A026
+  - id: S098
+    number: A019
+  - id: S099
+    number: A009
+  - id: S100
+    number: A002
+  - id: S101
+    number: A046
+  - id: S102
+    number: A039
+  - id: S103
+    number: A063
+  - id: S104
+    number: A056
+  - id: S105
+    number: A025
+  - id: S106
+    number: A020
+  - id: S107
+    number: A008
+  - id: S108
+    number: A003
+  - id: S109
+    number: A045
+  - id: S110
+    number: A040
+  - id: S111
+    number: A062
+  - id: S112
+    number: A057
+  - id: S113
+    number: A024
+  - id: S114
+    number: A021
+  - id: S115
+    number: A007
+  - id: S116
+    number: A004
+  - id: S117
+    number: A044
+  - id: S118
+    number: A041
+  - id: S119
+    number: A061
+  - id: S120
+    number: A058
+  - id: S121
+    number: A023
+  - id: S122
+    number: A022
+  - id: S123
+    number: A006
+  - id: S124
+    number: A005
+  - id: S125
+    number: A043
+  - id: S126
+    number: A042
+  - id: S127
+    number: A060
+  - id: S128
+    number: A059
+  - id: D1
+    number: A028
     type: DISABILITY
   - id: D2
-    number: A130
+    number: A017
     type: DISABILITY
   - id: D3
-    number: A131
+    number: A016
     type: DISABILITY
   - id: D4
-    number: A132
+    number: A015
     type: DISABILITY
   - id: D5
-    number: A133
+    number: A033
     type: DISABILITY
   - id: D6
-    number: A134
+    number: A048
     type: DISABILITY
   - id: D7
-    number: A135
+    number: A049
     type: DISABILITY
   - id: D8
-    number: A136
+    number: A054
     type: DISABILITY
