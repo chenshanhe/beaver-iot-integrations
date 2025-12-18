@@ -3,7 +3,6 @@ package com.milesight.beaveriot.integrations.odmshrinetoilet;
 import com.milesight.beaveriot.context.integration.bootstrap.IntegrationBootstrap;
 import com.milesight.beaveriot.context.integration.model.Integration;
 import com.milesight.beaveriot.integrations.odmshrinetoilet.service.OdmShrineToiletService;
-import com.milesight.beaveriot.integrations.odmshrinetoilet.service.OdmShrineToiletWorkflowService;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Component;
 
@@ -15,11 +14,9 @@ import org.springframework.stereotype.Component;
 @Component
 public class OdmShrineToiletBootstrap implements IntegrationBootstrap {
     private final OdmShrineToiletService odmShrineToiletService;
-    private final OdmShrineToiletWorkflowService odmShrineToiletWorkflowService;
 
-    public OdmShrineToiletBootstrap(OdmShrineToiletService odmShrineToiletService, OdmShrineToiletWorkflowService odmShrineToiletWorkflowService) {
+    public OdmShrineToiletBootstrap(OdmShrineToiletService odmShrineToiletService) {
         this.odmShrineToiletService = odmShrineToiletService;
-        this.odmShrineToiletWorkflowService = odmShrineToiletWorkflowService;
     }
 
     @Override
@@ -42,6 +39,5 @@ public class OdmShrineToiletBootstrap implements IntegrationBootstrap {
     @Override
     public void onEnabled(String tenantId, Integration integrationConfig) {
         odmShrineToiletService.initPresetResources();
-        odmShrineToiletWorkflowService.initPresetResources();
     }
 }

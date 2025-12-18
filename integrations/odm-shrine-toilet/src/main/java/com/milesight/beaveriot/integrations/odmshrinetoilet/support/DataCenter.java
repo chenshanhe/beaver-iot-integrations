@@ -80,7 +80,6 @@ public class DataCenter {
             }
 
             WorkflowTemplate workflowTemplate = ResourceLoader.loadResource(workflowRef.getRef(), WorkflowTemplate.class);
-            System.out.println("111workflowTemplate"+ JsonUtils.toJSON(workflowTemplate));
             if (workflowTemplate == null) {
                 throw new IllegalArgumentException(MessageFormat.format("Workflow is not found. Check that the resource {0} is valid", workflowRef.getRef()));
             }
