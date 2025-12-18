@@ -48,10 +48,10 @@ public class OdmShrineToiletService {
     }
 
     public void initPresetDashboards(ConfigIndex configIndex) {
-        log.info("Starting initialization of all preset dashboards");
         if (CollectionUtils.isEmpty(configIndex.getDashboards())) {
             throw new IllegalArgumentException(MessageFormat.format("Dashboard is empty. Check that the resource {0} is valid", ConfigIndex.RESOURCE_PATH));
         }
+        log.info("Starting initialization of all preset dashboards, total size: {}", configIndex.getDashboards().size());
 
         Map<String, Long> presetDashboardMap = getPresetDashboardMap();
         configIndex.getDashboards().forEach(dashboardTemplateRef -> {
@@ -75,7 +75,7 @@ public class OdmShrineToiletService {
             }
 
             self().createDashboard(presetDashboardMap, dashboardTemplate);
-            log.info("Initialization of preset dashboard {} has completed.", dashboardTemplateRef.getKey());
+            log.debug("Initialization of preset dashboard {} has completed.", dashboardTemplateRef.getKey());
         });
         savePresetDashboardMap(presetDashboardMap);
         log.info("Initialization of all preset dashboards has completed.");
