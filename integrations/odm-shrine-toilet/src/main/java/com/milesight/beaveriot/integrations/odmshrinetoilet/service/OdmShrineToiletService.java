@@ -48,12 +48,14 @@ public class OdmShrineToiletService {
     }
 
     public void initPresetDashboards(ConfigIndex configIndex) {
+        log.info("Starting initialization of all preset dashboards");
         if (CollectionUtils.isEmpty(configIndex.getDashboards())) {
             throw new IllegalArgumentException(MessageFormat.format("Dashboard is empty. Check that the resource {0} is valid", ConfigIndex.RESOURCE_PATH));
         }
 
         Map<String, Long> presetDashboardMap = getPresetDashboardMap();
         configIndex.getDashboards().forEach(dashboardTemplateRef -> {
+            log.debug("Starting initialization of preset dashboard {}", dashboardTemplateRef.getKey());
             String dashboardKey = dashboardTemplateRef.getKey();
             if (StringUtils.isEmpty(dashboardKey)) {
                 log.warn("Dashboard key is empty. Check that the resource {} is valid", ConfigIndex.RESOURCE_PATH);
@@ -68,12 +70,15 @@ public class OdmShrineToiletService {
 
             dashboardTemplate.setKey(dashboardKey);
             if (isDashboardExist(presetDashboardMap, dashboardKey)) {
+                log.debug("Initialization of preset dashboard {} skipped because it already exists", dashboardTemplateRef.getKey());
                 return;
             }
 
             self().createDashboard(presetDashboardMap, dashboardTemplate);
+            log.info("Initialization of preset dashboard {} has completed.", dashboardTemplateRef.getKey());
         });
         savePresetDashboardMap(presetDashboardMap);
+        log.info("Initialization of all preset dashboards has completed.");
     }
 
     private boolean isDashboardExist(Map<String, Long> presetDashboardMap, String dashboardKey) {
