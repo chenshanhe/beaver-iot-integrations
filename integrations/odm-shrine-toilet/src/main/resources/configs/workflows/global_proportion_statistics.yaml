@@ -79,7 +79,7 @@ designData:
               
               let percentage = Math.round(count / Number(total) * 100) / 100
               return {
-                men_percentage: percentage,
+                men_percentage: percentage * 100,
               };
           payload:
             - name: men_percentage
@@ -103,7 +103,7 @@ designData:
               
               let percentage = Math.round(count / Number(total) * 100) / 100
               return {
-                women_percentage: percentage,
+                women_percentage: percentage * 100,
               };
           payload:
             - name: women_percentage
@@ -127,7 +127,7 @@ designData:
               
               let percentage = Math.round(count / Number(total) * 100) / 100
               return {
-                disability_percentage: percentage,
+                disability_percentage: percentage * 100,
               };
           payload:
             - name: disability_percentage
