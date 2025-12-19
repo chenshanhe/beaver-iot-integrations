@@ -1,8 +1,10 @@
 package com.milesight.beaveriot.integrations.odmshrinetoilet.support;
 
+import com.milesight.beaveriot.base.utils.JsonUtils;
 import com.milesight.beaveriot.integrations.odmshrinetoilet.model.Building;
 import com.milesight.beaveriot.integrations.odmshrinetoilet.model.BuildingTemplate;
 import com.milesight.beaveriot.integrations.odmshrinetoilet.model.ConfigIndex;
+import com.milesight.beaveriot.integrations.odmshrinetoilet.model.WorkflowTemplate;
 import lombok.Getter;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.util.CollectionUtils;
@@ -22,6 +24,8 @@ public class DataCenter {
     private static final Map<String, Building> buildingMap = new HashMap<>();
     @Getter
     private static final Map<String, BuildingTemplate> buildingTemplateMap = new HashMap<>();
+    @Getter
+    private static final Map<String, WorkflowTemplate> workflowMap = new HashMap<>();
 
     static {
         initData();
@@ -30,7 +34,9 @@ public class DataCenter {
     private static void initData() {
         initConfigIndex();
         initBuildings(configIndex);
+        initWorkflows(configIndex);
     }
+
 
     private static void initConfigIndex() {
         configIndex = ResourceLoader.loadResource(ConfigIndex.RESOURCE_PATH, ConfigIndex.class);
@@ -61,4 +67,25 @@ public class DataCenter {
             buildingTemplateMap.put(buildingKey, buildingTemplate);
         });
     }
+
+    private static void initWorkflows(ConfigIndex configIndex) {
+        if (CollectionUtils.isEmpty(configIndex.getWorkflows())) {
+            throw new IllegalArgumentException(MessageFormat.format("Workflow is empty. Check that the resource {0} is valid", ConfigIndex.RESOURCE_PATH));
+        }
+
+        configIndex.getWorkflows().forEach(workflowRef -> {
+            String workflowKey = workflowRef.getKey();
+            if (StringUtils.isEmpty(workflowKey)) {
+                throw new IllegalArgumentException(MessageFormat.format("Workflow key is empty. Check that the resource {0} is valid", workflowRef));
+            }
+
+            WorkflowTemplate workflowTemplate = ResourceLoader.loadResource(workflowRef.getRef(), WorkflowTemplate.class);
+            if (workflowTemplate == null) {
+                throw new IllegalArgumentException(MessageFormat.format("Workflow is not found. Check that the resource {0} is valid", workflowRef.getRef()));
+            }
+
+            workflowMap.put(workflowKey, workflowTemplate);
+        });
+    }
+
 }

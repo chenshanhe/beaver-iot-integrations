@@ -1,0 +1,272 @@
+name: disability toilet status handler
+remark:
+designData:
+  nodes:
+    - id: node_bvnmauul
+      type: trigger
+      position:
+        x: 53.164839652668746
+        y: 6.778037879061021
+      data:
+        parameters:
+          entityConfigs:
+            - identify: param_nnexufqr
+              name: vs330_status
+              type: STRING
+              required: true
+            - identify: param_mvyjdanx
+              name: ws301_status
+              type: STRING
+              required: true
+            - identify: param_zftsdkil
+              name: vs330_occupancy_status
+              type: STRING
+              required: true
+            - identify: param_iprcthnf
+              name: ws301_magnet_status
+              type: STRING
+              required: true
+            - identify: param_utagdkqx
+              name: status_key
+              type: STRING
+              required: true
+            - identify: param_eujxcbgg
+              name: occupancy_status_key
+              type: STRING
+              required: true
+        nodeName: Trigger
+      componentName: trigger
+    - id: node_bjefffno
+      type: ifelse
+      position:
+        x: 366.37121213953935
+        y: 6.778037879061021
+      data:
+        parameters:
+          choice:
+            when:
+              - id: condition_nrjgsvks
+                logicOperator: AND
+                expressionType: condition
+                conditions:
+                  - id: subcondition_ykztmtvr
+                    expressionValue:
+                      key: "#{properties.node_bvnmauul['param_nnexufqr']}"
+                      value: ONLINE
+                      operator: EQ
+                  - id: subcondition_deujxrcd
+                    expressionValue:
+                      key: "#{properties.node_bvnmauul['param_mvyjdanx']}"
+                      value: ONLINE
+                      operator: EQ
+              - id: condition_jvjkzmsx
+                logicOperator: OR
+                expressionType: condition
+                conditions:
+                  - id: subcondition_kqfyluuy
+                    expressionValue:
+                      key: "#{properties.node_bvnmauul['param_nnexufqr']}"
+                      value: ""
+                      operator: IS_EMPTY
+                  - id: subcondition_wccvldtc
+                    expressionValue:
+                      key: "#{properties.node_bvnmauul['param_mvyjdanx']}"
+                      value: ""
+                      operator: IS_EMPTY
+            otherwise:
+              id: condition_dswaomph
+        nodeName: Online status check
+      componentName: choice
+    - id: node_aewnljet
+      type: assigner
+      position:
+        x: 696.7366290590021
+        y: 38.60096936051343
+      data:
+        parameters:
+          exchangePayload:
+            "#{properties.node_bvnmauul['param_utagdkqx']}": ONLINE
+        nodeName: Online
+      componentName: entityAssigner
+    - id: node_prsdosdc
+      type: assigner
+      position:
+        x: 696.7366290590021
+        y: 224.778037879061
+      data:
+        parameters:
+          exchangePayload:
+            "#{properties.node_bvnmauul['param_utagdkqx']}": OFFLINE
+        nodeName: Offline
+      componentName: entityAssigner
+    - id: node_muqepuof
+      type: ifelse
+      position:
+        x: 1056.9540952506484
+        y: 38.60096936051343
+      data:
+        parameters:
+          choice:
+            when:
+              - id: condition_gnjkglxv
+                logicOperator: AND
+                expressionType: condition
+                conditions:
+                  - id: subcondition_izxaxirt
+                    expressionValue:
+                      key: "#{properties.node_bvnmauul['param_zftsdkil']}"
+                      value: ""
+                      operator: IS_NOT_EMPTY
+                  - id: subcondition_gwgatcso
+                    expressionValue:
+                      key: "#{properties.node_bvnmauul['param_iprcthnf']}"
+                      value: ""
+                      operator: IS_NOT_EMPTY
+            otherwise:
+              id: condition_aocqskyv
+        nodeName: Occupancy is null check
+      componentName: choice
+    - id: node_ywqctkyz
+      type: ifelse
+      position:
+        x: 1376.049608451076
+        y: 69.47827364785456
+      data:
+        parameters:
+          choice:
+            when:
+              - id: condition_rfklrigl
+                logicOperator: AND
+                expressionType: condition
+                conditions:
+                  - id: subcondition_kbzcexuc
+                    expressionValue:
+                      key: "#{properties.node_bvnmauul['param_zftsdkil']}"
+                      value: "false"
+                      operator: EQ
+                  - id: subcondition_zgbtvdgh
+                    expressionValue:
+                      key: "#{properties.node_bvnmauul['param_iprcthnf']}"
+                      value: "false"
+                      operator: EQ
+            otherwise:
+              id: condition_mofnrbjs
+        nodeName: Occupancy check
+      componentName: choice
+    - id: node_pekpdfeo
+      type: code
+      componentName: code
+      position:
+        x: 1697.8789074652045
+        y: 100.88573529552488
+      data:
+        nodeName: return false
+        parameters:
+          inputArguments:
+            arg1: "1"
+          expression:
+            language: js
+            expression: |
+              return {
+                result: false
+              };
+          payload:
+            - name: result
+              type: BOOLEAN
+    - id: node_jsiuxplq
+      type: code
+      componentName: code
+      position:
+        x: 1697.8789074652045
+        y: 193.47827364785456
+      data:
+        nodeName: return true
+        parameters:
+          inputArguments:
+            arg1: "1"
+          expression:
+            language: js
+            expression: |
+              return {
+                result: true,
+              };
+          payload:
+            - name: result
+              type: BOOLEAN
+    - id: node_ubtredsn
+      type: assigner
+      position:
+        x: 1971.543079965596
+        y: 100.88573529552488
+      data:
+        parameters:
+          exchangePayload:
+            "#{properties.node_bvnmauul['param_eujxcbgg']}": "#{properties.node_pekpdfeo['result']}"
+        nodeName: Vacant
+      componentName: entityAssigner
+    - id: node_jbiopeex
+      type: assigner
+      position:
+        x: 1971.543079965596
+        y: 193.47827364785456
+      data:
+        parameters:
+          exchangePayload:
+            "#{properties.node_bvnmauul['param_eujxcbgg']}": "#{properties.node_jsiuxplq['result']}"
+        nodeName: Occupancy
+      componentName: entityAssigner
+  edges:
+    - source: node_muqepuof
+      sourceHandle: condition_gnjkglxv
+      target: node_ywqctkyz
+      id: edge_xwuzeruy
+      type: addable
+      data: { }
+    - id: edge_ofwqyzud
+      type: addable
+      source: node_bjefffno
+      target: node_aewnljet
+      sourceHandle: condition_nrjgsvks
+      data: { }
+    - source: node_bjefffno
+      sourceHandle: condition_dswaomph
+      target: node_prsdosdc
+      id: edge_ydsspfed
+      type: addable
+      data: { }
+    - source: node_aewnljet
+      target: node_muqepuof
+      id: edge_okvlyvhr
+      type: addable
+      data: { }
+    - source: node_bvnmauul
+      target: node_bjefffno
+      id: edge_gxwzchmy
+      type: addable
+      data: { }
+    - id: edge_lnpcgyia
+      type: addable
+      source: node_ywqctkyz
+      target: node_pekpdfeo
+      sourceHandle: condition_rfklrigl
+      data: { }
+    - source: node_pekpdfeo
+      sourceHandle: null
+      target: node_ubtredsn
+      targetHandle: null
+      id: edge_voutxowg
+      type: addable
+      data: { }
+    - id: edge_ojuorfoi
+      type: addable
+      source: node_ywqctkyz
+      target: node_jsiuxplq
+      sourceHandle: condition_mofnrbjs
+      data: { }
+    - source: node_jsiuxplq
+      sourceHandle: null
+      target: node_jbiopeex
+      targetHandle: null
+      id: edge_sknyxzyl
+      type: addable
+      data: { }
