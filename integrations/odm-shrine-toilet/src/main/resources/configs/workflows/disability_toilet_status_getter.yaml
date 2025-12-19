@@ -45,14 +45,14 @@ designData:
         nodeName: Service invocation
         parameters:
           serviceInvocationSetting:
-            serviceEntity: "system.integration.${serverId}"
+            serviceEntity: "system.integration.${handlerServerId}"
             serviceParams:
-              "system.integration.${serverId}.param_eujxcbgg": "${occupancyStatusKey}"
-              "system.integration.${serverId}.param_utagdkqx": "${statusKey}"
-              "system.integration.${serverId}.param_nnexufqr": ""
-              "system.integration.${serverId}.param_mvyjdanx": ""
-              "system.integration.${serverId}.param_zftsdkil": ""
-              "system.integration.${serverId}.param_iprcthnf": ""
+              "system.integration.${handlerServerId}.param_eujxcbgg": "${occupancyStatusKey}"
+              "system.integration.${handlerServerId}.param_utagdkqx": "${statusKey}"
+              "system.integration.${handlerServerId}.param_nnexufqr": ""
+              "system.integration.${handlerServerId}.param_mvyjdanx": ""
+              "system.integration.${handlerServerId}.param_zftsdkil": ""
+              "system.integration.${handlerServerId}.param_iprcthnf": ""
           payload: [ ]
   edges:
     - id: edge_byiarlai

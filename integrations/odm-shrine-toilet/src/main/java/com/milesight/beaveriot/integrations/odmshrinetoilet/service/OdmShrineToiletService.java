@@ -4,30 +4,29 @@ import com.fasterxml.jackson.core.type.TypeReference;
 import com.milesight.beaveriot.base.annotations.SFunction;
 import com.milesight.beaveriot.base.annotations.shedlock.DistributedLock;
 import com.milesight.beaveriot.base.utils.JsonUtils;
+import com.milesight.beaveriot.base.utils.StringUtils;
 import com.milesight.beaveriot.context.api.*;
 import com.milesight.beaveriot.context.constants.IntegrationConstants;
 import com.milesight.beaveriot.context.integration.enums.AccessMod;
 import com.milesight.beaveriot.context.integration.enums.CanvasAttachType;
 import com.milesight.beaveriot.context.integration.enums.EntityValueType;
-import com.milesight.beaveriot.context.integration.model.Entity;
-import com.milesight.beaveriot.context.integration.model.EntityBuilder;
-import com.milesight.beaveriot.context.integration.model.WorkFlow;
+import com.milesight.beaveriot.context.integration.model.*;
 import com.milesight.beaveriot.context.integration.model.dto.CanvasDTO;
 import com.milesight.beaveriot.context.integration.model.dto.CanvasWidgetDTO;
 import com.milesight.beaveriot.context.integration.model.request.CanvasUpdateRequest;
 import com.milesight.beaveriot.context.integration.model.request.DashboardInfoRequest;
 import com.milesight.beaveriot.context.integration.model.response.CreateDashboardResponse;
 import com.milesight.beaveriot.context.integration.wrapper.AnnotatedEntityWrapper;
+import com.milesight.beaveriot.context.model.EntityTag;
 import com.milesight.beaveriot.context.support.SpringContext;
-import com.milesight.beaveriot.integrations.odmshrinetoilet.constant.EntityNameConstant;
-import com.milesight.beaveriot.integrations.odmshrinetoilet.constant.EntityTagNameConstant;
+import com.milesight.beaveriot.integrations.odmshrinetoilet.constant.*;
 import com.milesight.beaveriot.integrations.odmshrinetoilet.entity.OdmShrineToiletIntegrationEntities;
+import com.milesight.beaveriot.integrations.odmshrinetoilet.enums.OccupyStatus;
 import com.milesight.beaveriot.integrations.odmshrinetoilet.model.*;
 import com.milesight.beaveriot.integrations.odmshrinetoilet.support.DataCenter;
 import com.milesight.beaveriot.integrations.odmshrinetoilet.support.ResourceLoader;
 import com.milesight.beaveriot.integrations.odmshrinetoilet.utils.WorkflowExpressionUtils;
 import lombok.extern.slf4j.Slf4j;
-import org.apache.commons.lang3.StringUtils;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.CollectionUtils;
@@ -256,23 +255,22 @@ public class OdmShrineToiletService {
     }
 
 
-
-
     public void initPresetDeviceGroups() {
         Map<String, Building> buildingMap = DataCenter.getBuildingMap();
         Map<String, Long> presetMap = getPresetMap(OdmShrineToiletIntegrationEntities::getPresetDeviceGroupMap);
-        buildingMap.keySet().forEach((b -> {
-            String deviceGroupName = b.toUpperCase();
-            if (isResourcesExist(presetMap, deviceGroupName, deviceGroupServiceProvider::isDeviceGroupExist)) {
-                return;
-            }
+        buildingMap.values().forEach((b -> {
+            String deviceGroupName = b.getName();
             createDeviceGroup(presetMap, deviceGroupName);
         }));
 
         savePresetMap(OdmShrineToiletIntegrationEntities::getPresetDeviceGroupMap, presetMap);
     }
 
+    @DistributedLock(name = "create-preset-device-group-lock-#{#p1}", waitForLock = "10s")
     public void createDeviceGroup(Map<String, Long> presetMap, String deviceGroupName) {
+        if (isResourcesExist(presetMap, deviceGroupName, deviceGroupServiceProvider::isDeviceGroupExist)) {
+            return;
+        }
         Long id = deviceGroupServiceProvider.createDeviceGroup(deviceGroupName);
         presetMap.put(deviceGroupName, id);
     }
@@ -281,37 +279,59 @@ public class OdmShrineToiletService {
         Map<String, Building> buildingMap = DataCenter.getBuildingMap();
         Map<String, Long> presetMap = getPresetMap(OdmShrineToiletIntegrationEntities::getPresetEntityTagMap);
 
-        List<String> tagNames = new ArrayList<>();
-        buildingMap.keySet().forEach(b -> {
-            String buildingName = b.toUpperCase();
-            tagNames.add(MessageFormat.format(EntityTagNameConstant.KEY_FORMAT_ENTITY_TAG_STANDARD, buildingName));
-            tagNames.add(MessageFormat.format(EntityTagNameConstant.KEY_FORMAT_ENTITY_TAG_DISABILITY, buildingName));
-            tagNames.add(MessageFormat.format(EntityTagNameConstant.KEY_FORMAT_ENTITY_TAG_STATUS, buildingName));
+        List<Long> initializedIdList = presetMap.values().stream().toList();
+        List<Long> checkedExistIds = entityTagServiceProvider.findByIds(initializedIdList).stream().map(entityTag -> Long.parseLong(entityTag.getId())).toList();;
+
+        List<EntityTag> tags = new ArrayList<>();
+        buildingMap.values().forEach(b -> {
+            String buildingName = b.getName();
+            EntityTag statusTag = new EntityTag();
+            statusTag.setName(MessageFormat.format(EntityTagConstant.KEY_FORMAT_ENTITY_TAG_STATUS, buildingName));
+            statusTag.setDescription(EntityTagConstant.DESCRIBE_STATUS);
+            statusTag.setColor(EntityTagConstant.COLOR_STATUS);
+
+            EntityTag standardOccupiedTag = new EntityTag();
+            standardOccupiedTag.setName(MessageFormat.format(EntityTagConstant.KEY_FORMAT_ENTITY_TAG_STANDARD, buildingName));
+            standardOccupiedTag.setDescription(EntityTagConstant.DESCRIBE_STANDARD_OCCUPIED);
+            standardOccupiedTag.setColor(EntityTagConstant.COLOR_STANDARD_OCCUPIED);
+
+            EntityTag disabilityOccupiedTag = new EntityTag();
+            disabilityOccupiedTag.setName(MessageFormat.format(EntityTagConstant.KEY_FORMAT_ENTITY_TAG_DISABILITY, buildingName));
+            disabilityOccupiedTag.setDescription(EntityTagConstant.DESCRIBE_DISABILITY_OCCUPIED);
+            disabilityOccupiedTag.setColor(EntityTagConstant.COLOR_DISABILITY_OCCUPIED);
+
+            tags.add(statusTag);
+            tags.add(standardOccupiedTag);
+            tags.add(disabilityOccupiedTag);
         });
-        tagNames.forEach((k -> {
-            if (isResourcesExist(presetMap, k, entityTagServiceProvider::isEntityTagExist)) {
-                return;
-            }
-            createEntityTag(presetMap, k);
+        tags.forEach((tag -> {
+            createEntityTag(presetMap, tag, checkedExistIds);
         }));
 
         savePresetMap(OdmShrineToiletIntegrationEntities::getPresetEntityTagMap, presetMap);
         return presetMap;
     }
 
-    public void createEntityTag(Map<String, Long> presetMap, String name) {
-        Long id = entityTagServiceProvider.createEntityTag(name, "", "");
+    @DistributedLock(name = "create-preset-entity-tag-lock-#{#p1.name}", waitForLock = "10s")
+    public void createEntityTag(Map<String, Long> presetMap, EntityTag tag, List<Long> checkedExistIds) {
+        if (isResourcesExist(presetMap, tag.getName(), checkedExistIds::contains)) {
+            return;
+        }
+        Long id = entityTagServiceProvider.createEntityTag(tag.getName(), tag.getDescription(), tag.getColor());
         if (id != null) {
-            presetMap.put(name, id);
+            presetMap.put(tag.getName(), id);
         }
     }
 
     public Map<String, Long> initCustomEntity() {
-        List<Entity> entityList = new ArrayList<>();
         Map<String, Building> buildingMap = DataCenter.getBuildingMap();
         Map<String, Long> presetMap = getPresetMap(OdmShrineToiletIntegrationEntities::getPresetCustomEntity);
-        entityList.addAll(initDisabilityToiletEntity(buildingMap, presetMap));
-        entityList.addAll(initBuildingEntity(buildingMap, presetMap));
+        List<Long> initializedIdList = presetMap.values().stream().toList();
+        List<Long> checkedExistIds = entityServiceProvider.findByIds(initializedIdList).stream().map(Entity::getId).toList();
+
+        List<Entity> entityList = new ArrayList<>();
+        entityList.addAll(initDisabilityToiletEntity(buildingMap, presetMap, checkedExistIds));
+        entityList.addAll(initBuildingEntity(buildingMap, presetMap, checkedExistIds));
         entityServiceProvider.batchSave(entityList);
         Map<String, Long> entityMap = entityList.stream().collect(Collectors.toMap(Entity::getIdentifier, Entity::getId));
         if (!CollectionUtils.isEmpty(entityMap)) {
@@ -321,24 +341,21 @@ public class OdmShrineToiletService {
         return presetMap;
     }
 
-    public List<Entity> initDisabilityToiletEntity(Map<String, Building> buildingMap, Map<String, Long> presetMap) {
+    public List<Entity> initDisabilityToiletEntity(Map<String, Building> buildingMap, Map<String, Long> presetMap, List<Long> existIdList) {
         List<Entity> entityList = new ArrayList<>();
 
-        Map<String, Object> statusAttributeMap = new HashMap<>();
         Map<String, String> statusEnumMap = new HashMap<>();
-        statusEnumMap.put("OFFLINE", "Offline");
-        statusEnumMap.put("ONLINE", "Online");
-        statusAttributeMap.put("enum", statusEnumMap);
+        statusEnumMap.put(DeviceStatus.OFFLINE.name(), StringUtils.toCamelCase(DeviceStatus.OFFLINE.name()));
+        statusEnumMap.put(DeviceStatus.ONLINE.name(), StringUtils.toCamelCase(DeviceStatus.ONLINE.name()));
+        AttributeBuilder statusAttributeBuilder = new AttributeBuilder();
+        statusAttributeBuilder.enums(statusEnumMap);
 
-        Map<String, Object> occupyStatusAttributeMap = new HashMap<>();
-        Map<String, String> occupyStatusEnumMap = new HashMap<>();
-        occupyStatusEnumMap.put("true", "occupied");
-        occupyStatusEnumMap.put("false", "vacant");
-        occupyStatusAttributeMap.put("enum", occupyStatusEnumMap);
+        AttributeBuilder occupyStatusAttributeBuilder = new AttributeBuilder();
+        occupyStatusAttributeBuilder.enums(OccupyStatus.getMap());
 
-        buildingMap.forEach((key, value) -> {
-            String buildingName = key.toUpperCase();
-            value.getToilets().forEach((t) -> {
+        buildingMap.values().forEach(building -> {
+            String buildingName = building.getName();
+            building.getToilets().forEach((t) -> {
                 if (!Toilet.ToiletType.DISABILITY.equals(t.getType())) {
                     return;
                 }
@@ -348,22 +365,22 @@ public class OdmShrineToiletService {
                 String occupyStatusEntityName = MessageFormat.format(EntityNameConstant.KEY_FORMAT_DISABILITY_OCCUPY_STATUS, EntityNameConstant.IDENTIFIER_ENTITY_NAME, buildingName, t.getNumber());
 
 
-                if (!isResourcesExist(presetMap, statusEntityKey, entityServiceProvider::isEntityExist)) {
+                if (!isResourcesExist(presetMap, statusEntityKey, existIdList::contains)) {
                     Entity entity = new EntityBuilder(IntegrationConstants.SYSTEM_INTEGRATION_ID)
                             .identifier(statusEntityKey)
                             .valueType(EntityValueType.STRING)
-                            .visible(true).attributes(statusAttributeMap)
+                            .visible(true).attributes(statusAttributeBuilder.build())
                             .property(statusEntityName, AccessMod.RW)
                             .build();
                     entityList.add(entity);
                 }
 
-                if (!isResourcesExist(presetMap, occupyStatusEntityKey, entityServiceProvider::isEntityExist)) {
+                if (!isResourcesExist(presetMap, occupyStatusEntityKey, existIdList::contains)) {
                     Entity entity = new EntityBuilder(IntegrationConstants.SYSTEM_INTEGRATION_ID)
                             .identifier(occupyStatusEntityKey)
                             .valueType(EntityValueType.BOOLEAN)
                             .visible(true)
-                            .attributes(occupyStatusAttributeMap)
+                            .attributes(occupyStatusAttributeBuilder.build())
                             .property(occupyStatusEntityName, AccessMod.RW)
                             .build();
                     entityList.add(entity);
@@ -374,63 +391,61 @@ public class OdmShrineToiletService {
         return entityList;
     }
 
-    public List<Entity> initBuildingEntity(Map<String, Building> buildingMap, Map<String, Long> presetMap) {
+    public List<Entity> initBuildingEntity(Map<String, Building> buildingMap, Map<String, Long> presetMap, List<Long> existIdList) {
         List<Entity> entityList = new ArrayList<>();
         List<EntityInitOptions> entityInitOptionsList = new ArrayList<>();
 
-        Map<String, Object> longAttributeMap = new HashMap<>();
-        longAttributeMap.put("max", "1000");
-        longAttributeMap.put("min", "0");
-
-        buildingMap.forEach((key, value) -> {
-            String buildingName = key.toUpperCase();
+        buildingMap.values().forEach(building -> {
+            String buildingName = building.getName();
             String standVacantCountKey = MessageFormat.format(EntityNameConstant.KEY_FORMAT_BUILDING_STAND_VACANT_COUNT, EntityNameConstant.IDENTIFIER_ENTITY_KEY, buildingName);
             String standVacantCountName = MessageFormat.format(EntityNameConstant.KEY_FORMAT_BUILDING_STAND_VACANT_COUNT, EntityNameConstant.IDENTIFIER_ENTITY_NAME, buildingName);
-            entityInitOptionsList.add(new EntityInitOptions(standVacantCountKey, standVacantCountName, EntityValueType.LONG, longAttributeMap));
+            entityInitOptionsList.add(new EntityInitOptions(standVacantCountKey, standVacantCountName, EntityValueType.LONG, null));
 
             String standOccupiedCountKey = MessageFormat.format(EntityNameConstant.KEY_FORMAT_BUILDING_STAND_OCCUPIED_COUNT, EntityNameConstant.IDENTIFIER_ENTITY_KEY, buildingName);
             String standOccupiedCountName = MessageFormat.format(EntityNameConstant.KEY_FORMAT_BUILDING_STAND_OCCUPIED_COUNT, EntityNameConstant.IDENTIFIER_ENTITY_NAME, buildingName);
-            entityInitOptionsList.add(new EntityInitOptions(standOccupiedCountKey, standOccupiedCountName, EntityValueType.LONG, longAttributeMap));
+            entityInitOptionsList.add(new EntityInitOptions(standOccupiedCountKey, standOccupiedCountName, EntityValueType.LONG, null));
 
             String disabilityVacantCountKey = MessageFormat.format(EntityNameConstant.KEY_FORMAT_BUILDING_DISABILITY_VACANT_COUNT, EntityNameConstant.IDENTIFIER_ENTITY_KEY, buildingName);
             String disabilityVacantCountName = MessageFormat.format(EntityNameConstant.KEY_FORMAT_BUILDING_DISABILITY_VACANT_COUNT, EntityNameConstant.IDENTIFIER_ENTITY_NAME, buildingName);
-            entityInitOptionsList.add(new EntityInitOptions(disabilityVacantCountKey, disabilityVacantCountName, EntityValueType.LONG, longAttributeMap));
+            entityInitOptionsList.add(new EntityInitOptions(disabilityVacantCountKey, disabilityVacantCountName, EntityValueType.LONG, null));
 
             String disabilityOccupiedCountKey = MessageFormat.format(EntityNameConstant.KEY_FORMAT_BUILDING_DISABILITY_OCCUPIED_COUNT, EntityNameConstant.IDENTIFIER_ENTITY_KEY, buildingName);
             String disabilityOccupiedCountName = MessageFormat.format(EntityNameConstant.KEY_FORMAT_BUILDING_DISABILITY_OCCUPIED_COUNT, EntityNameConstant.IDENTIFIER_ENTITY_NAME, buildingName);
-            entityInitOptionsList.add(new EntityInitOptions(disabilityOccupiedCountKey, disabilityOccupiedCountName, EntityValueType.LONG, longAttributeMap));
+            entityInitOptionsList.add(new EntityInitOptions(disabilityOccupiedCountKey, disabilityOccupiedCountName, EntityValueType.LONG, null));
 
             String buildingOnlineCountKey = MessageFormat.format(EntityNameConstant.KEY_FORMAT_BUILDING_ONLINE_COUNT, EntityNameConstant.IDENTIFIER_ENTITY_KEY, buildingName);
             String buildingOnlineCountName = MessageFormat.format(EntityNameConstant.KEY_FORMAT_BUILDING_ONLINE_COUNT, EntityNameConstant.IDENTIFIER_ENTITY_NAME, buildingName);
-            entityInitOptionsList.add(new EntityInitOptions(buildingOnlineCountKey, buildingOnlineCountName, EntityValueType.LONG, longAttributeMap));
+            entityInitOptionsList.add(new EntityInitOptions(buildingOnlineCountKey, buildingOnlineCountName, EntityValueType.LONG, null));
 
             String buildingOfflineCountKey = MessageFormat.format(EntityNameConstant.KEY_FORMAT_BUILDING_OFFLINE_COUNT, EntityNameConstant.IDENTIFIER_ENTITY_KEY, buildingName);
             String buildingOfflineCountName = MessageFormat.format(EntityNameConstant.KEY_FORMAT_BUILDING_OFFLINE_COUNT, EntityNameConstant.IDENTIFIER_ENTITY_NAME, buildingName);
-            entityInitOptionsList.add(new EntityInitOptions(buildingOfflineCountKey, buildingOfflineCountName, EntityValueType.LONG, longAttributeMap));
+            entityInitOptionsList.add(new EntityInitOptions(buildingOfflineCountKey, buildingOfflineCountName, EntityValueType.LONG, null));
 
         });
 
-        Map<String, Object> doubleAttributeMap = new HashMap<>();
-        doubleAttributeMap.put("unit", "%");
-        doubleAttributeMap.put("max", "100");
-        doubleAttributeMap.put("min", "0");
+
+        AttributeBuilder doubleAttribute = new AttributeBuilder();
+        doubleAttribute.unit(PercentageEntityAttributeConstant.DATA_UNIT);
+        doubleAttribute.max(PercentageEntityAttributeConstant.MAXIMUM);
+        doubleAttribute.min(PercentageEntityAttributeConstant.MINIMUM);
+
 
         String menPercentageKey = MessageFormat.format(EntityNameConstant.KEY_FORMAT_ALL_MEN_PERCENTAGE, EntityNameConstant.IDENTIFIER_ENTITY_KEY);
         String menPercentageName = MessageFormat.format(EntityNameConstant.KEY_FORMAT_ALL_MEN_PERCENTAGE, EntityNameConstant.IDENTIFIER_ENTITY_NAME);
-        entityInitOptionsList.add(new EntityInitOptions(menPercentageKey, menPercentageName, EntityValueType.DOUBLE, doubleAttributeMap));
+        entityInitOptionsList.add(new EntityInitOptions(menPercentageKey, menPercentageName, EntityValueType.DOUBLE, doubleAttribute.build()));
 
         String womenPercentageKey = MessageFormat.format(EntityNameConstant.KEY_FORMAT_ALL_WOMEN_PERCENTAGE, EntityNameConstant.IDENTIFIER_ENTITY_KEY);
         String womenPercentageName = MessageFormat.format(EntityNameConstant.KEY_FORMAT_ALL_WOMEN_PERCENTAGE, EntityNameConstant.IDENTIFIER_ENTITY_NAME);
-        entityInitOptionsList.add(new EntityInitOptions(womenPercentageKey, womenPercentageName, EntityValueType.DOUBLE, doubleAttributeMap));
+        entityInitOptionsList.add(new EntityInitOptions(womenPercentageKey, womenPercentageName, EntityValueType.DOUBLE, doubleAttribute.build()));
 
         String disabilityPercentageKey = MessageFormat.format(EntityNameConstant.KEY_FORMAT_ALL_DISABILITY_PERCENTAGE, EntityNameConstant.IDENTIFIER_ENTITY_KEY);
         String disabilityPercentageName = MessageFormat.format(EntityNameConstant.KEY_FORMAT_ALL_DISABILITY_PERCENTAGE, EntityNameConstant.IDENTIFIER_ENTITY_NAME);
-        entityInitOptionsList.add(new EntityInitOptions(disabilityPercentageKey, disabilityPercentageName, EntityValueType.DOUBLE, doubleAttributeMap));
+        entityInitOptionsList.add(new EntityInitOptions(disabilityPercentageKey, disabilityPercentageName, EntityValueType.DOUBLE, doubleAttribute.build()));
 
         entityInitOptionsList.forEach(e -> {
             String entityKey = e.getKey();
             String entityName = e.getName();
-            if (!isResourcesExist(presetMap, entityKey, entityServiceProvider::isEntityExist)) {
+            if (!isResourcesExist(presetMap, entityKey, existIdList::contains)) {
                 EntityBuilder entityBuilder = new EntityBuilder(IntegrationConstants.SYSTEM_INTEGRATION_ID);
                 entityBuilder.identifier(entityKey).valueType(e.getType()).visible(true).property(entityName, AccessMod.RW);
                 if (!CollectionUtils.isEmpty(e.getAttribute())) {
@@ -447,14 +462,14 @@ public class OdmShrineToiletService {
     }
 
     public void initEntityTagMappings(Map<String, Long> entityTagPresetMap, Map<String, Long> presetEntityMap) {
-        List<String> disabilityOccupyStatusTagNameList = entityTagPresetMap.keySet().stream().filter(k -> k.endsWith(EntityTagNameConstant.IDENTIFIER_DISABILITY)).toList();
-        List<String> statusTagNameList = entityTagPresetMap.keySet().stream().filter(k -> k.endsWith(EntityTagNameConstant.IDENTIFIER_STATUS)).toList();
+        List<String> disabilityOccupyStatusTagNameList = entityTagPresetMap.keySet().stream().filter(k -> k.endsWith(EntityTagConstant.IDENTIFIER_DISABILITY_OCCUPIED)).toList();
+        List<String> statusTagNameList = entityTagPresetMap.keySet().stream().filter(k -> k.endsWith(EntityTagConstant.IDENTIFIER_STATUS)).toList();
 
         Map<String, List<Long>> buildingDisabilityOccupyStatusEntityMap = presetEntityMap.entrySet().stream().filter(e -> e.getKey().endsWith(EntityNameConstant.IDENTIFIER_OCCUPY_STATUS)).collect(Collectors.groupingBy(entry -> entry.getKey().split(EntityNameConstant.IDENTIFIER_ENTITY_KEY)[0], Collectors.mapping(Map.Entry::getValue, Collectors.toList())));
         Map<String, List<Long>> buildingDisabilityStatusEntityMap = presetEntityMap.entrySet().stream().filter(e -> e.getKey().endsWith(EntityNameConstant.IDENTIFIER_STATUS)).collect(Collectors.groupingBy(entry -> entry.getKey().split(EntityNameConstant.IDENTIFIER_ENTITY_KEY)[0], Collectors.mapping(Map.Entry::getValue, Collectors.toList())));
 
         disabilityOccupyStatusTagNameList.forEach(k -> {
-            String buildingName = k.split("-")[0];
+            String buildingName = k.split(EntityTagConstant.KEY_DELIMITER)[0];
             Long tagId = entityTagPresetMap.get(k);
             List<Long> entityIdList = buildingDisabilityOccupyStatusEntityMap.get(buildingName);
             if (!CollectionUtils.isEmpty(entityIdList)) {
@@ -463,7 +478,7 @@ public class OdmShrineToiletService {
         });
 
         statusTagNameList.forEach(k -> {
-            String buildingName = k.split("-")[0];
+            String buildingName = k.split(EntityTagConstant.KEY_DELIMITER)[0];
             Long tagId = entityTagPresetMap.get(k);
             List<Long> entityIdList = buildingDisabilityStatusEntityMap.get(buildingName);
             if (!CollectionUtils.isEmpty(entityIdList)) {
@@ -480,9 +495,17 @@ public class OdmShrineToiletService {
         initGlobalProportionStatisticsWorkflow(workflowMap.get(WORKFLOW_GLOBAL_PROPORTION_STATISTICS), presetMap, presetEntityTagMap);
         String disabilityToiletStatusHandlerId = initDisabilityToiletStatusHandler(workflowMap.get(WORKFLOW_DISABILITY_TOILET_STATUS_HANDLER), presetMap);
         initBuildingOccupyStatisticsWorkflow(workflowMap.get(WORKFLOW_BUILDING_OCCUPY_STATISTICS), presetMap, presetEntityMap, presetEntityTagMap);
-        initDisabilityToiletStatusGetter(workflowMap.get(WORKFLOW_DISABILITY_TOILET_STATUS_GETTER), disabilityToiletStatusHandlerId, presetMap, presetEntityMap);
+        initDisabilityToiletStatusGetter(workflowMap.get(WORKFLOW_DISABILITY_TOILET_STATUS_GETTER), disabilityToiletStatusHandlerId, presetMap);
 
         savePresetMap(OdmShrineToiletIntegrationEntities::getPresetWorkflowMap, presetMap);
+    }
+
+    @DistributedLock(name = "create-preset-workflow-lock-#{#p0.name}", waitForLock = "10s")
+    public String createWorkflow(WorkFlow workFlow, Map<String, Long> presetMap){
+        if (isResourcesExist(presetMap, workFlow.getName(), workFlowServiceProvider::isWorkflowExist)) {
+            return null;
+        }
+       return workFlowServiceProvider.createWorkflow(workFlow);
     }
 
     public void initGlobalProportionStatisticsWorkflow(WorkflowTemplate workflowTemplate, Map<String, Long> presetMap, Map<String, Long> presetEntityTagMap) {
@@ -496,7 +519,7 @@ public class OdmShrineToiletService {
                         entry -> Building.BuildingToiletType.MALE.equals(
                                 entry.getValue().getBasicInfo().getBuildingToiletType()
                         ) ? Building.BuildingToiletType.MALE : Building.BuildingToiletType.FEMALE,
-                        Collectors.mapping(Map.Entry::getKey, Collectors.toList())
+                        Collectors.mapping(map -> map.getValue().getName(), Collectors.toList())
                 ));
         Map<String, Object> expressionMap = new HashMap<>();
 
@@ -512,35 +535,33 @@ public class OdmShrineToiletService {
             }
             disabilityTotal.updateAndGet(v -> v + value.getBasicInfo().getDisabilityToiletCount());
         });
-        expressionMap.put("totalManCount", maleTotal.get().toString());
-        expressionMap.put("totalWomanCount", femaleTotal.get().toString());
-        expressionMap.put("totalDisabilityCount", disabilityTotal.get().toString());
+        expressionMap.put(GlobalProportionStatisticsParamsConstant.KEY_TOTAL_MAN_COUNT, maleTotal.get().toString());
+        expressionMap.put(GlobalProportionStatisticsParamsConstant.KEY_TOTAL_WOMAN_COUNT, femaleTotal.get().toString());
+        expressionMap.put(GlobalProportionStatisticsParamsConstant.KEY_TOTAL_DISABILITY_COUNT, disabilityTotal.get().toString());
 
-        expressionMap.put("originalValueKeys", List.of(
+        expressionMap.put(GlobalProportionStatisticsParamsConstant.KEY_ORIGINAL_VALUE_KEYS, List.of(
                 MessageFormat.format(EntityNameConstant.KEY_FORMAT_ENTITY, MessageFormat.format(EntityNameConstant.KEY_FORMAT_ALL_MEN_PERCENTAGE, EntityNameConstant.IDENTIFIER_ENTITY_KEY)),
                 MessageFormat.format(EntityNameConstant.KEY_FORMAT_ENTITY, MessageFormat.format(EntityNameConstant.KEY_FORMAT_ALL_WOMEN_PERCENTAGE, EntityNameConstant.IDENTIFIER_ENTITY_KEY)),
                 MessageFormat.format(EntityNameConstant.KEY_FORMAT_ENTITY, MessageFormat.format(EntityNameConstant.KEY_FORMAT_ALL_DISABILITY_PERCENTAGE, EntityNameConstant.IDENTIFIER_ENTITY_KEY))
         ));
-        List<String> menOccupyTagIdList = toiletTypeMap.get(Building.BuildingToiletType.MALE).stream().map(b -> {
-            String buildingName = b.toUpperCase();
-            String tagName = MessageFormat.format(EntityTagNameConstant.KEY_FORMAT_ENTITY_TAG_STANDARD, buildingName);
+        List<String> menOccupyTagIdList = toiletTypeMap.get(Building.BuildingToiletType.MALE).stream().map(buildingName -> {
+            String tagName = MessageFormat.format(EntityTagConstant.KEY_FORMAT_ENTITY_TAG_STANDARD, buildingName);
             return presetEntityTagMap.get(tagName).toString();
         }).toList();
-        expressionMap.put("menOccupyTags", menOccupyTagIdList);
+        expressionMap.put(GlobalProportionStatisticsParamsConstant.KEY_MEN_OCCUPY_TAGS, menOccupyTagIdList);
 
-        List<String> womenOccupyTagIdList = toiletTypeMap.get(Building.BuildingToiletType.FEMALE).stream().map(b -> {
-            String buildingName = b.toUpperCase();
-            String tagName = MessageFormat.format(EntityTagNameConstant.KEY_FORMAT_ENTITY_TAG_STANDARD, buildingName);
+        List<String> womenOccupyTagIdList = toiletTypeMap.get(Building.BuildingToiletType.FEMALE).stream().map(buildingName -> {
+            String tagName = MessageFormat.format(EntityTagConstant.KEY_FORMAT_ENTITY_TAG_STANDARD, buildingName);
             return presetEntityTagMap.get(tagName).toString();
         }).toList();
-        expressionMap.put("womenOccupyTags", womenOccupyTagIdList);
+        expressionMap.put(GlobalProportionStatisticsParamsConstant.KEY_WOMEN_OCCUPY_TAGS, womenOccupyTagIdList);
 
-        List<String> disabilityOccupyTagIdList = buildingMap.keySet().stream().map(b -> {
-            String buildingName = b.toUpperCase();
-            String tagName = MessageFormat.format(EntityTagNameConstant.KEY_FORMAT_ENTITY_TAG_DISABILITY, buildingName);
+        List<String> disabilityOccupyTagIdList = buildingMap.values().stream().map(building -> {
+            String buildingName = building.getName();
+            String tagName = MessageFormat.format(EntityTagConstant.KEY_FORMAT_ENTITY_TAG_DISABILITY, buildingName);
             return presetEntityTagMap.get(tagName).toString();
         }).toList();
-        expressionMap.put("disabilityOccupyTags", disabilityOccupyTagIdList);
+        expressionMap.put(GlobalProportionStatisticsParamsConstant.KEY_DISABILITY_OCCUPY_TAGS, disabilityOccupyTagIdList);
 
         WorkFlow w = new WorkFlow();
         w.setName(name);
@@ -556,24 +577,24 @@ public class OdmShrineToiletService {
         w.setRemark(workflowTemplate.getRemark());
         w.setEnabled(true);
 
-
-        String id = workFlowServiceProvider.createWorkflow(w);
-        presetMap.put(name, Long.parseLong(id));
+        String id = createWorkflow(w,presetMap);
+        if( id != null ){
+            presetMap.put(name, Long.parseLong(id));
+        }
     }
 
     public String initDisabilityToiletStatusHandler(WorkflowTemplate workflowTemplate, Map<String, Long> presetMap) {
         String name = workflowTemplate.getName();
-        if (isResourcesExist(presetMap, name, workFlowServiceProvider::isWorkflowExist)) {
-            return presetMap.get(name).toString();
-        }
         WorkFlow w = new WorkFlow();
-        w.setName(workflowTemplate.getName());
+        w.setName(name);
 
         w.setDesignData(JsonUtils.toJSON(workflowTemplate.getDesignData()));
         w.setRemark(workflowTemplate.getRemark());
         w.setEnabled(true);
-        String id = workFlowServiceProvider.createWorkflow(w);
-        presetMap.put(name, Long.parseLong(id));
+        String id = createWorkflow(w,presetMap);
+        if( id != null ){
+            presetMap.put(name, Long.parseLong(id));
+        }
         return id;
     }
 
@@ -591,18 +612,18 @@ public class OdmShrineToiletService {
         );
 
         Map<String, Map<String, Long>> buildingEntityTagMap = groupByKeyPrefix(presetEntityTagMap, e ->
-                        e.getKey().endsWith(EntityTagNameConstant.IDENTIFIER_STANDARD)
-                                || e.getKey().endsWith(EntityTagNameConstant.IDENTIFIER_DISABILITY)
-                                || e.getKey().endsWith(EntityTagNameConstant.IDENTIFIER_STATUS),
-                "-"
+                        e.getKey().endsWith(EntityTagConstant.IDENTIFIER_STANDARD_OCCUPIED)
+                                || e.getKey().endsWith(EntityTagConstant.IDENTIFIER_DISABILITY_OCCUPIED)
+                                || e.getKey().endsWith(EntityTagConstant.IDENTIFIER_STATUS),
+                EntityTagConstant.KEY_DELIMITER
         );
 
         WorkflowDesignData workflowDesignData = workflowTemplate.getDesignData();
         Object workflowDesignDataObject = JsonUtils.fromJSON(JsonUtils.toJSON(workflowDesignData), new TypeReference<Object>() {
         });
 
-        buildingMap.forEach((key, b) -> {
-            String buildingName = key.toUpperCase();
+        buildingMap.values().forEach(b -> {
+            String buildingName = b.getName();
             String name = buildingName + workflowTemplate.getName();
 
             if (isResourcesExist(presetMap, name, workFlowServiceProvider::isWorkflowExist)) {
@@ -610,34 +631,33 @@ public class OdmShrineToiletService {
             }
             Map<String, Object> expressionMap = new HashMap<>();
 
-            expressionMap.put("allCount", b.getBasicInfo().getTotalToiletCount().toString());
-            expressionMap.put("standCount", b.getBasicInfo().getStandardToiletCount().toString());
-            expressionMap.put("disabilityCount", b.getBasicInfo().getDisabilityToiletCount().toString());
-
+            expressionMap.put(BuildingOccupyStatisticsParamsConstant.KEY_ALL_COUNT, b.getBasicInfo().getTotalToiletCount().toString());
+            expressionMap.put(BuildingOccupyStatisticsParamsConstant.KEY_STAND_COUNT, b.getBasicInfo().getStandardToiletCount().toString());
+            expressionMap.put(BuildingOccupyStatisticsParamsConstant.KEY_DISABILITY_COUNT, b.getBasicInfo().getDisabilityToiletCount().toString());
 
             List<String> originalValueKeyList = buildingEntityKeyMap.get(buildingName).keySet().stream().map(k -> MessageFormat.format(EntityNameConstant.KEY_FORMAT_ENTITY, k)).toList();
-            expressionMap.put("originalValueKeys", originalValueKeyList);
+            expressionMap.put(BuildingOccupyStatisticsParamsConstant.KEY_ORIGINAL_VALUE_KEYS, originalValueKeyList);
 
             Map<String, Long> tagMap = buildingEntityTagMap.get(buildingName);
 
-            expressionMap.put("buildingStandard", List.of(tagMap.get(MessageFormat.format(EntityTagNameConstant.KEY_FORMAT_ENTITY_TAG_STANDARD, buildingName)) + ""));
-            expressionMap.put("buildingDisability", List.of(tagMap.get(MessageFormat.format(EntityTagNameConstant.KEY_FORMAT_ENTITY_TAG_DISABILITY, buildingName)) + ""));
-            expressionMap.put("buildingStatus", List.of(tagMap.get(MessageFormat.format(EntityTagNameConstant.KEY_FORMAT_ENTITY_TAG_STATUS, buildingName)) + ""));
+            expressionMap.put(BuildingOccupyStatisticsParamsConstant.KEY_BUILDING_STANDARD, List.of(tagMap.get(MessageFormat.format(EntityTagConstant.KEY_FORMAT_ENTITY_TAG_STANDARD, buildingName)) + ""));
+            expressionMap.put(BuildingOccupyStatisticsParamsConstant.KEY_BUILDING_DISABILITY, List.of(tagMap.get(MessageFormat.format(EntityTagConstant.KEY_FORMAT_ENTITY_TAG_DISABILITY, buildingName)) + ""));
+            expressionMap.put(BuildingOccupyStatisticsParamsConstant.KEY_BUILDING_STATUS, List.of(tagMap.get(MessageFormat.format(EntityTagConstant.KEY_FORMAT_ENTITY_TAG_STATUS, buildingName)) + ""));
 
             String buildingStandardVacantCountKey = MessageFormat.format(EntityNameConstant.KEY_FORMAT_BUILDING_STAND_VACANT_COUNT, EntityNameConstant.IDENTIFIER_ENTITY_KEY, buildingName);
             String buildingStandardOccupiedCountKey = MessageFormat.format(EntityNameConstant.KEY_FORMAT_BUILDING_STAND_OCCUPIED_COUNT, EntityNameConstant.IDENTIFIER_ENTITY_KEY, buildingName);
-            expressionMap.put("buildingStandardVacantCountKey", MessageFormat.format(EntityNameConstant.KEY_FORMAT_ENTITY, buildingStandardVacantCountKey));
-            expressionMap.put("buildingStandardOccupiedCountKey", MessageFormat.format(EntityNameConstant.KEY_FORMAT_ENTITY, buildingStandardOccupiedCountKey));
+            expressionMap.put(BuildingOccupyStatisticsParamsConstant.KEY_BUILDING_STANDARD_VACANT_COUNT_KEY, MessageFormat.format(EntityNameConstant.KEY_FORMAT_ENTITY, buildingStandardVacantCountKey));
+            expressionMap.put(BuildingOccupyStatisticsParamsConstant.KEY_BUILDING_STANDARD_OCCUPIED_COUNT_KEY, MessageFormat.format(EntityNameConstant.KEY_FORMAT_ENTITY, buildingStandardOccupiedCountKey));
 
             String buildingDisabilityVacantCountKey = MessageFormat.format(EntityNameConstant.KEY_FORMAT_BUILDING_DISABILITY_VACANT_COUNT, EntityNameConstant.IDENTIFIER_ENTITY_KEY, buildingName);
             String buildingDisabilityOccupiedCountKey = MessageFormat.format(EntityNameConstant.KEY_FORMAT_BUILDING_DISABILITY_OCCUPIED_COUNT, EntityNameConstant.IDENTIFIER_ENTITY_KEY, buildingName);
-            expressionMap.put("buildingDisabilityVacantCountKey", MessageFormat.format(EntityNameConstant.KEY_FORMAT_ENTITY, buildingDisabilityVacantCountKey));
-            expressionMap.put("buildingDisabilityOccupiedCountKey", MessageFormat.format(EntityNameConstant.KEY_FORMAT_ENTITY, buildingDisabilityOccupiedCountKey));
+            expressionMap.put(BuildingOccupyStatisticsParamsConstant.KEY_BUILDING_DISABILITY_VACANT_COUNT_KEY, MessageFormat.format(EntityNameConstant.KEY_FORMAT_ENTITY, buildingDisabilityVacantCountKey));
+            expressionMap.put(BuildingOccupyStatisticsParamsConstant.KEY_BUILDING_DISABILITY_OCCUPIED_COUNT_KEY, MessageFormat.format(EntityNameConstant.KEY_FORMAT_ENTITY, buildingDisabilityOccupiedCountKey));
 
             String buildingOnlineCountKey = MessageFormat.format(EntityNameConstant.KEY_FORMAT_BUILDING_ONLINE_COUNT, EntityNameConstant.IDENTIFIER_ENTITY_KEY, buildingName);
             String buildingOfflineCountKey = MessageFormat.format(EntityNameConstant.KEY_FORMAT_BUILDING_OFFLINE_COUNT, EntityNameConstant.IDENTIFIER_ENTITY_KEY, buildingName);
-            expressionMap.put("buildingOnlineCountKey", MessageFormat.format(EntityNameConstant.KEY_FORMAT_ENTITY, buildingOnlineCountKey));
-            expressionMap.put("buildingOfflineCountKey", MessageFormat.format(EntityNameConstant.KEY_FORMAT_ENTITY, buildingOfflineCountKey));
+            expressionMap.put(BuildingOccupyStatisticsParamsConstant.KEY_BUILDING_ONLINE_COUNT_KEY, MessageFormat.format(EntityNameConstant.KEY_FORMAT_ENTITY, buildingOnlineCountKey));
+            expressionMap.put(BuildingOccupyStatisticsParamsConstant.KEY_BUILDING_OFFLINE_COUNT_KEY, MessageFormat.format(EntityNameConstant.KEY_FORMAT_ENTITY, buildingOfflineCountKey));
 
 
             WorkFlow w = new WorkFlow();
@@ -649,27 +669,31 @@ public class OdmShrineToiletService {
             w.setRemark(workflowTemplate.getRemark());
             w.setEnabled(true);
 
-
-            String id = workFlowServiceProvider.createWorkflow(w);
-            presetMap.put(name, Long.parseLong(id));
-
+            String id = createWorkflow(w,presetMap);
+            if( id != null ){
+                presetMap.put(name, Long.parseLong(id));
+            }
         });
     }
 
-    public void initDisabilityToiletStatusGetter(WorkflowTemplate workflowTemplate, String disabilityToiletStatusHandlerId, Map<String, Long> presetMap, Map<String, Long> presetEntityMap) {
+    public void initDisabilityToiletStatusGetter(WorkflowTemplate workflowTemplate, String disabilityToiletStatusHandlerId, Map<String, Long> presetMap) {
+        if( disabilityToiletStatusHandlerId == null ){
+            return;
+        }
+
         Map<String, Building> buildingMap = DataCenter.getBuildingMap();
         WorkflowDesignData workflowDesignData = workflowTemplate.getDesignData();
 
-        buildingMap.forEach((key, building) -> {
-            String buildingName = key.toUpperCase();
+        buildingMap.values().forEach(building -> {
+            String buildingName = building.getName();
             Map<String, Object> expressionMap = new HashMap<>();
-            expressionMap.put("serverId", disabilityToiletStatusHandlerId);
+            expressionMap.put(DisabilityToiletStatusGetterParamsConstant.KEY_HANDLER_SERVER_ID, disabilityToiletStatusHandlerId);
             building.getToilets().forEach((t) -> {
                 if (!Toilet.ToiletType.DISABILITY.equals(t.getType())) {
                     return;
                 }
 
-                String name = MessageFormat.format("{0}-{1}-{2}", buildingName, t.getNumber(), workflowTemplate.getName());
+                String name = MessageFormat.format(DisabilityToiletStatusGetterParamsConstant.KEY_FORMAT_WORKFLOW_NAME, buildingName, t.getNumber(), workflowTemplate.getName());
 
                 if (isResourcesExist(presetMap, name, workFlowServiceProvider::isWorkflowExist)) {
                     return;
@@ -678,8 +702,8 @@ public class OdmShrineToiletService {
                 String statusEntityKey = MessageFormat.format(EntityNameConstant.KEY_FORMAT_ENTITY, MessageFormat.format(EntityNameConstant.KEY_FORMAT_DISABILITY_STATUS, EntityNameConstant.IDENTIFIER_ENTITY_KEY, buildingName, t.getNumber()));
                 String occupyStatusEntityKey = MessageFormat.format(EntityNameConstant.KEY_FORMAT_ENTITY, MessageFormat.format(EntityNameConstant.KEY_FORMAT_DISABILITY_OCCUPY_STATUS, EntityNameConstant.IDENTIFIER_ENTITY_KEY, buildingName, t.getNumber()));
 
-                expressionMap.put("statusKey", statusEntityKey);
-                expressionMap.put("occupancyStatusKey", occupyStatusEntityKey);
+                expressionMap.put(DisabilityToiletStatusGetterParamsConstant.KEY_STATUS_KEY, statusEntityKey);
+                expressionMap.put(DisabilityToiletStatusGetterParamsConstant.KEY_OCCUPANCY_STATUS_KEY, occupyStatusEntityKey);
 
                 WorkFlow w = new WorkFlow();
                 w.setName(name);
@@ -692,8 +716,10 @@ public class OdmShrineToiletService {
                 w.setDesignData(JsonUtils.toJSON(newWorkflowDesignData));
                 w.setRemark(workflowTemplate.getRemark());
                 w.setEnabled(false);
-                String id = workFlowServiceProvider.createWorkflow(w);
-                presetMap.put(name, Long.parseLong(id));
+                String id = createWorkflow(w,presetMap);
+                if( id != null ){
+                    presetMap.put(name, Long.parseLong(id));
+                }
 
             });
         });
