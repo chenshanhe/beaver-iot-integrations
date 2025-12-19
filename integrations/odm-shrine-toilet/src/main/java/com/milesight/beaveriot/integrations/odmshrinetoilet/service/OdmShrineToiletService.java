@@ -498,11 +498,11 @@ public class OdmShrineToiletService {
     }
 
     @DistributedLock(name = "create-preset-workflow-lock-#{#p0.name}", waitForLock = "10s")
-    public String createWorkflow(WorkFlow workFlow, Map<String, Long> presetMap){
+    public String createWorkflow(WorkFlow workFlow, Map<String, Long> presetMap) {
         if (isResourcesExist(presetMap, workFlow.getName(), workFlowServiceProvider::isWorkflowExist)) {
             return null;
         }
-       return workFlowServiceProvider.createWorkflow(workFlow);
+        return workFlowServiceProvider.createWorkflow(workFlow);
     }
 
     public void initGlobalProportionStatisticsWorkflow(WorkflowTemplate workflowTemplate, Map<String, Long> presetMap, Map<String, Long> presetEntityTagMap) {
@@ -574,8 +574,8 @@ public class OdmShrineToiletService {
         w.setRemark(workflowTemplate.getRemark());
         w.setEnabled(true);
 
-        String id = createWorkflow(w,presetMap);
-        if( id != null ){
+        String id = createWorkflow(w, presetMap);
+        if (id != null) {
             presetMap.put(name, Long.parseLong(id));
         }
     }
@@ -588,8 +588,8 @@ public class OdmShrineToiletService {
         w.setDesignData(JsonUtils.toJSON(workflowTemplate.getDesignData()));
         w.setRemark(workflowTemplate.getRemark());
         w.setEnabled(true);
-        String id = createWorkflow(w,presetMap);
-        if( id != null ){
+        String id = createWorkflow(w, presetMap);
+        if (id != null) {
             presetMap.put(name, Long.parseLong(id));
         }
         return id;
@@ -666,15 +666,15 @@ public class OdmShrineToiletService {
             w.setRemark(workflowTemplate.getRemark());
             w.setEnabled(true);
 
-            String id = createWorkflow(w,presetMap);
-            if( id != null ){
+            String id = createWorkflow(w, presetMap);
+            if (id != null) {
                 presetMap.put(name, Long.parseLong(id));
             }
         });
     }
 
     public void initDisabilityToiletStatusGetter(WorkflowTemplate workflowTemplate, String disabilityToiletStatusHandlerId, Map<String, Long> presetMap) {
-        if( disabilityToiletStatusHandlerId == null ){
+        if (disabilityToiletStatusHandlerId == null) {
             return;
         }
 
@@ -713,8 +713,8 @@ public class OdmShrineToiletService {
                 w.setDesignData(JsonUtils.toJSON(newWorkflowDesignData));
                 w.setRemark(workflowTemplate.getRemark());
                 w.setEnabled(false);
-                String id = createWorkflow(w,presetMap);
-                if( id != null ){
+                String id = createWorkflow(w, presetMap);
+                if (id != null) {
                     presetMap.put(name, Long.parseLong(id));
                 }
 
