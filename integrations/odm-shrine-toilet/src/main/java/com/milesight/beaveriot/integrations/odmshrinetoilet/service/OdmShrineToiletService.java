@@ -32,10 +32,7 @@ import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.CollectionUtils;
 
 import java.text.MessageFormat;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 import java.util.concurrent.atomic.AtomicReference;
 import java.util.function.Predicate;
 import java.util.stream.Collectors;
@@ -280,7 +277,7 @@ public class OdmShrineToiletService {
         Map<String, Long> presetMap = getPresetMap(OdmShrineToiletIntegrationEntities::getPresetEntityTagMap);
 
         List<Long> initializedIdList = presetMap.values().stream().toList();
-        List<Long> checkedExistIds = entityTagServiceProvider.findByIds(initializedIdList).stream().map(entityTag -> Long.parseLong(entityTag.getId())).toList();;
+        Set<Long> checkedExistIds = entityTagServiceProvider.findByIds(initializedIdList).stream().map(entityTag -> Long.parseLong(entityTag.getId())).collect(Collectors.toSet());
 
         List<EntityTag> tags = new ArrayList<>();
         buildingMap.values().forEach(b -> {
@@ -313,7 +310,7 @@ public class OdmShrineToiletService {
     }
 
     @DistributedLock(name = "create-preset-entity-tag-lock-#{#p1.name}", waitForLock = "10s")
-    public void createEntityTag(Map<String, Long> presetMap, EntityTag tag, List<Long> checkedExistIds) {
+    public void createEntityTag(Map<String, Long> presetMap, EntityTag tag, Set<Long> checkedExistIds) {
         if (isResourcesExist(presetMap, tag.getName(), checkedExistIds::contains)) {
             return;
         }
@@ -327,7 +324,7 @@ public class OdmShrineToiletService {
         Map<String, Building> buildingMap = DataCenter.getBuildingMap();
         Map<String, Long> presetMap = getPresetMap(OdmShrineToiletIntegrationEntities::getPresetCustomEntity);
         List<Long> initializedIdList = presetMap.values().stream().toList();
-        List<Long> checkedExistIds = entityServiceProvider.findByIds(initializedIdList).stream().map(Entity::getId).toList();
+        Set<Long> checkedExistIds = entityServiceProvider.findByIds(initializedIdList).stream().map(Entity::getId).collect(Collectors.toSet());
 
         List<Entity> entityList = new ArrayList<>();
         entityList.addAll(initDisabilityToiletEntity(buildingMap, presetMap, checkedExistIds));
@@ -341,7 +338,7 @@ public class OdmShrineToiletService {
         return presetMap;
     }
 
-    public List<Entity> initDisabilityToiletEntity(Map<String, Building> buildingMap, Map<String, Long> presetMap, List<Long> existIdList) {
+    public List<Entity> initDisabilityToiletEntity(Map<String, Building> buildingMap, Map<String, Long> presetMap, Set<Long> existIdSet) {
         List<Entity> entityList = new ArrayList<>();
 
         Map<String, String> statusEnumMap = new HashMap<>();
@@ -365,7 +362,7 @@ public class OdmShrineToiletService {
                 String occupyStatusEntityName = MessageFormat.format(EntityNameConstant.KEY_FORMAT_DISABILITY_OCCUPY_STATUS, EntityNameConstant.IDENTIFIER_ENTITY_NAME, buildingName, t.getNumber());
 
 
-                if (!isResourcesExist(presetMap, statusEntityKey, existIdList::contains)) {
+                if (!isResourcesExist(presetMap, statusEntityKey, existIdSet::contains)) {
                     Entity entity = new EntityBuilder(IntegrationConstants.SYSTEM_INTEGRATION_ID)
                             .identifier(statusEntityKey)
                             .valueType(EntityValueType.STRING)
@@ -375,7 +372,7 @@ public class OdmShrineToiletService {
                     entityList.add(entity);
                 }
 
-                if (!isResourcesExist(presetMap, occupyStatusEntityKey, existIdList::contains)) {
+                if (!isResourcesExist(presetMap, occupyStatusEntityKey, existIdSet::contains)) {
                     Entity entity = new EntityBuilder(IntegrationConstants.SYSTEM_INTEGRATION_ID)
                             .identifier(occupyStatusEntityKey)
                             .valueType(EntityValueType.BOOLEAN)
@@ -391,7 +388,7 @@ public class OdmShrineToiletService {
         return entityList;
     }
 
-    public List<Entity> initBuildingEntity(Map<String, Building> buildingMap, Map<String, Long> presetMap, List<Long> existIdList) {
+    public List<Entity> initBuildingEntity(Map<String, Building> buildingMap, Map<String, Long> presetMap, Set<Long> existIdSet) {
         List<Entity> entityList = new ArrayList<>();
         List<EntityInitOptions> entityInitOptionsList = new ArrayList<>();
 
@@ -445,7 +442,7 @@ public class OdmShrineToiletService {
         entityInitOptionsList.forEach(e -> {
             String entityKey = e.getKey();
             String entityName = e.getName();
-            if (!isResourcesExist(presetMap, entityKey, existIdList::contains)) {
+            if (!isResourcesExist(presetMap, entityKey, existIdSet::contains)) {
                 EntityBuilder entityBuilder = new EntityBuilder(IntegrationConstants.SYSTEM_INTEGRATION_ID);
                 entityBuilder.identifier(entityKey).valueType(e.getType()).visible(true).property(entityName, AccessMod.RW);
                 if (!CollectionUtils.isEmpty(e.getAttribute())) {
