@@ -7,4 +7,4 @@ widgets:
   - binding_building:
       building_key: b111
       additional_info_keys: toilets
-    data:
+    ref: configs/widgets/widget_control_room_building_layout_120.yaml

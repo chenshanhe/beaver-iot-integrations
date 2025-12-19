@@ -4,6 +4,7 @@ basic_info:
   standard_toilet_count: 128
   disability_toilet_count: 8
   building_toilet_type: FEMALE
+  toilets_layout: LAYOUT_136
 toilets:
   - id: S001
     number: A095

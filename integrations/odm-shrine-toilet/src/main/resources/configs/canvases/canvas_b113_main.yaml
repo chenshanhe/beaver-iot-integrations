@@ -6,4 +6,4 @@ attributes:
 widgets:
   - binding_building:
       building_key: b113
-    data:
+    ref: configs/widgets/widget_building.yaml

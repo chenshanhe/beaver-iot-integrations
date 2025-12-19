@@ -127,6 +127,8 @@ public class OdmShrineToiletService {
             canvasUpdateRequest.setName(canvasTemplate.getName());
 
             List<CanvasWidgetDTO> canvasWidgets = widgets.stream().map(widgetTemplate -> {
+                widgetTemplate.init();
+
                 if (widgetTemplate.getActionCanvasKey() != null && canvasMap.get(widgetTemplate.getActionCanvasKey()) != null) {
                     CanvasTemplate actionCanvasTemplate = canvasMap.get(widgetTemplate.getActionCanvasKey());
                     widgetTemplate.setActionCanvasId(String.valueOf(actionCanvasTemplate.getCanvasId()));

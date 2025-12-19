@@ -25,11 +25,18 @@ public class Building {
         private Long standardToiletCount;
         private Long disabilityToiletCount;
         private BuildingToiletType buildingToiletType;
+        private ToiletsLayout toiletsLayout;
     }
 
     public enum BuildingToiletType {
         MALE,
         FEMALE
+    }
+
+    public enum ToiletsLayout {
+        LAYOUT_120,
+        LAYOUT_120_SPECIAL,
+        LAYOUT_136
     }
 
     public void init() {

@@ -1,9 +1,9 @@
 package com.milesight.beaveriot.integrations.odmshrinetoilet.utils;
 
+import com.milesight.beaveriot.base.utils.JsonUtils;
 import com.milesight.beaveriot.base.utils.StringUtils;
 
-import java.util.HashMap;
-import java.util.Map;
+import java.util.*;
 
 /**
  * @author Luxb
@@ -25,5 +25,11 @@ public class MapUtils {
             }
         }
         return result;
+    }
+
+    @SuppressWarnings("unchecked")
+    public static Map<String, Object> deepCopy(Map<String, Object> map) {
+        String json = JsonUtils.withDefaultStrategy().toJSON(map);
+        return JsonUtils.withDefaultStrategy().fromJSON(json, Map.class);
     }
 }
