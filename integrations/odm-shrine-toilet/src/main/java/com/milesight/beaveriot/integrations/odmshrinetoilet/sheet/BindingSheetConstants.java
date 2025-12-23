@@ -7,9 +7,9 @@ package com.milesight.beaveriot.integrations.odmshrinetoilet.sheet;
 public class BindingSheetConstants {
     private BindingSheetConstants() {}
 
-    public static final String TOILET_NUMBER_COL_NAME = "Toilet number";
+    public static final String TOILET_NUMBER_COL_NAME = "Restroom number";
 
-    public static final String TOILET_NUMBER_COL_KEY = "toilet-number";
+    public static final String TOILET_NUMBER_COL_KEY = "restroom-number";
 
     public static final Integer TOILET_NUMBER_COL_ADDITIONAL_WIDTH = 1000;
 
