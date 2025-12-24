@@ -527,6 +527,8 @@ public class OdmShrineToiletService {
                 ));
         Map<String, Object> expressionMap = new HashMap<>();
 
+        List<String> statusTagIdList = presetEntityTagMap.entrySet().stream().filter(e -> e.getKey().endsWith(EntityTagConstant.IDENTIFIER_STATUS)).map(e->e.getValue().toString()).toList();
+        expressionMap.put(GlobalProportionStatisticsParamsConstant.KET_ALL_DEVICE_STATUS_TAGS, statusTagIdList);
 
         AtomicReference<Long> maleTotal = new AtomicReference<>(0L);
         AtomicReference<Long> femaleTotal = new AtomicReference<>(0L);

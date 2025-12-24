@@ -2,310 +2,372 @@ name: global proportion statistics
 remark:
 designData:
   nodes:
-    - id: node_vtxzqssw
-      type: timer
-      componentName: simpleTimer
-      position:
-        x: -323.3333333333333
-        y: 0.0
-      data:
+    - data:
         nodeName: Timer
         parameters:
           timerSettings:
-            type: INTERVAL
             timezone: Asia/Shanghai
             intervalTimeUnit: SECONDS
+            type: INTERVAL
             intervalTime: 10
-    - id: node_yyrnwmjw
+      id: node_vtxzqssw
+      position:
+        x: -300.6975748697917
+        y: 0
+      componentName: simpleTimer
+      type: timer
+    - id: node_dexlcdry
       type: select
       componentName: entitySelector
       position:
-        x: -36.166666666666686
-        y: 0.0
+        x: -22.38837890625001
+        y: 0
       data:
+        nodeName: All status selector
+        parameters:
+          entityData:
+            tags: "${allDeviceStatusTags}"
+    - id: node_nvzcdiia
+      type: code
+      componentName: code
+      position:
+        x: 251.83333333333331
+        y: 0
+      data:
+        nodeName: Handle all status
+        parameters:
+          inputArguments:
+            arg1: "1"
+          expression:
+            language: js
+            expression: |
+              const onlineKeyList =
+                  Object.keys(body)
+                      .filter(key => body[key] === 'ONLINE')
+                      .map(key => key.replace(/\.@status$/, '').replace(/_device_status$/, '')) || [];
+
+              return {
+                  onlineKeyList,
+              };
+          payload:
+            - identify: param_obsiqiuy
+              name: onlineKeyList
+              type: OTHER
+    - data:
         nodeName: Original value selector
         parameters:
           entityData:
             keys: "${originalValueKeys}"
-    - id: node_lcwxgctx
-      type: select
-      componentName: entitySelector
+      id: node_yyrnwmjw
       position:
-        x: 321.3333333333333
-        y: -202.50000000000003
-      data:
+        x: 539.8333333333333
+        y: 0
+      componentName: entitySelector
+      type: select
+    - data:
         nodeName: All male occupied selector
         parameters:
           entityData:
             tags: "${menOccupyTags}"
-    - id: node_nmafhaqg
-      type: select
-      componentName: entitySelector
+      id: node_lcwxgctx
       position:
-        x: 321.3333333333333
-        y: 0.0
-      data:
+        x: 897.3333333333333
+        y: -202.50000000000003
+      componentName: entitySelector
+      type: select
+    - data:
         nodeName: All female occupied selector
         parameters:
           entityData:
             tags: "${womenOccupyTags}"
-    - id: node_mstsfejf
-      type: select
-      componentName: entitySelector
+      id: node_nmafhaqg
       position:
-        x: 321.3333333333333
-        y: 208.50000000000003
-      data:
+        x: 897.3333333333333
+        y: 0
+      componentName: entitySelector
+      type: select
+    - data:
         nodeName: All disability occupied selector
         parameters:
           entityData:
             tags: "${disabilityOccupyTags}"
-    - id: node_bytupeji
-      type: code
-      componentName: code
+      id: node_mstsfejf
       position:
-        x: 609.3333333333333
-        y: -202.50000000000003
-      data:
+        x: 897.3333333333333
+        y: 208.50000000000003
+      componentName: entitySelector
+      type: select
+    - data:
         nodeName: calculate percentage 1
         parameters:
           inputArguments:
             total: "${totalManCount}"
+            onlineKeyList: "#{properties.node_nvzcdiia['onlineKeyList']}"
           expression:
             language: js
             expression: |
-              const VALUE = true
-              let count = Object.values(body).filter(v=>v === VALUE).length
-              
-              let percentage = Math.round(count / Number(total) * 100) / 100
+              const VALUE = true;
+              if (!onlineKeyList) {
+                  onlineKeyList = [];
+              }
+              const filteredBody = Object.fromEntries(
+                  Object.entries(body).filter(([key]) => onlineKeyList.some(prefix => key.startsWith(prefix))),
+              );
+
+              let count = Object.values(filteredBody).filter(v => v === VALUE).length;
+
+              let percentage = Math.round((count / Number(total)) * 100);
               return {
-                men_percentage: percentage * 100,
+                  men_percentage: percentage,
               };
           payload:
             - name: men_percentage
               type: DOUBLE
-    - id: node_bijgzahw
-      type: code
-      componentName: code
+      id: node_bytupeji
       position:
-        x: 609.3333333333333
-        y: 0.0
-      data:
+        x: 1185.3333333333333
+        y: -202.50000000000003
+      componentName: code
+      type: code
+    - data:
         nodeName: calculate percentage 2
         parameters:
           inputArguments:
             total: "${totalWomanCount}"
+            onlineKeyList: "#{properties.node_nvzcdiia['onlineKeyList']}"
           expression:
             language: js
             expression: |
-              const VALUE = true
-              let count = Object.values(body).filter(v=>v === VALUE).length
-              
-              let percentage = Math.round(count / Number(total) * 100) / 100
+              const VALUE = true;
+              if (!onlineKeyList) {
+                  onlineKeyList = [];
+              }
+              const filteredBody = Object.fromEntries(
+                  Object.entries(body).filter(([key]) => onlineKeyList.some(prefix => key.startsWith(prefix))),
+              );
+
+              let count = Object.values(filteredBody).filter(v => v === VALUE).length;
+
+              let percentage = Math.round((count / Number(total)) * 100);
               return {
-                women_percentage: percentage * 100,
+                  women_percentage: percentage,
               };
           payload:
             - name: women_percentage
               type: DOUBLE
-    - id: node_qfkgquar
-      type: code
-      componentName: code
+      id: node_bijgzahw
       position:
-        x: 609.3333333333333
-        y: 208.50000000000003
-      data:
+        x: 1185.3333333333333
+        y: 0
+      componentName: code
+      type: code
+    - data:
         nodeName: calculate percentage 3
         parameters:
           inputArguments:
             total: "${totalDisabilityCount}"
+            onlineKeyList: "#{properties.node_nvzcdiia['onlineKeyList']}"
           expression:
             language: js
             expression: |
-              const VALUE = true
-              let count = Object.values(body).filter(v=>v === VALUE).length
-              
-              let percentage = Math.round(count / Number(total) * 100) / 100
+              const VALUE = true;
+              if (!onlineKeyList) {
+                  onlineKeyList = [];
+              }
+              const filteredBody = Object.fromEntries(
+                  Object.entries(body).filter(([key]) => onlineKeyList.some(prefix => key.startsWith(prefix))),
+              );
+
+              let count = Object.values(filteredBody).filter(v => v === VALUE).length;
+
+              let percentage = Math.round((count / Number(total)) * 100);
               return {
-                disability_percentage: percentage * 100,
+                  disability_percentage: percentage,
               };
           payload:
             - name: disability_percentage
               type: DOUBLE
-    - id: node_nkjsascr
-      type: ifelse
-      componentName: choice
+      id: node_qfkgquar
       position:
-        x: 913.1666666666665
-        y: -202.50000000000003
-      data:
+        x: 1185.3333333333333
+        y: 208.50000000000003
+      componentName: code
+      type: code
+    - data:
         nodeName: Original value check 1
         parameters:
           choice:
-            when:
-              - id: condition_iyaqxuhh
-                logicOperator: AND
-                expressionType: condition
-                conditions:
-                  - id: subcondition_uidwfmoz
-                    expressionValue:
-                      key: "#{properties.node_yyrnwmjw['system.integration.all_men_percentage']}"
-                      value: "#{properties.node_bytupeji['men_percentage']}"
-                      operator: "NE"
             otherwise:
               id: condition_kjmdotae
-    - id: node_gqmtrwjk
-      type: ifelse
-      componentName: choice
+            when:
+              - expressionType: condition
+                id: condition_iyaqxuhh
+                conditions:
+                  - expressionValue:
+                      value: "#{properties.node_bytupeji['men_percentage']}"
+                      key: "#{properties.node_yyrnwmjw['system.integration.all_men_percentage']}"
+                      operator: NE
+                    id: subcondition_uidwfmoz
+                logicOperator: AND
+      id: node_nkjsascr
       position:
-        x: 897.3333333333333
-        y: 0.0
-      data:
+        x: 1489.1666666666665
+        y: -202.50000000000003
+      componentName: choice
+      type: ifelse
+    - data:
         nodeName: Original value check 2
         parameters:
           choice:
-            when:
-              - id: condition_mqenwcxg
-                logicOperator: AND
-                expressionType: condition
-                conditions:
-                  - id: subcondition_tkopmiws
-                    expressionValue:
-                      key: "#{properties.node_yyrnwmjw['system.integration.all_women_percentage']}"
-                      value: "#{properties.node_bijgzahw['women_percentage']}"
-                      operator: "NE"
             otherwise:
               id: condition_yszwhkrs
-    - id: node_ttzncjyd
-      type: ifelse
-      componentName: choice
+            when:
+              - expressionType: condition
+                id: condition_mqenwcxg
+                conditions:
+                  - expressionValue:
+                      value: "#{properties.node_bijgzahw['women_percentage']}"
+                      key: "#{properties.node_yyrnwmjw['system.integration.all_women_percentage']}"
+                      operator: NE
+                    id: subcondition_tkopmiws
+                logicOperator: AND
+      id: node_gqmtrwjk
       position:
-        x: 897.3333333333333
-        y: 208.50000000000003
-      data:
+        x: 1473.3333333333333
+        y: 0
+      componentName: choice
+      type: ifelse
+    - data:
         nodeName: Original value check 3
         parameters:
           choice:
-            when:
-              - id: condition_txxijtlx
-                logicOperator: AND
-                expressionType: condition
-                conditions:
-                  - id: subcondition_bmpvfroa
-                    expressionValue:
-                      key: "#{properties.node_yyrnwmjw['system.integration.all_disability_percentage']}"
-                      value: "#{properties.node_qfkgquar['disability_percentage']}"
-                      operator: "NE"
             otherwise:
               id: condition_gomkuyxq
-    - id: node_uywbkjpe
-      type: assigner
-      componentName: entityAssigner
+            when:
+              - expressionType: condition
+                id: condition_txxijtlx
+                conditions:
+                  - expressionValue:
+                      value: "#{properties.node_qfkgquar['disability_percentage']}"
+                      key: "#{properties.node_yyrnwmjw['system.integration.all_disability_percentage']}"
+                      operator: NE
+                    id: subcondition_bmpvfroa
+                logicOperator: AND
+      id: node_ttzncjyd
       position:
-        x: 1269.0
-        y: -172.50000000000006
-      data:
+        x: 1473.3333333333333
+        y: 208.50000000000003
+      componentName: choice
+      type: ifelse
+    - data:
         nodeName: Entity assigner
         parameters:
           exchangePayload:
             system.integration.all_men_percentage: "#{properties.node_bytupeji['men_percentage']}"
-    - id: node_tdhaeqxa
-      type: assigner
-      componentName: entityAssigner
+      id: node_uywbkjpe
       position:
-        x: 1220.9949869791665
-        y: 19.166666666666664
-      data:
+        x: 1845
+        y: -172.50000000000006
+      componentName: entityAssigner
+      type: assigner
+    - data:
         nodeName: Entity assigner 2
         parameters:
           exchangePayload:
             system.integration.all_women_percentage: "#{properties.node_bijgzahw['women_percentage']}"
-    - id: node_lzgwdlkf
-      type: assigner
-      componentName: entityAssigner
+      id: node_tdhaeqxa
       position:
-        x: 1232.3333333333333
-        y: 240.1666666666667
-      data:
+        x: 1808.3333333333333
+        y: 31.980472000439967
+      componentName: entityAssigner
+      type: assigner
+    - data:
         nodeName: Entity assigner 3
         parameters:
           exchangePayload:
             system.integration.all_disability_percentage: "#{properties.node_qfkgquar['disability_percentage']}"
+      id: node_lzgwdlkf
+      position:
+        x: 1808.3333333333333
+        y: 240.1666666666667
+      componentName: entityAssigner
+      type: assigner
   edges:
-    - id: edge_nwlufdpf
-      type: addable
+    - data: { }
+      id: edge_nwlufdpf
       source: node_lcwxgctx
+      type: addable
       target: node_bytupeji
-      data: {}
-    - id: edge_rmccegdd
-      type: addable
+    - data: { }
+      id: edge_rmccegdd
       source: node_nmafhaqg
+      type: addable
       target: node_bijgzahw
-      data: {}
-    - id: edge_ocnlxcrr
-      type: addable
+    - data: { }
+      id: edge_ocnlxcrr
       source: node_mstsfejf
-      target: node_qfkgquar
-      data: {}
-    - id: edge_kcwamtpu
       type: addable
+      target: node_qfkgquar
+    - data: { }
+      id: edge_kcwamtpu
       source: node_bytupeji
+      type: addable
       target: node_nkjsascr
-      data: {}
-    - source: node_nkjsascr
-      sourceHandle: condition_iyaqxuhh
-      target: node_uywbkjpe
-      targetHandle: null
+    - sourceHandle: condition_iyaqxuhh
+      data: { }
+      source: node_nkjsascr
       id: edge_ihxlcvki
       type: addable
-      data: {}
-    - id: edge_cllcmksr
-      type: addable
+      target: node_uywbkjpe
+    - data: { }
+      id: edge_cllcmksr
       source: node_bijgzahw
+      type: addable
       target: node_gqmtrwjk
-      data: {}
-    - source: node_gqmtrwjk
-      sourceHandle: condition_mqenwcxg
-      target: node_tdhaeqxa
-      targetHandle: null
+    - sourceHandle: condition_mqenwcxg
+      data: { }
+      source: node_gqmtrwjk
       id: edge_rszarnoq
       type: addable
-      data: {}
-    - id: edge_coswuojc
-      type: addable
+      target: node_tdhaeqxa
+    - data: { }
+      id: edge_coswuojc
       source: node_qfkgquar
+      type: addable
       target: node_ttzncjyd
-      data: {}
-    - source: node_ttzncjyd
-      sourceHandle: condition_txxijtlx
-      target: node_lzgwdlkf
-      targetHandle: null
+    - sourceHandle: condition_txxijtlx
+      data: { }
+      source: node_ttzncjyd
       id: edge_jdujilfx
       type: addable
-      data: {}
-    - id: edge_owymsnas
-      type: addable
+      target: node_lzgwdlkf
+    - data: { }
+      id: edge_owymsnas
       source: node_vtxzqssw
-      target: node_yyrnwmjw
-      data: {}
-    - source: node_yyrnwmjw
-      sourceHandle: null
-      target: node_lcwxgctx
-      targetHandle: null
+      type: addable
+      target: node_dexlcdry
+    - data: { }
+      source: node_yyrnwmjw
       id: edge_fibtlqew
       type: addable
-      data: {}
-    - source: node_yyrnwmjw
-      sourceHandle: null
-      target: node_nmafhaqg
-      targetHandle: null
+      target: node_lcwxgctx
+    - data: { }
+      source: node_yyrnwmjw
       id: edge_clpttujb
       type: addable
-      data: {}
-    - source: node_yyrnwmjw
-      sourceHandle: null
-      target: node_mstsfejf
-      targetHandle: null
+      target: node_nmafhaqg
+    - data: { }
+      source: node_yyrnwmjw
       id: edge_kklqczgl
       type: addable
-      data: {}
+      target: node_mstsfejf
+    - id: edge_kpfjnuva
+      type: addable
+      source: node_dexlcdry
+      target: node_nvzcdiia
+      data: { }
+    - id: edge_iqpqinzq
+      type: addable
+      source: node_nvzcdiia
+      target: node_yyrnwmjw
+      data: { }
