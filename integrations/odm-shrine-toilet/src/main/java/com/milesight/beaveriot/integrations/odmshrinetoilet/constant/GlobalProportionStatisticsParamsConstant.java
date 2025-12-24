@@ -5,6 +5,7 @@ package com.milesight.beaveriot.integrations.odmshrinetoilet.constant;
  * create: 2025/12/18
  **/
 public class GlobalProportionStatisticsParamsConstant {
+    public static final String KET_ALL_DEVICE_STATUS_TAGS = "allDeviceStatusTags";
     public static final String KEY_TOTAL_MAN_COUNT = "totalManCount";
     public static final String KEY_TOTAL_WOMAN_COUNT = "totalWomanCount";
     public static final String KEY_TOTAL_DISABILITY_COUNT = "totalDisabilityCount";
