@@ -1,0 +1,256 @@
+name: B109
+basic_info:
+  total_toilet_count: 120
+  standard_toilet_count: 112
+  disability_toilet_count: 8
+  building_toilet_type: FEMALE
+  toilets_layout: LAYOUT_120
+toilets:
+  - id: S001
+    number: G115
+  - id: S002
+    number: G116
+  - id: S003
+    number: G117
+  - id: S004
+    number: G118
+  - id: S005
+    number: G119
+  - id: S006
+    number: G120
+  - id: S007
+    number: G001
+  - id: S008
+    number: G002
+  - id: S009
+    number: G003
+  - id: S010
+    number: G004
+  - id: S011
+    number: G005
+  - id: S012
+    number: G006
+  - id: S013
+    number: G113
+  - id: S014
+    number: G112
+  - id: S015
+    number: G111
+  - id: S016
+    number: G110
+  - id: S017
+    number: G109
+  - id: S018
+    number: G108
+  - id: S019
+    number: G107
+  - id: S020
+    number: G106
+  - id: S021
+    number: G015
+  - id: S022
+    number: G014
+  - id: S023
+    number: G013
+  - id: S024
+    number: G012
+  - id: S025
+    number: G011
+  - id: S026
+    number: G010
+  - id: S027
+    number: G009
+  - id: S028
+    number: G008
+  - id: S029
+    number: G098
+  - id: S030
+    number: G099
+  - id: S031
+    number: G100
+  - id: S032
+    number: G101
+  - id: S033
+    number: G102
+  - id: S034
+    number: G103
+  - id: S035
+    number: G104
+  - id: S036
+    number: G105
+  - id: S037
+    number: G016
+  - id: S038
+    number: G017
+  - id: S039
+    number: G018
+  - id: S040
+    number: G019
+  - id: S041
+    number: G020
+  - id: S042
+    number: G021
+  - id: S043
+    number: G022
+  - id: S044
+    number: G023
+  - id: S045
+    number: G096
+  - id: S046
+    number: G095
+  - id: S047
+    number: G094
+  - id: S048
+    number: G093
+  - id: S049
+    number: G092
+  - id: S050
+    number: G091
+  - id: S051
+    number: G030
+  - id: S052
+    number: G029
+  - id: S053
+    number: G028
+  - id: S054
+    number: G027
+  - id: S055
+    number: G026
+  - id: S056
+    number: G025
+  - id: S057
+    number: G085
+  - id: S058
+    number: G086
+  - id: S059
+    number: G087
+  - id: S060
+    number: G088
+  - id: S061
+    number: G089
+  - id: S062
+    number: G090
+  - id: S063
+    number: G031
+  - id: S064
+    number: G032
+  - id: S065
+    number: G033
+  - id: S066
+    number: G034
+  - id: S067
+    number: G035
+  - id: S068
+    number: G036
+  - id: S069
+    number: G083
+  - id: S070
+    number: G082
+  - id: S071
+    number: G081
+  - id: S072
+    number: G080
+  - id: S073
+    number: G079
+  - id: S074
+    number: G078
+  - id: S075
+    number: G077
+  - id: S076
+    number: G076
+  - id: S077
+    number: G045
+  - id: S078
+    number: G044
+  - id: S079
+    number: G043
+  - id: S080
+    number: G042
+  - id: S081
+    number: G041
+  - id: S082
+    number: G040
+  - id: S083
+    number: G039
+  - id: S084
+    number: G038
+  - id: S085
+    number: G068
+  - id: S086
+    number: G069
+  - id: S087
+    number: G070
+  - id: S088
+    number: G071
+  - id: S089
+    number: G072
+  - id: S090
+    number: G073
+  - id: S091
+    number: G074
+  - id: S092
+    number: G075
+  - id: S093
+    number: G046
+  - id: S094
+    number: G047
+  - id: S095
+    number: G048
+  - id: S096
+    number: G049
+  - id: S097
+    number: G050
+  - id: S098
+    number: G051
+  - id: S099
+    number: G052
+  - id: S100
+    number: G053
+  - id: S101
+    number: G066
+  - id: S102
+    number: G065
+  - id: S103
+    number: G064
+  - id: S104
+    number: G063
+  - id: S105
+    number: G062
+  - id: S106
+    number: G061
+  - id: S107
+    number: G060
+  - id: S108
+    number: G059
+  - id: S109
+    number: G058
+  - id: S110
+    number: G057
+  - id: S111
+    number: G056
+  - id: S112
+    number: G055
+  - id: D1
+    number: G114
+    type: DISABILITY
+  - id: D2
+    number: G007
+    type: DISABILITY
+  - id: D3
+    number: G097
+    type: DISABILITY
+  - id: D4
+    number: G024
+    type: DISABILITY
+  - id: D5
+    number: G084
+    type: DISABILITY
+  - id: D6
+    number: G037
+    type: DISABILITY
+  - id: D7
+    number: G067
+    type: DISABILITY
+  - id: D8
+    number: G054
+    type: DISABILITY

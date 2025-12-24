@@ -1,0 +1,256 @@
+name: B106
+basic_info:
+  total_toilet_count: 120
+  standard_toilet_count: 112
+  disability_toilet_count: 8
+  building_toilet_type: MALE
+  toilets_layout: LAYOUT_120
+toilets:
+  - id: S001
+    number: E025
+  - id: S002
+    number: E026
+  - id: S003
+    number: E027
+  - id: S004
+    number: E028
+  - id: S005
+    number: E029
+  - id: S006
+    number: E030
+  - id: S007
+    number: E001
+  - id: S008
+    number: E002
+  - id: S009
+    number: E003
+  - id: S010
+    number: E004
+  - id: S011
+    number: E005
+  - id: S012
+    number: E006
+  - id: S013
+    number: E023
+  - id: S014
+    number: E022
+  - id: S015
+    number: E021
+  - id: S016
+    number: E020
+  - id: S017
+    number: E019
+  - id: S018
+    number: E018
+  - id: S019
+    number: E017
+  - id: S020
+    number: E016
+  - id: S021
+    number: E015
+  - id: S022
+    number: E014
+  - id: S023
+    number: E013
+  - id: S024
+    number: E012
+  - id: S025
+    number: E011
+  - id: S026
+    number: E010
+  - id: S027
+    number: E009
+  - id: S028
+    number: E008
+  - id: S029
+    number: E053
+  - id: S030
+    number: E054
+  - id: S031
+    number: E055
+  - id: S032
+    number: E056
+  - id: S033
+    number: E057
+  - id: S034
+    number: E058
+  - id: S035
+    number: E059
+  - id: S036
+    number: E060
+  - id: S037
+    number: E031
+  - id: S038
+    number: E032
+  - id: S039
+    number: E033
+  - id: S040
+    number: E034
+  - id: S041
+    number: E035
+  - id: S042
+    number: E036
+  - id: S043
+    number: E037
+  - id: S044
+    number: E038
+  - id: S045
+    number: E051
+  - id: S046
+    number: E050
+  - id: S047
+    number: E049
+  - id: S048
+    number: E048
+  - id: S049
+    number: E047
+  - id: S050
+    number: E046
+  - id: S051
+    number: E045
+  - id: S052
+    number: E044
+  - id: S053
+    number: E043
+  - id: S054
+    number: E042
+  - id: S055
+    number: E041
+  - id: S056
+    number: E040
+  - id: S057
+    number: E085
+  - id: S058
+    number: E086
+  - id: S059
+    number: E087
+  - id: S060
+    number: E088
+  - id: S061
+    number: E089
+  - id: S062
+    number: E090
+  - id: S063
+    number: E061
+  - id: S064
+    number: E062
+  - id: S065
+    number: E063
+  - id: S066
+    number: E064
+  - id: S067
+    number: E065
+  - id: S068
+    number: E066
+  - id: S069
+    number: E083
+  - id: S070
+    number: E082
+  - id: S071
+    number: E081
+  - id: S072
+    number: E080
+  - id: S073
+    number: E079
+  - id: S074
+    number: E078
+  - id: S075
+    number: E077
+  - id: S076
+    number: E076
+  - id: S077
+    number: E075
+  - id: S078
+    number: E074
+  - id: S079
+    number: E073
+  - id: S080
+    number: E072
+  - id: S081
+    number: E071
+  - id: S082
+    number: E070
+  - id: S083
+    number: E069
+  - id: S084
+    number: E068
+  - id: S085
+    number: E113
+  - id: S086
+    number: E114
+  - id: S087
+    number: E115
+  - id: S088
+    number: E116
+  - id: S089
+    number: E117
+  - id: S090
+    number: E118
+  - id: S091
+    number: E119
+  - id: S092
+    number: E120
+  - id: S093
+    number: E091
+  - id: S094
+    number: E092
+  - id: S095
+    number: E093
+  - id: S096
+    number: E094
+  - id: S097
+    number: E095
+  - id: S098
+    number: E096
+  - id: S099
+    number: E097
+  - id: S100
+    number: E098
+  - id: S101
+    number: E111
+  - id: S102
+    number: E110
+  - id: S103
+    number: E109
+  - id: S104
+    number: E108
+  - id: S105
+    number: E107
+  - id: S106
+    number: E106
+  - id: S107
+    number: E105
+  - id: S108
+    number: E104
+  - id: S109
+    number: E103
+  - id: S110
+    number: E102
+  - id: S111
+    number: E101
+  - id: S112
+    number: E100
+  - id: D1
+    number: E024
+    type: DISABILITY
+  - id: D2
+    number: E007
+    type: DISABILITY
+  - id: D3
+    number: E052
+    type: DISABILITY
+  - id: D4
+    number: E039
+    type: DISABILITY
+  - id: D5
+    number: E084
+    type: DISABILITY
+  - id: D6
+    number: E067
+    type: DISABILITY
+  - id: D7
+    number: E112
+    type: DISABILITY
+  - id: D8
+    number: E099
+    type: DISABILITY

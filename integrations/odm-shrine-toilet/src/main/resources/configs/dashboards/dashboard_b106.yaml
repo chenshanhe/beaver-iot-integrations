@@ -1,0 +1,12 @@
+name: B106
+description: B106
+cover_type: DEFAULT_IMAGE
+cover_data: public/default-covers/yellow.png
+attributes:
+  editable: true
+  deletable: false
+  order: 7
+canvases:
+  - key: canvas.b106.main
+    ref: configs/canvases/canvas_b106_main.yaml
+    main: true

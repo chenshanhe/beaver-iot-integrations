@@ -1,0 +1,12 @@
+name: B111
+description: B111
+cover_type: DEFAULT_IMAGE
+cover_data: public/default-covers/yellow.png
+attributes:
+  editable: true
+  deletable: false
+  order: 10
+canvases:
+  - key: canvas.b111.main
+    ref: configs/canvases/canvas_b111_main.yaml
+    main: true

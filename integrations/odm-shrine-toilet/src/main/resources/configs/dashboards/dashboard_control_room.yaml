@@ -1,0 +1,32 @@
+name: Property Management Office
+description: Property Management Office
+cover_type: DEFAULT_IMAGE
+cover_data: public/default-covers/purple.png
+attributes:
+  editable: true
+  deletable: false
+  order: 1
+canvases:
+  - key: canvas.control_room.main
+    ref: configs/canvases/canvas_control_room_main.yaml
+    main: true
+  - key: canvas.control_room.b102
+    ref: configs/canvases/canvas_control_room_b102.yaml
+  - key: canvas.control_room.b103
+    ref: configs/canvases/canvas_control_room_b103.yaml
+  - key: canvas.control_room.b104
+    ref: configs/canvases/canvas_control_room_b104.yaml
+  - key: canvas.control_room.b105
+    ref: configs/canvases/canvas_control_room_b105.yaml
+  - key: canvas.control_room.b106
+    ref: configs/canvases/canvas_control_room_b106.yaml
+  - key: canvas.control_room.b109
+    ref: configs/canvases/canvas_control_room_b109.yaml
+  - key: canvas.control_room.b110
+    ref: configs/canvases/canvas_control_room_b110.yaml
+  - key: canvas.control_room.b111
+    ref: configs/canvases/canvas_control_room_b111.yaml
+  - key: canvas.control_room.b112
+    ref: configs/canvases/canvas_control_room_b112.yaml
+  - key: canvas.control_room.b113
+    ref: configs/canvases/canvas_control_room_b113.yaml

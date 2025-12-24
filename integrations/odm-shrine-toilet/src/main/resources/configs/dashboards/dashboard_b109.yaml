@@ -1,0 +1,12 @@
+name: B109
+description: B109
+cover_type: DEFAULT_IMAGE
+cover_data: public/default-covers/yellow.png
+attributes:
+  editable: true
+  deletable: false
+  order: 8
+canvases:
+  - key: canvas.b109.main
+    ref: configs/canvases/canvas_b109_main.yaml
+    main: true

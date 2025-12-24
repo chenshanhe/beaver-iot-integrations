@@ -1,0 +1,256 @@
+name: B105
+basic_info:
+  total_toilet_count: 120
+  standard_toilet_count: 112
+  disability_toilet_count: 8
+  building_toilet_type: MALE
+  toilets_layout: LAYOUT_120
+toilets:
+  - id: S001
+    number: D025
+  - id: S002
+    number: D026
+  - id: S003
+    number: D027
+  - id: S004
+    number: D028
+  - id: S005
+    number: D029
+  - id: S006
+    number: D030
+  - id: S007
+    number: D001
+  - id: S008
+    number: D002
+  - id: S009
+    number: D003
+  - id: S010
+    number: D004
+  - id: S011
+    number: D005
+  - id: S012
+    number: D006
+  - id: S013
+    number: D023
+  - id: S014
+    number: D022
+  - id: S015
+    number: D021
+  - id: S016
+    number: D020
+  - id: S017
+    number: D019
+  - id: S018
+    number: D018
+  - id: S019
+    number: D017
+  - id: S020
+    number: D016
+  - id: S021
+    number: D015
+  - id: S022
+    number: D014
+  - id: S023
+    number: D013
+  - id: S024
+    number: D012
+  - id: S025
+    number: D011
+  - id: S026
+    number: D010
+  - id: S027
+    number: D009
+  - id: S028
+    number: D008
+  - id: S029
+    number: D053
+  - id: S030
+    number: D054
+  - id: S031
+    number: D055
+  - id: S032
+    number: D056
+  - id: S033
+    number: D057
+  - id: S034
+    number: D058
+  - id: S035
+    number: D059
+  - id: S036
+    number: D060
+  - id: S037
+    number: D031
+  - id: S038
+    number: D032
+  - id: S039
+    number: D033
+  - id: S040
+    number: D034
+  - id: S041
+    number: D035
+  - id: S042
+    number: D036
+  - id: S043
+    number: D037
+  - id: S044
+    number: D038
+  - id: S045
+    number: D051
+  - id: S046
+    number: D050
+  - id: S047
+    number: D049
+  - id: S048
+    number: D048
+  - id: S049
+    number: D047
+  - id: S050
+    number: D046
+  - id: S051
+    number: D045
+  - id: S052
+    number: D044
+  - id: S053
+    number: D043
+  - id: S054
+    number: D042
+  - id: S055
+    number: D041
+  - id: S056
+    number: D040
+  - id: S057
+    number: D085
+  - id: S058
+    number: D086
+  - id: S059
+    number: D087
+  - id: S060
+    number: D088
+  - id: S061
+    number: D089
+  - id: S062
+    number: D090
+  - id: S063
+    number: D061
+  - id: S064
+    number: D062
+  - id: S065
+    number: D063
+  - id: S066
+    number: D064
+  - id: S067
+    number: D065
+  - id: S068
+    number: D066
+  - id: S069
+    number: D083
+  - id: S070
+    number: D082
+  - id: S071
+    number: D081
+  - id: S072
+    number: D080
+  - id: S073
+    number: D079
+  - id: S074
+    number: D078
+  - id: S075
+    number: D077
+  - id: S076
+    number: D076
+  - id: S077
+    number: D075
+  - id: S078
+    number: D074
+  - id: S079
+    number: D073
+  - id: S080
+    number: D072
+  - id: S081
+    number: D071
+  - id: S082
+    number: D070
+  - id: S083
+    number: D069
+  - id: S084
+    number: D068
+  - id: S085
+    number: D113
+  - id: S086
+    number: D114
+  - id: S087
+    number: D115
+  - id: S088
+    number: D116
+  - id: S089
+    number: D117
+  - id: S090
+    number: D118
+  - id: S091
+    number: D119
+  - id: S092
+    number: D120
+  - id: S093
+    number: D091
+  - id: S094
+    number: D092
+  - id: S095
+    number: D093
+  - id: S096
+    number: D094
+  - id: S097
+    number: D095
+  - id: S098
+    number: D096
+  - id: S099
+    number: D097
+  - id: S100
+    number: D098
+  - id: S101
+    number: D111
+  - id: S102
+    number: D110
+  - id: S103
+    number: D109
+  - id: S104
+    number: D108
+  - id: S105
+    number: D107
+  - id: S106
+    number: D106
+  - id: S107
+    number: D105
+  - id: S108
+    number: D104
+  - id: S109
+    number: D103
+  - id: S110
+    number: D102
+  - id: S111
+    number: D101
+  - id: S112
+    number: D100
+  - id: D1
+    number: D024
+    type: DISABILITY
+  - id: D2
+    number: D007
+    type: DISABILITY
+  - id: D3
+    number: D052
+    type: DISABILITY
+  - id: D4
+    number: D039
+    type: DISABILITY
+  - id: D5
+    number: D084
+    type: DISABILITY
+  - id: D6
+    number: D067
+    type: DISABILITY
+  - id: D7
+    number: D112
+    type: DISABILITY
+  - id: D8
+    number: D099
+    type: DISABILITY

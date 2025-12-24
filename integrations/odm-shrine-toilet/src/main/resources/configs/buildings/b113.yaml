@@ -1,0 +1,288 @@
+name: B113
+basic_info:
+  total_toilet_count: 136
+  standard_toilet_count: 128
+  disability_toilet_count: 8
+  building_toilet_type: MALE
+  toilets_layout: LAYOUT_136
+toilets:
+  - id: S001
+    number: F095
+  - id: S002
+    number: F096
+  - id: S003
+    number: F077
+  - id: S004
+    number: F078
+  - id: S005
+    number: F105
+  - id: S006
+    number: F106
+  - id: S007
+    number: F123
+  - id: S008
+    number: F124
+  - id: S009
+    number: F094
+  - id: S010
+    number: F097
+  - id: S011
+    number: F076
+  - id: S012
+    number: F079
+  - id: S013
+    number: F104
+  - id: S014
+    number: F107
+  - id: S015
+    number: F122
+  - id: S016
+    number: F125
+  - id: S017
+    number: F093
+  - id: S018
+    number: F098
+  - id: S019
+    number: F075
+  - id: S020
+    number: F080
+  - id: S021
+    number: F103
+  - id: S022
+    number: F108
+  - id: S023
+    number: F121
+  - id: S024
+    number: F126
+  - id: S025
+    number: F092
+  - id: S026
+    number: F099
+  - id: S027
+    number: F074
+  - id: S028
+    number: F081
+  - id: S029
+    number: F102
+  - id: S030
+    number: F109
+  - id: S031
+    number: F120
+  - id: S032
+    number: F127
+  - id: S033
+    number: F091
+  - id: S034
+    number: F100
+  - id: S035
+    number: F073
+  - id: S036
+    number: F082
+  - id: S037
+    number: F101
+  - id: S038
+    number: F110
+  - id: S039
+    number: F119
+  - id: S040
+    number: F128
+  - id: S041
+    number: F090
+  - id: S042
+    number: F083
+  - id: S043
+    number: F072
+  - id: S044
+    number: F065
+  - id: S045
+    number: F118
+  - id: S046
+    number: F111
+  - id: S047
+    number: F136
+  - id: S048
+    number: F129
+  - id: S049
+    number: F089
+  - id: S050
+    number: F084
+  - id: S051
+    number: F071
+  - id: S052
+    number: F066
+  - id: S053
+    number: F117
+  - id: S054
+    number: F112
+  - id: S055
+    number: F135
+  - id: S056
+    number: F130
+  - id: S057
+    number: F088
+  - id: S058
+    number: F087
+  - id: S059
+    number: F086
+  - id: S060
+    number: F085
+  - id: S061
+    number: F070
+  - id: S062
+    number: F069
+  - id: S063
+    number: F068
+  - id: S064
+    number: F067
+  - id: S065
+    number: F116
+  - id: S066
+    number: F115
+  - id: S067
+    number: F114
+  - id: S068
+    number: F113
+  - id: S069
+    number: F134
+  - id: S070
+    number: F133
+  - id: S071
+    number: F132
+  - id: S072
+    number: F131
+  - id: S073
+    number: F029
+  - id: S074
+    number: F030
+  - id: S075
+    number: F031
+  - id: S076
+    number: F032
+  - id: S077
+    number: F011
+  - id: S078
+    number: F012
+  - id: S079
+    number: F013
+  - id: S080
+    number: F014
+  - id: S081
+    number: F034
+  - id: S082
+    number: F035
+  - id: S083
+    number: F036
+  - id: S084
+    number: F037
+  - id: S085
+    number: F050
+  - id: S086
+    number: F051
+  - id: S087
+    number: F052
+  - id: S088
+    number: F053
+  - id: S089
+    number: F027
+  - id: S090
+    number: F018
+  - id: S091
+    number: F010
+  - id: S092
+    number: F001
+  - id: S093
+    number: F047
+  - id: S094
+    number: F038
+  - id: S095
+    number: F064
+  - id: S096
+    number: F055
+  - id: S097
+    number: F026
+  - id: S098
+    number: F019
+  - id: S099
+    number: F009
+  - id: S100
+    number: F002
+  - id: S101
+    number: F046
+  - id: S102
+    number: F039
+  - id: S103
+    number: F063
+  - id: S104
+    number: F056
+  - id: S105
+    number: F025
+  - id: S106
+    number: F020
+  - id: S107
+    number: F008
+  - id: S108
+    number: F003
+  - id: S109
+    number: F045
+  - id: S110
+    number: F040
+  - id: S111
+    number: F062
+  - id: S112
+    number: F057
+  - id: S113
+    number: F024
+  - id: S114
+    number: F021
+  - id: S115
+    number: F007
+  - id: S116
+    number: F004
+  - id: S117
+    number: F044
+  - id: S118
+    number: F041
+  - id: S119
+    number: F061
+  - id: S120
+    number: F058
+  - id: S121
+    number: F023
+  - id: S122
+    number: F022
+  - id: S123
+    number: F006
+  - id: S124
+    number: F005
+  - id: S125
+    number: F043
+  - id: S126
+    number: F042
+  - id: S127
+    number: F060
+  - id: S128
+    number: F059
+  - id: D1
+    number: F028
+    type: DISABILITY
+  - id: D2
+    number: F017
+    type: DISABILITY
+  - id: D3
+    number: F016
+    type: DISABILITY
+  - id: D4
+    number: F015
+    type: DISABILITY
+  - id: D5
+    number: F033
+    type: DISABILITY
+  - id: D6
+    number: F048
+    type: DISABILITY
+  - id: D7
+    number: F049
+    type: DISABILITY
+  - id: D8
+    number: F054
+    type: DISABILITY

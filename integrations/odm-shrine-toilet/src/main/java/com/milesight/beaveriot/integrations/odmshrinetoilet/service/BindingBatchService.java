@@ -1,0 +1,96 @@
+package com.milesight.beaveriot.integrations.odmshrinetoilet.service;
+
+import com.milesight.beaveriot.base.utils.JsonUtils;
+import com.milesight.beaveriot.integrations.odmshrinetoilet.model.Building;
+import com.milesight.beaveriot.integrations.odmshrinetoilet.model.response.BindingListSheetParseResponse;
+import com.milesight.beaveriot.integrations.odmshrinetoilet.sheet.*;
+import com.milesight.beaveriot.integrations.odmshrinetoilet.sheet.model.BindingBatchError;
+import org.apache.poi.ss.usermodel.Workbook;
+import org.springframework.stereotype.Service;
+
+import java.util.List;
+
+/**
+ * @author Luxb
+ * @date 2025/12/8 16:53
+ **/
+@Service
+public class BindingBatchService {
+    public Workbook generateTemplate(Building building) {
+        List<BindingSheetColumn> columns = getSheetColumnsByBuilding(building);
+        BindingSheetGenerator bindingSheetGenerator = new BindingSheetGenerator();
+        columns.forEach(bindingSheetGenerator::addColumn);
+        return bindingSheetGenerator.getWorkbook();
+    }
+
+    public BindingListSheetParseResponse parseTemplate(Building building, Workbook workbook) {
+        List<BindingSheetColumn> columns = getSheetColumnsByBuilding(building);
+        BindingSheetParser parser = new BindingSheetParser(workbook, columns, building);
+        return parser.validate();
+    }
+
+    public void fillError(Workbook workbook, String errorData, Building building) {
+        List<BindingSheetColumn> columns = getSheetColumnsByBuilding(building);
+        BindingSheetErrorApplier processor = new BindingSheetErrorApplier(workbook, columns.size());
+        BindingBatchError bindingBatchError = JsonUtils.fromJSON(errorData, BindingBatchError.class);
+        processor.apply(bindingBatchError);
+    }
+
+    private List<BindingSheetColumn> getSheetColumnsByBuilding(Building building) {
+        return List.of(
+                getToiletNumberColumn(building),
+                getOccupiedStateColumn(),
+                getDeviceStatusColumn(),
+                getNotificationColumn()
+        );
+    }
+
+    private BindingSheetColumn getToiletNumberColumn(Building building) {
+        return BindingSheetColumn.builder()
+                .name(BindingSheetConstants.TOILET_NUMBER_COL_NAME)
+                .key(BindingSheetConstants.TOILET_NUMBER_COL_KEY)
+                .type(BindingSheetColumn.COLUMN_TYPE_ENUM)
+                .minLength(BindingSheetConstants.COLUMN_MIN_LENGTH)
+                .maxLength(BindingSheetConstants.COLUMN_MAX_LENGTH)
+                .additionalWidth(BindingSheetConstants.TOILET_NUMBER_COL_ADDITIONAL_WIDTH)
+                .enums(building.getToiletNumberIdMap())
+                .required(true)
+                .build();
+    }
+
+    private BindingSheetColumn getOccupiedStateColumn() {
+        return BindingSheetColumn.builder()
+                .name(BindingSheetConstants.OCCUPIED_STATE_COL_NAME)
+                .key(BindingSheetConstants.OCCUPIED_STATE_COL_KEY)
+                .type(BindingSheetColumn.COLUMN_TYPE_TEXT)
+                .minLength(BindingSheetConstants.COLUMN_MIN_LENGTH)
+                .maxLength(BindingSheetConstants.COLUMN_MAX_LENGTH)
+                .additionalWidth(BindingSheetConstants.OCCUPIED_STATE_COL_ADDITIONAL_WIDTH)
+                .required(true)
+                .build();
+    }
+
+    private BindingSheetColumn getDeviceStatusColumn() {
+        return BindingSheetColumn.builder()
+                .name(BindingSheetConstants.DEVICE_STATUS_COL_NAME)
+                .key(BindingSheetConstants.DEVICE_STATUS_COL_KEY)
+                .type(BindingSheetColumn.COLUMN_TYPE_TEXT)
+                .minLength(BindingSheetConstants.COLUMN_MIN_LENGTH)
+                .maxLength(BindingSheetConstants.COLUMN_MAX_LENGTH)
+                .additionalWidth(BindingSheetConstants.DEVICE_STATUS_COL_ADDITIONAL_WIDTH)
+                .required(true)
+                .build();
+    }
+
+    private BindingSheetColumn getNotificationColumn() {
+        return BindingSheetColumn.builder()
+                .name(BindingSheetConstants.NOTIFICATION_COL_NAME)
+                .key(BindingSheetConstants.NOTIFICATION_COL_KEY)
+                .type(BindingSheetColumn.COLUMN_TYPE_TEXT)
+                .minLength(BindingSheetConstants.COLUMN_MIN_LENGTH)
+                .maxLength(BindingSheetConstants.COLUMN_MAX_LENGTH)
+                .additionalWidth(BindingSheetConstants.NOTIFICATION_COL_ADDITIONAL_WIDTH)
+                .required(true)
+                .build();
+    }
+}

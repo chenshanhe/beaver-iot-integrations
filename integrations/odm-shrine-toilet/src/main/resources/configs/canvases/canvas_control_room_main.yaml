@@ -1,0 +1,281 @@
+name: Property Management Office
+attributes:
+  widgets_addable: false
+  widgets_deletable: false
+  fullscreen: 8
+  grid_layout_cols: 10
+widgets:
+  - action_canvas_key: canvas.control_room.b102
+    binding_building:
+      building_key: b102
+    data:
+      class: data_card
+      type: buildingToiletCard
+      name: dashboard.plugin_name_building_toilet_card
+      defaultRow: 2
+      defaultCol: 2
+      minRow: 2
+      minCol: 2
+      maxRow: 4
+      maxCol: 2
+      pos:
+        w: 2
+        h: 2
+        x: 0
+        'y': 0
+        i: ''
+        minW: 2
+        maxW: 12
+        minH: 1
+        maxH: 12
+        moved: false
+        static: true
+  - action_canvas_key: canvas.control_room.b103
+    binding_building:
+      building_key: b103
+    data:
+      class: data_card
+      type: buildingToiletCard
+      name: dashboard.plugin_name_building_toilet_card
+      defaultRow: 2
+      defaultCol: 2
+      minRow: 2
+      minCol: 2
+      maxRow: 4
+      maxCol: 2
+      pos:
+        w: 2
+        h: 2
+        x: 2
+        'y': 0
+        i: ''
+        minW: 2
+        maxW: 10
+        minH: 1
+        maxH: 12
+        moved: false
+        static: true
+  - action_canvas_key: canvas.control_room.b104
+    binding_building:
+      building_key: b104
+    data:
+      class: data_card
+      type: buildingToiletCard
+      name: dashboard.plugin_name_building_toilet_card
+      defaultRow: 2
+      defaultCol: 2
+      minRow: 2
+      minCol: 2
+      maxRow: 4
+      maxCol: 2
+      pos:
+        w: 2
+        h: 2
+        x: 4
+        'y': 0
+        i: ''
+        minW: 2
+        maxW: 8
+        minH: 1
+        maxH: 12
+        moved: false
+        static: true
+  - action_canvas_key: canvas.control_room.b105
+    binding_building:
+      building_key: b105
+    data:
+      class: data_card
+      type: buildingToiletCard
+      name: dashboard.plugin_name_building_toilet_card
+      defaultRow: 2
+      defaultCol: 2
+      minRow: 2
+      minCol: 2
+      maxRow: 4
+      maxCol: 2
+      pos:
+        w: 2
+        h: 2
+        x: 6
+        'y': 0
+        i: ''
+        minW: 2
+        maxW: 6
+        minH: 1
+        maxH: 12
+        moved: false
+        static: true
+  - action_canvas_key: canvas.control_room.b106
+    binding_building:
+      building_key: b106
+    data:
+      class: data_card
+      type: buildingToiletCard
+      name: dashboard.plugin_name_building_toilet_card
+      defaultRow: 2
+      defaultCol: 2
+      minRow: 2
+      minCol: 2
+      maxRow: 4
+      maxCol: 2
+      pos:
+        w: 2
+        h: 2
+        x: 8
+        'y': 0
+        i: ''
+        minW: 2
+        maxW: 4
+        minH: 1
+        maxH: 12
+        moved: false
+        static: true
+  - action_canvas_key: canvas.control_room.b109
+    binding_building:
+      building_key: b109
+    data:
+      class: data_card
+      type: buildingToiletCard
+      name: dashboard.plugin_name_building_toilet_card
+      defaultRow: 2
+      defaultCol: 2
+      minRow: 2
+      minCol: 2
+      maxRow: 4
+      maxCol: 2
+      pos:
+        w: 2
+        h: 2
+        x: 0
+        'y': 2
+        i: ''
+        minW: 2
+        maxW: 12
+        minH: 1
+        maxH: 12
+        moved: false
+        static: true
+  - action_canvas_key: canvas.control_room.b110
+    binding_building:
+      building_key: b110
+    data:
+      class: data_card
+      type: buildingToiletCard
+      name: dashboard.plugin_name_building_toilet_card
+      defaultRow: 2
+      defaultCol: 2
+      minRow: 2
+      minCol: 2
+      maxRow: 4
+      maxCol: 2
+      pos:
+        w: 2
+        h: 2
+        x: 2
+        'y': 2
+        i: ''
+        minW: 2
+        maxW: 10
+        minH: 1
+        maxH: 12
+        moved: false
+        static: true
+  - action_canvas_key: canvas.control_room.b111
+    binding_building:
+      building_key: b111
+    data:
+      class: data_card
+      type: buildingToiletCard
+      name: dashboard.plugin_name_building_toilet_card
+      defaultRow: 2
+      defaultCol: 2
+      minRow: 2
+      minCol: 2
+      maxRow: 4
+      maxCol: 2
+      pos:
+        w: 2
+        h: 2
+        x: 4
+        'y': 2
+        i: ''
+        minW: 2
+        maxW: 8
+        minH: 1
+        maxH: 12
+        moved: false
+        static: true
+  - action_canvas_key: canvas.control_room.b112
+    binding_building:
+      building_key: b112
+    data:
+      class: data_card
+      type: buildingToiletCard
+      name: dashboard.plugin_name_building_toilet_card
+      defaultRow: 2
+      defaultCol: 2
+      minRow: 2
+      minCol: 2
+      maxRow: 4
+      maxCol: 2
+      pos:
+        w: 2
+        h: 2
+        x: 6
+        'y': 2
+        i: ''
+        minW: 2
+        maxW: 6
+        minH: 1
+        maxH: 12
+        moved: false
+        static: true
+  - action_canvas_key: canvas.control_room.b113
+    binding_building:
+      building_key: b113
+    data:
+      class: data_card
+      type: buildingToiletCard
+      name: dashboard.plugin_name_building_toilet_card
+      defaultRow: 2
+      defaultCol: 2
+      minRow: 2
+      minCol: 2
+      maxRow: 4
+      maxCol: 2
+      pos:
+        w: 2
+        h: 2
+        x: 8
+        'y': 2
+        i: ''
+        minW: 2
+        maxW: 4
+        minH: 1
+        maxH: 12
+        moved: false
+        static: true
+  - binding_building:
+      all_buildings: true
+    data:
+      class: data_card
+      type: toiletOccupancy
+      name: dashboard.plugin_name_toilet_occupancy
+      defaultRow: 4
+      defaultCol: 10
+      minRow: 4
+      minCol: 10
+      maxRow: 4
+      maxCol: 10
+      pos:
+        w: 10
+        h: 4
+        x: 0
+        'y': 4
+        i: ''
+        minW: 2
+        maxW: 12
+        minH: 1
+        maxH: 12
+        moved: false
+        static: true

@@ -1,0 +1,12 @@
+name: Restroom Usage Status
+description: Restroom Usage Status
+cover_type: DEFAULT_IMAGE
+cover_data: public/default-covers/blue.png
+attributes:
+  editable: true
+  deletable: false
+  order: 2
+canvases:
+  - key: canvas.main_entrance_and_exit.main
+    ref: configs/canvases/canvas_main_entrance_and_exit_main.yaml
+    main: true

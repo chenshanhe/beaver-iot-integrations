@@ -1,0 +1,10 @@
+name: B111
+attributes:
+  widgets_addable: false
+  widgets_deletable: false
+  fullscreen: 8
+widgets:
+  - binding_building:
+      building_key: b111
+      additional_info_keys: toilets
+    ref: configs/widgets/widget_control_room_building_layout_120.yaml

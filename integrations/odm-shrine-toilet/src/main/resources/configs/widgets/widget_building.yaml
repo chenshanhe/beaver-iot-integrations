@@ -1,0 +1,22 @@
+data:
+  class: data_card
+  type: buildingToiletStatusCard
+  name: dashboard.plugin_name_building_toilet_status_card
+  defaultRow: 8
+  defaultCol: 12
+  minRow: 8
+  minCol: 12
+  maxRow: 8
+  maxCol: 12
+  pos:
+    w: 12
+    h: 8
+    x: 0
+    'y': 0
+    i: ''
+    minW: 2
+    maxW: 12
+    minH: 1
+    maxH: 12
+    moved: false
+    static: true

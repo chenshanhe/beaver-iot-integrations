@@ -1,0 +1,10 @@
+name: B104
+attributes:
+  widgets_addable: false
+  widgets_deletable: false
+  fullscreen: 8
+widgets:
+  - binding_building:
+      building_key: b104
+      additional_info_keys: toilets
+    ref: configs/widgets/widget_control_room_building_layout_120_special.yaml

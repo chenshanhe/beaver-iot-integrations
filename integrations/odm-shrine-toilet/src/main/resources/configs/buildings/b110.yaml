@@ -1,0 +1,256 @@
+name: B110
+basic_info:
+  total_toilet_count: 120
+  standard_toilet_count: 112
+  disability_toilet_count: 8
+  building_toilet_type: FEMALE
+  toilets_layout: LAYOUT_120
+toilets:
+  - id: S001
+    number: H115
+  - id: S002
+    number: H116
+  - id: S003
+    number: H117
+  - id: S004
+    number: H118
+  - id: S005
+    number: H119
+  - id: S006
+    number: H120
+  - id: S007
+    number: H001
+  - id: S008
+    number: H002
+  - id: S009
+    number: H003
+  - id: S010
+    number: H004
+  - id: S011
+    number: H005
+  - id: S012
+    number: H006
+  - id: S013
+    number: H113
+  - id: S014
+    number: H112
+  - id: S015
+    number: H111
+  - id: S016
+    number: H110
+  - id: S017
+    number: H109
+  - id: S018
+    number: H108
+  - id: S019
+    number: H107
+  - id: S020
+    number: H106
+  - id: S021
+    number: H015
+  - id: S022
+    number: H014
+  - id: S023
+    number: H013
+  - id: S024
+    number: H012
+  - id: S025
+    number: H011
+  - id: S026
+    number: H010
+  - id: S027
+    number: H009
+  - id: S028
+    number: H008
+  - id: S029
+    number: H098
+  - id: S030
+    number: H099
+  - id: S031
+    number: H100
+  - id: S032
+    number: H101
+  - id: S033
+    number: H102
+  - id: S034
+    number: H103
+  - id: S035
+    number: H104
+  - id: S036
+    number: H105
+  - id: S037
+    number: H016
+  - id: S038
+    number: H017
+  - id: S039
+    number: H018
+  - id: S040
+    number: H019
+  - id: S041
+    number: H020
+  - id: S042
+    number: H021
+  - id: S043
+    number: H022
+  - id: S044
+    number: H023
+  - id: S045
+    number: H096
+  - id: S046
+    number: H095
+  - id: S047
+    number: H094
+  - id: S048
+    number: H093
+  - id: S049
+    number: H092
+  - id: S050
+    number: H091
+  - id: S051
+    number: H030
+  - id: S052
+    number: H029
+  - id: S053
+    number: H028
+  - id: S054
+    number: H027
+  - id: S055
+    number: H026
+  - id: S056
+    number: H025
+  - id: S057
+    number: H085
+  - id: S058
+    number: H086
+  - id: S059
+    number: H087
+  - id: S060
+    number: H088
+  - id: S061
+    number: H089
+  - id: S062
+    number: H090
+  - id: S063
+    number: H031
+  - id: S064
+    number: H032
+  - id: S065
+    number: H033
+  - id: S066
+    number: H034
+  - id: S067
+    number: H035
+  - id: S068
+    number: H036
+  - id: S069
+    number: H083
+  - id: S070
+    number: H082
+  - id: S071
+    number: H081
+  - id: S072
+    number: H080
+  - id: S073
+    number: H079
+  - id: S074
+    number: H078
+  - id: S075
+    number: H077
+  - id: S076
+    number: H076
+  - id: S077
+    number: H045
+  - id: S078
+    number: H044
+  - id: S079
+    number: H043
+  - id: S080
+    number: H042
+  - id: S081
+    number: H041
+  - id: S082
+    number: H040
+  - id: S083
+    number: H039
+  - id: S084
+    number: H038
+  - id: S085
+    number: H068
+  - id: S086
+    number: H069
+  - id: S087
+    number: H070
+  - id: S088
+    number: H071
+  - id: S089
+    number: H072
+  - id: S090
+    number: H073
+  - id: S091
+    number: H074
+  - id: S092
+    number: H075
+  - id: S093
+    number: H046
+  - id: S094
+    number: H047
+  - id: S095
+    number: H048
+  - id: S096
+    number: H049
+  - id: S097
+    number: H050
+  - id: S098
+    number: H051
+  - id: S099
+    number: H052
+  - id: S100
+    number: H053
+  - id: S101
+    number: H066
+  - id: S102
+    number: H065
+  - id: S103
+    number: H064
+  - id: S104
+    number: H063
+  - id: S105
+    number: H062
+  - id: S106
+    number: H061
+  - id: S107
+    number: H060
+  - id: S108
+    number: H059
+  - id: S109
+    number: H058
+  - id: S110
+    number: H057
+  - id: S111
+    number: H056
+  - id: S112
+    number: H055
+  - id: D1
+    number: H114
+    type: DISABILITY
+  - id: D2
+    number: H007
+    type: DISABILITY
+  - id: D3
+    number: H097
+    type: DISABILITY
+  - id: D4
+    number: H024
+    type: DISABILITY
+  - id: D5
+    number: H084
+    type: DISABILITY
+  - id: D6
+    number: H037
+    type: DISABILITY
+  - id: D7
+    number: H067
+    type: DISABILITY
+  - id: D8
+    number: H054
+    type: DISABILITY

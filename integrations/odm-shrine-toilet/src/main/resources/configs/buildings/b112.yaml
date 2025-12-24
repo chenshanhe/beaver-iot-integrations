@@ -1,0 +1,288 @@
+name: B112
+basic_info:
+  total_toilet_count: 136
+  standard_toilet_count: 128
+  disability_toilet_count: 8
+  building_toilet_type: MALE
+  toilets_layout: LAYOUT_136
+toilets:
+  - id: S001
+    number: J053
+  - id: S002
+    number: J054
+  - id: S003
+    number: J063
+  - id: S004
+    number: J064
+  - id: S005
+    number: J073
+  - id: S006
+    number: J074
+  - id: S007
+    number: J083
+  - id: S008
+    number: J084
+  - id: S009
+    number: J052
+  - id: S010
+    number: J055
+  - id: S011
+    number: J062
+  - id: S012
+    number: J065
+  - id: S013
+    number: J072
+  - id: S014
+    number: J075
+  - id: S015
+    number: J082
+  - id: S016
+    number: J085
+  - id: S017
+    number: J051
+  - id: S018
+    number: J056
+  - id: S019
+    number: J061
+  - id: S020
+    number: J066
+  - id: S021
+    number: J071
+  - id: S022
+    number: J076
+  - id: S023
+    number: J081
+  - id: S024
+    number: J086
+  - id: S025
+    number: J050
+  - id: S026
+    number: J057
+  - id: S027
+    number: J060
+  - id: S028
+    number: J067
+  - id: S029
+    number: J070
+  - id: S030
+    number: J077
+  - id: S031
+    number: J080
+  - id: S032
+    number: J087
+  - id: S033
+    number: J049
+  - id: S034
+    number: J058
+  - id: S035
+    number: J059
+  - id: S036
+    number: J068
+  - id: S037
+    number: J069
+  - id: S038
+    number: J078
+  - id: S039
+    number: J079
+  - id: S040
+    number: J088
+  - id: S041
+    number: J048
+  - id: S042
+    number: J041
+  - id: S043
+    number: J040
+  - id: S044
+    number: J033
+  - id: S045
+    number: J104
+  - id: S046
+    number: J097
+  - id: S047
+    number: J096
+  - id: S048
+    number: J089
+  - id: S049
+    number: J047
+  - id: S050
+    number: J042
+  - id: S051
+    number: J039
+  - id: S052
+    number: J034
+  - id: S053
+    number: J103
+  - id: S054
+    number: J098
+  - id: S055
+    number: J095
+  - id: S056
+    number: J090
+  - id: S057
+    number: J046
+  - id: S058
+    number: J045
+  - id: S059
+    number: J044
+  - id: S060
+    number: J043
+  - id: S061
+    number: J038
+  - id: S062
+    number: J037
+  - id: S063
+    number: J036
+  - id: S064
+    number: J035
+  - id: S065
+    number: J102
+  - id: S066
+    number: J101
+  - id: S067
+    number: J100
+  - id: S068
+    number: J099
+  - id: S069
+    number: J094
+  - id: S070
+    number: J093
+  - id: S071
+    number: J092
+  - id: S072
+    number: J091
+  - id: S073
+    number: J024
+  - id: S074
+    number: J025
+  - id: S075
+    number: J026
+  - id: S076
+    number: J027
+  - id: S077
+    number: J028
+  - id: S078
+    number: J029
+  - id: S079
+    number: J030
+  - id: S080
+    number: J031
+  - id: S081
+    number: J106
+  - id: S082
+    number: J107
+  - id: S083
+    number: J108
+  - id: S084
+    number: J109
+  - id: S085
+    number: J112
+  - id: S086
+    number: J113
+  - id: S087
+    number: J114
+  - id: S088
+    number: J115
+  - id: S089
+    number: J023
+  - id: S090
+    number: J014
+  - id: S091
+    number: J010
+  - id: S092
+    number: J001
+  - id: S093
+    number: J136
+  - id: S094
+    number: J127
+  - id: S095
+    number: J126
+  - id: S096
+    number: J117
+  - id: S097
+    number: J022
+  - id: S098
+    number: J015
+  - id: S099
+    number: J009
+  - id: S100
+    number: J002
+  - id: S101
+    number: J135
+  - id: S102
+    number: J128
+  - id: S103
+    number: J125
+  - id: S104
+    number: J118
+  - id: S105
+    number: J021
+  - id: S106
+    number: J016
+  - id: S107
+    number: J008
+  - id: S108
+    number: J003
+  - id: S109
+    number: J134
+  - id: S110
+    number: J129
+  - id: S111
+    number: J124
+  - id: S112
+    number: J119
+  - id: S113
+    number: J020
+  - id: S114
+    number: J017
+  - id: S115
+    number: J007
+  - id: S116
+    number: J004
+  - id: S117
+    number: J133
+  - id: S118
+    number: J130
+  - id: S119
+    number: J123
+  - id: S120
+    number: J120
+  - id: S121
+    number: J019
+  - id: S122
+    number: J018
+  - id: S123
+    number: J006
+  - id: S124
+    number: J005
+  - id: S125
+    number: J132
+  - id: S126
+    number: J131
+  - id: S127
+    number: J122
+  - id: S128
+    number: J121
+  - id: D1
+    number: J013
+    type: DISABILITY
+  - id: D2
+    number: J012
+    type: DISABILITY
+  - id: D3
+    number: J011
+    type: DISABILITY
+  - id: D4
+    number: J032
+    type: DISABILITY
+  - id: D5
+    number: J105
+    type: DISABILITY
+  - id: D6
+    number: J110
+    type: DISABILITY
+  - id: D7
+    number: J111
+    type: DISABILITY
+  - id: D8
+    number: J116
+    type: DISABILITY
