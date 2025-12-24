@@ -41,14 +41,17 @@ designData:
           expression:
             language: js
             expression: |
-              const onlineKeyList =
-                  Object.keys(body)
-                      .filter(key => body[key] === 'ONLINE')
-                      .map(key => key.replace(/\.@status$/, '').replace(/_device_status$/, '')) || [];
+              const onlineKeyList = Object.keys(body).reduce((acc, key) => {
+                if (body[key] === 'ONLINE') {
+                  const processedKey = key.replace(/(\.@status|_device_status)$/, '');
+                  acc.push(processedKey);
+                }
+                return acc;
+              }, []) || [];
 
               return {
-                  statusMap: body,
-                  onlineKeyList,
+                statusMap: body,
+                onlineKeyList,
               };
           payload:
             - name: statusMap
@@ -99,17 +102,29 @@ designData:
             language: js
             expression: |
               const OCCUPIED_VALUE = true;
-              const VACANT_VALUE = false
-              
+              const VACANT_VALUE = false;
+
               if (!onlineKeyList) {
                 onlineKeyList = [];
               }
-              const filteredBody = Object.fromEntries(
-                Object.entries(body).filter(([key]) => onlineKeyList.some(prefix => key.startsWith(prefix))),
+
+              const escapedPrefixes = onlineKeyList.map(prefix => 
+                prefix.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
               );
-              
+
+              const prefixMatchRegex = escapedPrefixes.length 
+                ? new RegExp(`^(${escapedPrefixes.join('|')})`) 
+                : /^$/;
+
+              const filteredBody = Object.fromEntries(
+                Object.entries(body).filter(([key]) => prefixMatchRegex.test(key))
+              );
+
+              const standCount = Object.keys(filteredBody).length;
+
               let occupiedCount = Object.values(filteredBody).filter(v => v === OCCUPIED_VALUE).length;
               let vacantCount = Object.values(filteredBody).filter(v => v === VACANT_VALUE).length;
+
               return {
                 standVacantCount: vacantCount || 0,
                 standAllCount: Number(standCount),
@@ -146,8 +161,16 @@ designData:
                   onlineKeyList = [];
               }
 
+              const escapedPrefixes = onlineKeyList.map(prefix => 
+                prefix.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+              );
+
+              const prefixMatchRegex = escapedPrefixes.length 
+                ? new RegExp(`^(${escapedPrefixes.join('|')})`) 
+                : /^$/;
+
               const filteredBody = Object.fromEntries(
-                  Object.entries(body).filter(([key]) => onlineKeyList.some(prefix => key.startsWith(prefix))),
+                Object.entries(body).filter(([key]) => prefixMatchRegex.test(key))
               );
 
               let occupiedCount = Object.values(filteredBody).filter(v => v === OCCUPIED_VALUE).length;

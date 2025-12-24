@@ -41,13 +41,16 @@ designData:
           expression:
             language: js
             expression: |
-              const onlineKeyList =
-                  Object.keys(body)
-                      .filter(key => body[key] === 'ONLINE')
-                      .map(key => key.replace(/\.@status$/, '').replace(/_device_status$/, '')) || [];
+              const onlineKeyList = Object.keys(body).reduce((acc, key) => {
+                if (body[key] === 'ONLINE') {
+                  const processedKey = key.replace(/(\.@status|_device_status)$/, '');
+                  acc.push(processedKey);
+                }
+                return acc;
+              }, []) || [];
 
               return {
-                  onlineKeyList,
+                onlineKeyList,
               };
           payload:
             - identify: param_obsiqiuy
