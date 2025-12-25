@@ -16,8 +16,10 @@ import com.milesight.beaveriot.context.integration.model.dto.CanvasWidgetDTO;
 import com.milesight.beaveriot.context.integration.model.request.CanvasUpdateRequest;
 import com.milesight.beaveriot.context.integration.model.request.DashboardInfoRequest;
 import com.milesight.beaveriot.context.integration.model.response.CreateDashboardResponse;
+import com.milesight.beaveriot.context.integration.proxy.MapExchangePayloadProxy;
 import com.milesight.beaveriot.context.integration.wrapper.AnnotatedEntityWrapper;
 import com.milesight.beaveriot.context.model.EntityTag;
+import com.milesight.beaveriot.context.security.TenantContext;
 import com.milesight.beaveriot.context.support.SpringContext;
 import com.milesight.beaveriot.integrations.odmshrinetoilet.constant.*;
 import com.milesight.beaveriot.integrations.odmshrinetoilet.entity.OdmShrineToiletIntegrationEntities;
@@ -26,6 +28,10 @@ import com.milesight.beaveriot.integrations.odmshrinetoilet.model.*;
 import com.milesight.beaveriot.integrations.odmshrinetoilet.support.DataCenter;
 import com.milesight.beaveriot.integrations.odmshrinetoilet.support.ResourceLoader;
 import com.milesight.beaveriot.integrations.odmshrinetoilet.utils.WorkflowExpressionUtils;
+import com.milesight.beaveriot.scheduler.core.Scheduler;
+import com.milesight.beaveriot.scheduler.core.model.ScheduleRule;
+import com.milesight.beaveriot.scheduler.core.model.ScheduleSettings;
+import com.milesight.beaveriot.scheduler.core.model.ScheduleType;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -48,6 +54,7 @@ public class OdmShrineToiletService {
     private static final String WORKFLOW_GLOBAL_PROPORTION_STATISTICS = "global_proportion_statistics";
     private static final String WORKFLOW_DISABILITY_TOILET_STATUS_HANDLER = "disability_toilet_status_handler";
     private static final String WORKFLOW_DISABILITY_TOILET_STATUS_GETTER = "disability_toilet_status_getter";
+    private static final Long ENTITY_REFLASH_TASK_DEFAULT_PERIOD_SECOND = 60L * 60L * 10L;
 
     private final DashboardServiceProvider dashboardServiceProvider;
     private final CanvasServiceProvider canvasServiceProvider;
@@ -55,19 +62,24 @@ public class OdmShrineToiletService {
     private final EntityTagServiceProvider entityTagServiceProvider;
     private final EntityServiceProvider entityServiceProvider;
     private final WorkFlowServiceProvider workFlowServiceProvider;
+    private final EntityValueServiceProvider entityValueServiceProvider;
+    private final Scheduler scheduler;
 
-    public OdmShrineToiletService(DashboardServiceProvider dashboardServiceProvider, CanvasServiceProvider canvasServiceProvider, DeviceGroupServiceProvider deviceGroupServiceProvider, EntityTagServiceProvider entityTagServiceProvider, EntityServiceProvider entityServiceProvider, WorkFlowServiceProvider workFlowServiceProvider) {
+    public OdmShrineToiletService(DashboardServiceProvider dashboardServiceProvider, CanvasServiceProvider canvasServiceProvider, DeviceGroupServiceProvider deviceGroupServiceProvider, EntityTagServiceProvider entityTagServiceProvider, EntityServiceProvider entityServiceProvider, WorkFlowServiceProvider workFlowServiceProvider, EntityValueServiceProvider entityValueServiceProvider, Scheduler scheduler) {
         this.dashboardServiceProvider = dashboardServiceProvider;
         this.canvasServiceProvider = canvasServiceProvider;
         this.deviceGroupServiceProvider = deviceGroupServiceProvider;
         this.entityTagServiceProvider = entityTagServiceProvider;
         this.entityServiceProvider = entityServiceProvider;
         this.workFlowServiceProvider = workFlowServiceProvider;
+        this.entityValueServiceProvider = entityValueServiceProvider;
+        this.scheduler = scheduler;
     }
 
     public void initPresetResources() {
         initPresetDashboards(DataCenter.getConfigIndex());
         initPresetWorkflowResources();
+        startScheduleTask();
     }
 
     public void initPresetWorkflowResources() {
@@ -527,7 +539,7 @@ public class OdmShrineToiletService {
                 ));
         Map<String, Object> expressionMap = new HashMap<>();
 
-        List<String> statusTagIdList = presetEntityTagMap.entrySet().stream().filter(e -> e.getKey().endsWith(EntityTagConstant.IDENTIFIER_STATUS)).map(e->e.getValue().toString()).toList();
+        List<String> statusTagIdList = presetEntityTagMap.entrySet().stream().filter(e -> e.getKey().endsWith(EntityTagConstant.IDENTIFIER_STATUS)).map(e -> e.getValue().toString()).toList();
         expressionMap.put(GlobalProportionStatisticsParamsConstant.KET_ALL_DEVICE_STATUS_TAGS, statusTagIdList);
 
         AtomicReference<Long> maleTotal = new AtomicReference<>(0L);
@@ -730,6 +742,31 @@ public class OdmShrineToiletService {
             });
         });
 
+    }
+
+    public void startScheduleTask() {
+        String tenantId = TenantContext.getTenantId();
+        ScheduleRule rule = new ScheduleRule();
+        rule.setPeriodSecond(ENTITY_REFLASH_TASK_DEFAULT_PERIOD_SECOND);
+        ScheduleSettings settings = new ScheduleSettings();
+        settings.setScheduleType(ScheduleType.FIXED_RATE);
+        settings.setScheduleRule(rule);
+        scheduler.schedule("entity-reflash-task", settings, task -> {
+            TenantContext.setTenantId(tenantId);
+            self().entityReflashTask();
+        });
+
+    }
+
+    public void entityReflashTask() {
+        Map<String, Long> entityPresetMap = getPresetMap(OdmShrineToiletIntegrationEntities::getPresetCustomEntity);
+        List<String> entityKeyList = entityPresetMap.keySet().stream().filter(s -> s.endsWith(EntityNameConstant.IDENTIFIER_STAND_VACANT_COUNT)
+                || s.endsWith(EntityNameConstant.IDENTIFIER_STAND_OCCUPIED_COUNT)
+        ).map(k -> MessageFormat.format(EntityNameConstant.KEY_FORMAT_ENTITY, k)).toList();
+
+        Map<String, Object> entityValueList = entityValueServiceProvider.findValuesByKeys(entityKeyList);
+        ExchangePayload exchangePayload = new MapExchangePayloadProxy<>(entityValueList, ExchangePayload.class).proxy();
+        entityValueServiceProvider.saveValuesAndPublishAsync(exchangePayload);
     }
 
     private static Map<String, Map<String, Long>> groupByKeyPrefix(
