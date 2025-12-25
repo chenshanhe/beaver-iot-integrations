@@ -54,7 +54,7 @@ public class OdmShrineToiletService {
     private static final String WORKFLOW_GLOBAL_PROPORTION_STATISTICS = "global_proportion_statistics";
     private static final String WORKFLOW_DISABILITY_TOILET_STATUS_HANDLER = "disability_toilet_status_handler";
     private static final String WORKFLOW_DISABILITY_TOILET_STATUS_GETTER = "disability_toilet_status_getter";
-    private static final Long ENTITY_REFLASH_TASK_DEFAULT_PERIOD_SECOND = 60L * 60L * 10L;
+    private static final Long ENTITY_REFRESH_TASK_DEFAULT_PERIOD_SECOND = 60L * 60L * 10L;
 
     private final DashboardServiceProvider dashboardServiceProvider;
     private final CanvasServiceProvider canvasServiceProvider;
@@ -747,18 +747,18 @@ public class OdmShrineToiletService {
     public void startScheduleTask() {
         String tenantId = TenantContext.getTenantId();
         ScheduleRule rule = new ScheduleRule();
-        rule.setPeriodSecond(ENTITY_REFLASH_TASK_DEFAULT_PERIOD_SECOND);
+        rule.setPeriodSecond(ENTITY_REFRESH_TASK_DEFAULT_PERIOD_SECOND);
         ScheduleSettings settings = new ScheduleSettings();
         settings.setScheduleType(ScheduleType.FIXED_RATE);
         settings.setScheduleRule(rule);
-        scheduler.schedule("entity-reflash-task", settings, task -> {
+        scheduler.schedule("entity-refresh-task", settings, task -> {
             TenantContext.setTenantId(tenantId);
-            self().entityReflashTask();
+            self().entityRefreshTask();
         });
 
     }
 
-    public void entityReflashTask() {
+    public void entityRefreshTask() {
         Map<String, Long> entityPresetMap = getPresetMap(OdmShrineToiletIntegrationEntities::getPresetCustomEntity);
         List<String> entityKeyList = entityPresetMap.keySet().stream().filter(s -> s.endsWith(EntityNameConstant.IDENTIFIER_STAND_VACANT_COUNT)
                 || s.endsWith(EntityNameConstant.IDENTIFIER_STAND_OCCUPIED_COUNT)
