@@ -147,7 +147,7 @@ designData:
                   - id: subcondition_zgbtvdgh
                     expressionValue:
                       key: "#{properties.node_bvnmauul['param_iprcthnf']}"
-                      value: "false"
+                      value: "true"
                       operator: EQ
             otherwise:
               id: condition_mofnrbjs
