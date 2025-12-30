@@ -274,7 +274,11 @@ public class OdmShrineToiletService {
     public void initPresetDeviceGroups() {
         Map<String, Building> buildingMap = DataCenter.getBuildingMap();
         Map<String, Long> presetMap = getPresetMap(OdmShrineToiletIntegrationEntities::getPresetDeviceGroupMap);
-        buildingMap.values().forEach((b -> {
+
+        Map<String, Building> treeMap = new TreeMap<>(Comparator.reverseOrder());
+        treeMap.putAll(buildingMap);
+
+        treeMap.values().forEach((b -> {
             String deviceGroupName = b.getName();
             createDeviceGroup(presetMap, deviceGroupName);
         }));
