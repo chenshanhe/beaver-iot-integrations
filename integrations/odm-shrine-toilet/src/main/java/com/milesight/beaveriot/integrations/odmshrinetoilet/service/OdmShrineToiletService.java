@@ -3,6 +3,8 @@ package com.milesight.beaveriot.integrations.odmshrinetoilet.service;
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.milesight.beaveriot.base.annotations.SFunction;
 import com.milesight.beaveriot.base.annotations.shedlock.DistributedLock;
+import com.milesight.beaveriot.base.enums.ErrorCode;
+import com.milesight.beaveriot.base.exception.ServiceException;
 import com.milesight.beaveriot.base.utils.JsonUtils;
 import com.milesight.beaveriot.base.utils.StringUtils;
 import com.milesight.beaveriot.context.api.*;
@@ -21,12 +23,17 @@ import com.milesight.beaveriot.context.integration.wrapper.AnnotatedEntityWrappe
 import com.milesight.beaveriot.context.model.EntityTag;
 import com.milesight.beaveriot.context.security.TenantContext;
 import com.milesight.beaveriot.context.support.SpringContext;
+import com.milesight.beaveriot.eventbus.annotations.EventSubscribe;
+import com.milesight.beaveriot.eventbus.api.Event;
+import com.milesight.beaveriot.eventbus.api.EventResponse;
 import com.milesight.beaveriot.integrations.odmshrinetoilet.constant.*;
 import com.milesight.beaveriot.integrations.odmshrinetoilet.entity.OdmShrineToiletIntegrationEntities;
+import com.milesight.beaveriot.integrations.odmshrinetoilet.entity.OdmShrineToiletServiceEntities;
 import com.milesight.beaveriot.integrations.odmshrinetoilet.enums.OccupyStatus;
 import com.milesight.beaveriot.integrations.odmshrinetoilet.model.*;
 import com.milesight.beaveriot.integrations.odmshrinetoilet.support.DataCenter;
 import com.milesight.beaveriot.integrations.odmshrinetoilet.support.ResourceLoader;
+import com.milesight.beaveriot.integrations.odmshrinetoilet.utils.Constants;
 import com.milesight.beaveriot.integrations.odmshrinetoilet.utils.WorkflowExpressionUtils;
 import com.milesight.beaveriot.scheduler.core.Scheduler;
 import com.milesight.beaveriot.scheduler.core.model.ScheduleRule;
@@ -39,6 +46,7 @@ import org.springframework.util.CollectionUtils;
 
 import java.text.MessageFormat;
 import java.util.*;
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.atomic.AtomicReference;
 import java.util.function.Predicate;
 import java.util.stream.Collectors;
@@ -64,6 +72,8 @@ public class OdmShrineToiletService {
     private final WorkFlowServiceProvider workFlowServiceProvider;
     private final EntityValueServiceProvider entityValueServiceProvider;
     private final Scheduler scheduler;
+
+    private final ConcurrentHashMap<String,Long> entityLatestTimestampMap = new ConcurrentHashMap<>();
 
     public OdmShrineToiletService(DashboardServiceProvider dashboardServiceProvider, CanvasServiceProvider canvasServiceProvider, DeviceGroupServiceProvider deviceGroupServiceProvider, EntityTagServiceProvider entityTagServiceProvider, EntityServiceProvider entityServiceProvider, WorkFlowServiceProvider workFlowServiceProvider, EntityValueServiceProvider entityValueServiceProvider, Scheduler scheduler) {
         this.dashboardServiceProvider = dashboardServiceProvider;
@@ -821,5 +831,45 @@ public class OdmShrineToiletService {
         String mapStr = JsonUtils.toJSON(presetDeviceGroupMap);
         AnnotatedEntityWrapper<OdmShrineToiletIntegrationEntities> entitiesWrapper = new AnnotatedEntityWrapper<>();
         entitiesWrapper.saveValue(getter, mapStr).publishSync();
+    }
+
+
+    @SuppressWarnings("unused")
+    @EventSubscribe(payloadKeyExpression = Constants.INTEGRATION_ID + ".integration." + OdmShrineToiletServiceEntities.ASSIGN_ENTITY_IF_LATEST + ".*")
+    public void drawResultImage(Event<OdmShrineToiletServiceEntities.AssignEntityIfLatest> event) {
+        EntityValue entityValue = JsonUtils.fromJSON(event.getPayload().getEntityValueJson(),EntityValue.class);
+        updateIfGreater(event.getPayload().getEntityKey(),event.getPayload().getActionTimestamp(),entityValue);
+    }
+
+    private void updateIfGreater(String key,Long newValue,EntityValue entityValue) {
+        entityLatestTimestampMap.compute(key,(k,oldValue) ->{
+            if(oldValue == null||newValue>oldValue){
+                saveEntityValuesAndPublishAsync(key,entityValue);
+                return newValue;
+            }else{
+                return oldValue;
+            }
+        });
+    }
+
+    public void saveEntityValuesAndPublishAsync(String key, EntityValue entityValue) {
+        Map<String,Object> entityMap = new HashMap<>();
+        EntityValueType valueType = entityValue.getValueType();
+        entityMap.put(key,valueType.convertValue(entityValue.getValue()));
+
+        checkEntityExist(List.of(key));
+        ExchangePayload payload = ExchangePayload.create(entityMap);
+        entityValueServiceProvider.saveValuesAndPublishAsync(payload);
+        System.out.println("写入"+JsonUtils.toJSON(entityValue));
+    }
+
+    public void checkEntityExist(Collection<String> keys) {
+        Set<String> notExist = new HashSet<>(keys);
+        notExist.removeAll(entityServiceProvider.findByKeys(keys).keySet());
+        if (!notExist.isEmpty()) {
+            throw ServiceException
+                    .with(ErrorCode.DATA_NO_FOUND.getErrorCode(), "Entity not exists: " + String.join(", ", notExist))
+                    .build();
+        }
     }
 }

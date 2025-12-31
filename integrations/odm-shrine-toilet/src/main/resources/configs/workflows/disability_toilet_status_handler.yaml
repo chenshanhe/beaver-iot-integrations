@@ -34,6 +34,10 @@ designData:
               name: occupancy_status_key
               type: STRING
               required: true
+            - identify: param_urezpxtq
+              name: timestamp
+              type: LONG
+              required: true
         nodeName: Trigger
       componentName: trigger
     - id: node_bjefffno
@@ -77,28 +81,38 @@ designData:
               id: condition_dswaomph
         nodeName: Online status check
       componentName: choice
-    - id: node_aewnljet
-      type: assigner
+    - id: "node_gteviqtx"
+      type: "service"
+      componentName: "serviceInvocation"
       position:
-        x: 696.7366290590021
+        x: 714.470228836617
         y: 38.60096936051343
       data:
+        nodeName: "Set online"
         parameters:
-          exchangePayload:
-            "#{properties.node_bvnmauul['param_utagdkqx']}": ONLINE
-        nodeName: Online
-      componentName: entityAssigner
-    - id: node_prsdosdc
-      type: assigner
+          serviceInvocationSetting:
+            serviceEntity: "odm-shrine-toilet.integration.assign-entity-if-latest"
+            serviceParams:
+              odm-shrine-toilet.integration.assign-entity-if-latest.action_timestamp: "#{properties.node_bvnmauul['param_urezpxtq']}"
+              odm-shrine-toilet.integration.assign-entity-if-latest.entity_key: "#{properties.node_bvnmauul['param_utagdkqx']}"
+              odm-shrine-toilet.integration.assign-entity-if-latest.entity_value_json: "{\"value\":\"ONLINE\",\"valueType\":\"string\"}"
+          payload: [ ]
+    - id: "node_pafgetou"
+      type: "service"
+      componentName: "serviceInvocation"
       position:
-        x: 696.7366290590021
+        x: 714.470228836617
         y: 224.778037879061
       data:
+        nodeName: "Set offline"
         parameters:
-          exchangePayload:
-            "#{properties.node_bvnmauul['param_utagdkqx']}": OFFLINE
-        nodeName: Offline
-      componentName: entityAssigner
+          serviceInvocationSetting:
+            serviceEntity: "odm-shrine-toilet.integration.assign-entity-if-latest"
+            serviceParams:
+              odm-shrine-toilet.integration.assign-entity-if-latest.action_timestamp: "#{properties.node_bvnmauul['param_eujxcbgg']}"
+              odm-shrine-toilet.integration.assign-entity-if-latest.entity_key: "#{properties.node_bvnmauul['param_utagdkqx']}"
+              odm-shrine-toilet.integration.assign-entity-if-latest.entity_value_json: "{\"value\":\"OFFLINE\",\"valueType\":\"string\"}"
+          payload: [ ]
     - id: node_muqepuof
       type: ifelse
       position:
@@ -153,68 +167,38 @@ designData:
               id: condition_mofnrbjs
         nodeName: Occupancy check
       componentName: choice
-    - id: node_pekpdfeo
-      type: code
-      componentName: code
+    - id: "node_ivbdzeiw"
+      type: "service"
+      componentName: "serviceInvocation"
       position:
         x: 1697.8789074652045
-        y: 100.88573529552488
+        y: 101.70495433570605
       data:
-        nodeName: return false
+        nodeName: "Set vacant"
         parameters:
-          inputArguments:
-            arg1: "1"
-          expression:
-            language: js
-            expression: |
-              return {
-                result: false
-              };
-          payload:
-            - name: result
-              type: BOOLEAN
-    - id: node_jsiuxplq
-      type: code
-      componentName: code
+          serviceInvocationSetting:
+            serviceEntity: "odm-shrine-toilet.integration.assign-entity-if-latest"
+            serviceParams:
+              odm-shrine-toilet.integration.assign-entity-if-latest.action_timestamp: "#{properties.node_bvnmauul['param_urezpxtq']}"
+              odm-shrine-toilet.integration.assign-entity-if-latest.entity_key: "#{properties.node_bvnmauul['param_eujxcbgg']}"
+              odm-shrine-toilet.integration.assign-entity-if-latest.entity_value_json: "{\"value\":\"false\",\"valueType\":\"boolean\"}"
+          payload: [ ]
+    - id: "node_fhhgtzpi"
+      type: "service"
+      componentName: "serviceInvocation"
       position:
         x: 1697.8789074652045
         y: 193.47827364785456
       data:
-        nodeName: return true
+        nodeName: "Set occupancy"
         parameters:
-          inputArguments:
-            arg1: "1"
-          expression:
-            language: js
-            expression: |
-              return {
-                result: true,
-              };
-          payload:
-            - name: result
-              type: BOOLEAN
-    - id: node_ubtredsn
-      type: assigner
-      position:
-        x: 1971.543079965596
-        y: 100.88573529552488
-      data:
-        parameters:
-          exchangePayload:
-            "#{properties.node_bvnmauul['param_eujxcbgg']}": "#{properties.node_pekpdfeo['result']}"
-        nodeName: Vacant
-      componentName: entityAssigner
-    - id: node_jbiopeex
-      type: assigner
-      position:
-        x: 1971.543079965596
-        y: 193.47827364785456
-      data:
-        parameters:
-          exchangePayload:
-            "#{properties.node_bvnmauul['param_eujxcbgg']}": "#{properties.node_jsiuxplq['result']}"
-        nodeName: Occupancy
-      componentName: entityAssigner
+          serviceInvocationSetting:
+            serviceEntity: "odm-shrine-toilet.integration.assign-entity-if-latest"
+            serviceParams:
+              odm-shrine-toilet.integration.assign-entity-if-latest.entity_value_json: "{\"value\":\"true\",\"valueType\":\"boolean\"}"
+              odm-shrine-toilet.integration.assign-entity-if-latest.entity_key: "#{properties.node_bvnmauul['param_eujxcbgg']}"
+              odm-shrine-toilet.integration.assign-entity-if-latest.action_timestamp: "#{properties.node_bvnmauul['param_urezpxtq']}"
+          payload: [ ]
   edges:
     - source: node_muqepuof
       sourceHandle: condition_gnjkglxv
@@ -222,51 +206,39 @@ designData:
       id: edge_xwuzeruy
       type: addable
       data: { }
-    - id: edge_ofwqyzud
-      type: addable
-      source: node_bjefffno
-      target: node_aewnljet
-      sourceHandle: condition_nrjgsvks
-      data: { }
-    - source: node_bjefffno
-      sourceHandle: condition_dswaomph
-      target: node_prsdosdc
-      id: edge_ydsspfed
-      type: addable
-      data: { }
-    - source: node_aewnljet
-      target: node_muqepuof
-      id: edge_okvlyvhr
-      type: addable
-      data: { }
     - source: node_bvnmauul
       target: node_bjefffno
       id: edge_gxwzchmy
       type: addable
       data: { }
-    - id: edge_lnpcgyia
+    - id: edge_gywrmkel
+      type: addable
+      source: node_bjefffno
+      target: node_gteviqtx
+      sourceHandle: condition_nrjgsvks
+      data: { }
+    - source: node_gteviqtx
+      sourceHandle: null
+      target: node_muqepuof
+      targetHandle: null
+      id: edge_carwwxpq
+      type: addable
+      data: { }
+    - id: edge_xmqbxegk
+      type: addable
+      source: node_bjefffno
+      target: node_pafgetou
+      sourceHandle: condition_dswaomph
+      data: { }
+    - id: edge_vhrlbldz
       type: addable
       source: node_ywqctkyz
-      target: node_pekpdfeo
+      target: node_ivbdzeiw
       sourceHandle: condition_rfklrigl
       data: { }
-    - source: node_pekpdfeo
-      sourceHandle: null
-      target: node_ubtredsn
-      targetHandle: null
-      id: edge_voutxowg
-      type: addable
-      data: { }
-    - id: edge_ojuorfoi
+    - id: edge_qjanyzrh
       type: addable
       source: node_ywqctkyz
-      target: node_jsiuxplq
+      target: node_fhhgtzpi
       sourceHandle: condition_mofnrbjs
-      data: { }
-    - source: node_jsiuxplq
-      sourceHandle: null
-      target: node_jbiopeex
-      targetHandle: null
-      id: edge_sknyxzyl
-      type: addable
       data: { }
