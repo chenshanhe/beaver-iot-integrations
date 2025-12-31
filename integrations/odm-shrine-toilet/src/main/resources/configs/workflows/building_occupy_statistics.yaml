@@ -108,22 +108,18 @@ designData:
                 onlineKeyList = [];
               }
 
-              const escapedPrefixes = onlineKeyList.map(prefix => 
-                prefix.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
-              );
+              const onlineKeySet = new Set(onlineKeyList);
+              
+              const onlineDevices = Object.keys(body).reduce((obj, key) => {
+                const prefix = key.replace(/(\.occupancy|_occupy_status)$/, '');
+                if (onlineKeySet.has(prefix)) {
+                  obj[key] = body[key];
+                }
+                return obj;
+              }, {});
 
-              const prefixMatchRegex = escapedPrefixes.length 
-                ? new RegExp(`^(${escapedPrefixes.join('|')})`) 
-                : /^$/;
-
-              const filteredBody = Object.fromEntries(
-                Object.entries(body).filter(([key]) => prefixMatchRegex.test(key))
-              );
-
-              const standCount = Object.keys(filteredBody).length;
-
-              let occupiedCount = Object.values(filteredBody).filter(v => v === OCCUPIED_VALUE).length;
-              let vacantCount = Object.values(filteredBody).filter(v => v === VACANT_VALUE).length;
+              let occupiedCount = Object.values(onlineDevices).filter(v => v === OCCUPIED_VALUE).length;
+              let vacantCount = Object.values(onlineDevices).filter(v => v === VACANT_VALUE).length;
 
               return {
                 standVacantCount: vacantCount || 0,
@@ -161,20 +157,18 @@ designData:
                   onlineKeyList = [];
               }
 
-              const escapedPrefixes = onlineKeyList.map(prefix => 
-                prefix.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
-              );
-
-              const prefixMatchRegex = escapedPrefixes.length 
-                ? new RegExp(`^(${escapedPrefixes.join('|')})`) 
-                : /^$/;
-
-              const filteredBody = Object.fromEntries(
-                Object.entries(body).filter(([key]) => prefixMatchRegex.test(key))
-              );
-
-              let occupiedCount = Object.values(filteredBody).filter(v => v === OCCUPIED_VALUE).length;
-              let vacantCount = Object.values(filteredBody).filter(v => v === VACANT_VALUE).length;
+              const onlineKeySet = new Set(onlineKeyList);
+              
+              const onlineDevices = Object.keys(body).reduce((obj, key) => {
+                const prefix = key.replace(/(\.occupancy|_occupy_status)$/, '');
+                if (onlineKeySet.has(prefix)) {
+                  obj[key] = body[key];
+                }
+                return obj;
+              }, {});
+              
+              let occupiedCount = Object.values(onlineDevices).filter(v => v === OCCUPIED_VALUE).length;
+              let vacantCount = Object.values(onlineDevices).filter(v => v === VACANT_VALUE).length;
 
               return {
                   disabilityVacantCount: vacantCount || 0,

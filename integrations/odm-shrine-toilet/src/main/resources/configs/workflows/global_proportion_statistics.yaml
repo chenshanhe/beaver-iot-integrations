@@ -113,12 +113,16 @@ designData:
               if (!onlineKeyList) {
                   onlineKeyList = [];
               }
-              const filteredBody = Object.fromEntries(
-                  Object.entries(body).filter(([key]) => onlineKeyList.some(prefix => key.startsWith(prefix))),
-              );
-
-              let count = Object.values(filteredBody).filter(v => v === VALUE).length;
-
+              
+              const onlineKeySet = new Set(onlineKeyList);
+              
+              const count = Object.entries(body)
+                .filter(([key, value]) => value === VALUE)
+                .filter(([key]) => {
+                  const prefix = key.replace(/(\.occupancy|_occupy_status)$/, '');
+                  return onlineKeySet.has(prefix);
+                }).length;
+              
               let percentage = Math.round((count / Number(total)) * 100);
               return {
                   men_percentage: percentage,
@@ -145,12 +149,16 @@ designData:
               if (!onlineKeyList) {
                   onlineKeyList = [];
               }
-              const filteredBody = Object.fromEntries(
-                  Object.entries(body).filter(([key]) => onlineKeyList.some(prefix => key.startsWith(prefix))),
-              );
 
-              let count = Object.values(filteredBody).filter(v => v === VALUE).length;
-
+              const onlineKeySet = new Set(onlineKeyList);
+              
+              const count = Object.entries(body)
+                .filter(([key, value]) => value === VALUE)
+                .filter(([key]) => {
+                  const prefix = key.replace(/(\.occupancy|_occupy_status)$/, '');
+                  return onlineKeySet.has(prefix);
+                }).length;
+              
               let percentage = Math.round((count / Number(total)) * 100);
               return {
                   women_percentage: percentage,
@@ -177,12 +185,16 @@ designData:
               if (!onlineKeyList) {
                   onlineKeyList = [];
               }
-              const filteredBody = Object.fromEntries(
-                  Object.entries(body).filter(([key]) => onlineKeyList.some(prefix => key.startsWith(prefix))),
-              );
-
-              let count = Object.values(filteredBody).filter(v => v === VALUE).length;
-
+              
+              const onlineKeySet = new Set(onlineKeyList);
+  
+              const count = Object.entries(body)
+                .filter(([key, value]) => value === VALUE)
+                .filter(([key]) => {
+                  const prefix = key.replace(/(\.occupancy|_occupy_status)$/, '');
+                  return onlineKeySet.has(prefix);
+                }).length;
+              
               let percentage = Math.round((count / Number(total)) * 100);
               return {
                   disability_percentage: percentage,
