@@ -95,7 +95,7 @@ designData:
             serviceParams:
               odm-shrine-toilet.integration.assign-entity-if-latest.action_timestamp: "#{properties.node_bvnmauul['param_urezpxtq']}"
               odm-shrine-toilet.integration.assign-entity-if-latest.entity_key: "#{properties.node_bvnmauul['param_utagdkqx']}"
-              odm-shrine-toilet.integration.assign-entity-if-latest.entity_value_json: "{\"value\":\"ONLINE\",\"valueType\":\"string\"}"
+              odm-shrine-toilet.integration.assign-entity-if-latest.entity_value_json: "{\"value\":\"ONLINE\",\"value_type\":\"string\"}"
           payload: [ ]
     - id: "node_pafgetou"
       type: "service"
@@ -111,7 +111,7 @@ designData:
             serviceParams:
               odm-shrine-toilet.integration.assign-entity-if-latest.action_timestamp: "#{properties.node_bvnmauul['param_eujxcbgg']}"
               odm-shrine-toilet.integration.assign-entity-if-latest.entity_key: "#{properties.node_bvnmauul['param_utagdkqx']}"
-              odm-shrine-toilet.integration.assign-entity-if-latest.entity_value_json: "{\"value\":\"OFFLINE\",\"valueType\":\"string\"}"
+              odm-shrine-toilet.integration.assign-entity-if-latest.entity_value_json: "{\"value\":\"OFFLINE\",\"value_type\":\"string\"}"
           payload: [ ]
     - id: node_muqepuof
       type: ifelse
@@ -181,7 +181,7 @@ designData:
             serviceParams:
               odm-shrine-toilet.integration.assign-entity-if-latest.action_timestamp: "#{properties.node_bvnmauul['param_urezpxtq']}"
               odm-shrine-toilet.integration.assign-entity-if-latest.entity_key: "#{properties.node_bvnmauul['param_eujxcbgg']}"
-              odm-shrine-toilet.integration.assign-entity-if-latest.entity_value_json: "{\"value\":\"false\",\"valueType\":\"boolean\"}"
+              odm-shrine-toilet.integration.assign-entity-if-latest.entity_value_json: "{\"value\":\"false\",\"value_type\":\"boolean\"}"
           payload: [ ]
     - id: "node_fhhgtzpi"
       type: "service"
@@ -195,7 +195,7 @@ designData:
           serviceInvocationSetting:
             serviceEntity: "odm-shrine-toilet.integration.assign-entity-if-latest"
             serviceParams:
-              odm-shrine-toilet.integration.assign-entity-if-latest.entity_value_json: "{\"value\":\"true\",\"valueType\":\"boolean\"}"
+              odm-shrine-toilet.integration.assign-entity-if-latest.entity_value_json: "{\"value\":\"true\",\"value_type\":\"boolean\"}"
               odm-shrine-toilet.integration.assign-entity-if-latest.entity_key: "#{properties.node_bvnmauul['param_eujxcbgg']}"
               odm-shrine-toilet.integration.assign-entity-if-latest.action_timestamp: "#{properties.node_bvnmauul['param_urezpxtq']}"
           payload: [ ]

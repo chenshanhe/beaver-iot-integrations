@@ -836,9 +836,9 @@ public class OdmShrineToiletService {
 
     @SuppressWarnings("unused")
     @EventSubscribe(payloadKeyExpression = Constants.INTEGRATION_ID + ".integration." + OdmShrineToiletServiceEntities.ASSIGN_ENTITY_IF_LATEST + ".*")
-    public void drawResultImage(Event<OdmShrineToiletServiceEntities.AssignEntityIfLatest> event) {
-        EntityValue entityValue = JsonUtils.fromJSON(event.getPayload().getEntityValueJson(),EntityValue.class);
-        updateIfGreater(event.getPayload().getEntityKey(),event.getPayload().getActionTimestamp(),entityValue);
+    public void assignEntityIfLatest(Event<OdmShrineToiletServiceEntities.AssignEntityIfLatest> event) {
+        EntityValue entityValue = JsonUtils.fromJSON(event.getPayload().getEntityValueJson(), EntityValue.class);
+        updateIfGreater(event.getPayload().getEntityKey(), event.getPayload().getActionTimestamp(), entityValue);
     }
 
     private void updateIfGreater(String key, Long newValue, EntityValue entityValue) {

@@ -12,18 +12,7 @@ import lombok.NoArgsConstructor;
  **/
 
 @Data
-@NoArgsConstructor
-@AllArgsConstructor
 public class EntityValue {
     private Object value;
     private EntityValueType valueType;
-
-    @JsonSetter("valueType")
-    public void setValueType(String valueTypeStr) {
-        if (valueTypeStr == null || valueTypeStr.isEmpty()) {
-            this.valueType = null;
-            return;
-        }
-        this.valueType = EntityValueType.valueOf(valueTypeStr.toUpperCase());
-    }
 }
