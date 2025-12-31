@@ -841,26 +841,25 @@ public class OdmShrineToiletService {
         updateIfGreater(event.getPayload().getEntityKey(),event.getPayload().getActionTimestamp(),entityValue);
     }
 
-    private void updateIfGreater(String key,Long newValue,EntityValue entityValue) {
-        entityLatestTimestampMap.compute(key,(k,oldValue) ->{
-            if(oldValue == null||newValue>oldValue){
-                saveEntityValuesAndPublishAsync(key,entityValue);
+    private void updateIfGreater(String key, Long newValue, EntityValue entityValue) {
+        entityLatestTimestampMap.compute(key, (k, oldValue) -> {
+            if (oldValue == null || newValue > oldValue) {
+                saveEntityValuesAndPublishSync(key, entityValue);
                 return newValue;
-            }else{
+            } else {
                 return oldValue;
             }
         });
     }
 
-    public void saveEntityValuesAndPublishAsync(String key, EntityValue entityValue) {
-        Map<String,Object> entityMap = new HashMap<>();
+    public void saveEntityValuesAndPublishSync(String key, EntityValue entityValue) {
+        Map<String, Object> entityMap = new HashMap<>();
         EntityValueType valueType = entityValue.getValueType();
-        entityMap.put(key,valueType.convertValue(entityValue.getValue()));
+        entityMap.put(key, valueType.convertValue(entityValue.getValue()));
 
         checkEntityExist(List.of(key));
         ExchangePayload payload = ExchangePayload.create(entityMap);
-        entityValueServiceProvider.saveValuesAndPublishAsync(payload);
-        System.out.println("写入"+JsonUtils.toJSON(entityValue));
+        entityValueServiceProvider.saveValuesAndPublishSync(payload);
     }
 
     public void checkEntityExist(Collection<String> keys) {
