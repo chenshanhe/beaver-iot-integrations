@@ -109,7 +109,7 @@ designData:
           serviceInvocationSetting:
             serviceEntity: "odm-shrine-toilet.integration.assign-entity-if-latest"
             serviceParams:
-              odm-shrine-toilet.integration.assign-entity-if-latest.action_timestamp: "#{properties.node_bvnmauul['param_eujxcbgg']}"
+              odm-shrine-toilet.integration.assign-entity-if-latest.action_timestamp: "#{properties.node_bvnmauul['param_urezpxtq']}"
               odm-shrine-toilet.integration.assign-entity-if-latest.entity_key: "#{properties.node_bvnmauul['param_utagdkqx']}"
               odm-shrine-toilet.integration.assign-entity-if-latest.entity_value_json: "{\"value\":\"OFFLINE\",\"value_type\":\"string\"}"
           payload: [ ]
