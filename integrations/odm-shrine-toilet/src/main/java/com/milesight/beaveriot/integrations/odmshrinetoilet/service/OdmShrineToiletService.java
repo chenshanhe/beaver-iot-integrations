@@ -426,30 +426,44 @@ public class OdmShrineToiletService {
         List<EntityInitOptions> entityInitOptionsList = new ArrayList<>();
 
         buildingMap.values().forEach(building -> {
+            Building.BasicInfo buildingInfo = building.getBasicInfo();
+
+            AttributeBuilder standRangeAttribute = new AttributeBuilder();
+            standRangeAttribute.max(buildingInfo.getStandardToiletCount().doubleValue());
+            standRangeAttribute.min(BuildingCountEntityAttributeConstant.MINIMUM);
+
+            AttributeBuilder disabilityRangeAttribute = new AttributeBuilder();
+            disabilityRangeAttribute.max(buildingInfo.getDisabilityToiletCount().doubleValue());
+            disabilityRangeAttribute.min(BuildingCountEntityAttributeConstant.MINIMUM);
+
+            AttributeBuilder onlineRangeAttribute = new AttributeBuilder();
+            onlineRangeAttribute.max(buildingInfo.getTotalToiletCount().doubleValue());
+            onlineRangeAttribute.min(BuildingCountEntityAttributeConstant.MINIMUM);
+
             String buildingName = building.getName();
             String standVacantCountKey = MessageFormat.format(EntityNameConstant.KEY_FORMAT_BUILDING_STAND_VACANT_COUNT, EntityNameConstant.IDENTIFIER_ENTITY_KEY, buildingName);
             String standVacantCountName = MessageFormat.format(EntityNameConstant.KEY_FORMAT_BUILDING_STAND_VACANT_COUNT, EntityNameConstant.IDENTIFIER_ENTITY_NAME, buildingName);
-            entityInitOptionsList.add(new EntityInitOptions(standVacantCountKey, standVacantCountName, EntityValueType.LONG, null));
+            entityInitOptionsList.add(new EntityInitOptions(standVacantCountKey, standVacantCountName, EntityValueType.LONG, standRangeAttribute.build()));
 
             String standOccupiedCountKey = MessageFormat.format(EntityNameConstant.KEY_FORMAT_BUILDING_STAND_OCCUPIED_COUNT, EntityNameConstant.IDENTIFIER_ENTITY_KEY, buildingName);
             String standOccupiedCountName = MessageFormat.format(EntityNameConstant.KEY_FORMAT_BUILDING_STAND_OCCUPIED_COUNT, EntityNameConstant.IDENTIFIER_ENTITY_NAME, buildingName);
-            entityInitOptionsList.add(new EntityInitOptions(standOccupiedCountKey, standOccupiedCountName, EntityValueType.LONG, null));
+            entityInitOptionsList.add(new EntityInitOptions(standOccupiedCountKey, standOccupiedCountName, EntityValueType.LONG, standRangeAttribute.build()));
 
             String disabilityVacantCountKey = MessageFormat.format(EntityNameConstant.KEY_FORMAT_BUILDING_DISABILITY_VACANT_COUNT, EntityNameConstant.IDENTIFIER_ENTITY_KEY, buildingName);
             String disabilityVacantCountName = MessageFormat.format(EntityNameConstant.KEY_FORMAT_BUILDING_DISABILITY_VACANT_COUNT, EntityNameConstant.IDENTIFIER_ENTITY_NAME, buildingName);
-            entityInitOptionsList.add(new EntityInitOptions(disabilityVacantCountKey, disabilityVacantCountName, EntityValueType.LONG, null));
+            entityInitOptionsList.add(new EntityInitOptions(disabilityVacantCountKey, disabilityVacantCountName, EntityValueType.LONG, disabilityRangeAttribute.build()));
 
             String disabilityOccupiedCountKey = MessageFormat.format(EntityNameConstant.KEY_FORMAT_BUILDING_DISABILITY_OCCUPIED_COUNT, EntityNameConstant.IDENTIFIER_ENTITY_KEY, buildingName);
             String disabilityOccupiedCountName = MessageFormat.format(EntityNameConstant.KEY_FORMAT_BUILDING_DISABILITY_OCCUPIED_COUNT, EntityNameConstant.IDENTIFIER_ENTITY_NAME, buildingName);
-            entityInitOptionsList.add(new EntityInitOptions(disabilityOccupiedCountKey, disabilityOccupiedCountName, EntityValueType.LONG, null));
+            entityInitOptionsList.add(new EntityInitOptions(disabilityOccupiedCountKey, disabilityOccupiedCountName, EntityValueType.LONG, disabilityRangeAttribute.build()));
 
             String buildingOnlineCountKey = MessageFormat.format(EntityNameConstant.KEY_FORMAT_BUILDING_ONLINE_COUNT, EntityNameConstant.IDENTIFIER_ENTITY_KEY, buildingName);
             String buildingOnlineCountName = MessageFormat.format(EntityNameConstant.KEY_FORMAT_BUILDING_ONLINE_COUNT, EntityNameConstant.IDENTIFIER_ENTITY_NAME, buildingName);
-            entityInitOptionsList.add(new EntityInitOptions(buildingOnlineCountKey, buildingOnlineCountName, EntityValueType.LONG, null));
+            entityInitOptionsList.add(new EntityInitOptions(buildingOnlineCountKey, buildingOnlineCountName, EntityValueType.LONG, onlineRangeAttribute.build()));
 
             String buildingOfflineCountKey = MessageFormat.format(EntityNameConstant.KEY_FORMAT_BUILDING_OFFLINE_COUNT, EntityNameConstant.IDENTIFIER_ENTITY_KEY, buildingName);
             String buildingOfflineCountName = MessageFormat.format(EntityNameConstant.KEY_FORMAT_BUILDING_OFFLINE_COUNT, EntityNameConstant.IDENTIFIER_ENTITY_NAME, buildingName);
-            entityInitOptionsList.add(new EntityInitOptions(buildingOfflineCountKey, buildingOfflineCountName, EntityValueType.LONG, null));
+            entityInitOptionsList.add(new EntityInitOptions(buildingOfflineCountKey, buildingOfflineCountName, EntityValueType.LONG, onlineRangeAttribute.build()));
 
         });
 
